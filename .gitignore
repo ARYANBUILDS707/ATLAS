@@ -1,0 +1,58 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# macOS and editors
+.DS_Store
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+/dist/
+/build/
+
+# Node / Next.js
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+frontend/out/
+frontend/coverage/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Generated artifacts and datasets
+artifacts/*
+!artifacts/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large scientific formats; small reproducible fixtures are allowed
+*.nc
+*.tif
+*.tiff
+*.zarr/
+!data/fixtures/**/*.nc
+!data/fixtures/**/*.tif
+!data/fixtures/**/*.tiff
+!evaluation/truth/**/*.nc
+
+# Logs
+*.log
