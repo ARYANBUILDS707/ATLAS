@@ -74,6 +74,13 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D60 | The stored-case entry point records a run without a job | Every published result has an immutable record | Runs exist before the job system | M3.4 creates the run at admission |
 | D61 | New module M3.4: job execution and run API, before M4.1 | No module scheduled the executor, and AC10 needs real job status | One more module in the schedule | None |
 
+| D62 | Disk compatibility on 200 m sub-cells of the 1 km grid, same operator for value and maximum | A 0.5 km radius cannot be expressed on 1 km cells | Vessel position is quantized to 200 m | Finer sub-cells |
+| D63 | All rows in a vessel-time conflict are quarantined, including an earlier accepted one | No basis to prefer one | A bad later file can withdraw a good report | Operator adjudication |
+| D64 | Rows lacking a usable ID, time or source are listed on the asset, not stored as observations | The table requires them | Not queryable | Staging table |
+| D65 | Coverage, best-time and eligible-bin definitions as in `ARCHITECTURE.md` | V3 leaves them open | Definitions affect the M3.1 gates | New evidence version |
+| D66 | Abrupt course change: 45°, legs ≤ 10 min, ≥ 3 kn (provisional; anomalies only) | V3 gives no threshold | Uncalibrated | Vessel-class aware rules |
+| D67 | Evidence is computed once per backtrack run with its matching config | Immutable evidence per run | Sensitivity needs another run or the pure function | M3.4 run variants |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled

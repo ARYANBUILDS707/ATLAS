@@ -7,19 +7,22 @@ from sqlalchemy.orm import Session
 from atlas_api.db import get_session
 from atlas_api.errors import Rejected
 from atlas_api.models import DataMode
+from atlas_api.schemas.ais import AisAssetDetail
 from atlas_api.schemas.common import ApiError, Sha256, Text_
 from atlas_api.schemas.forcing import ForcingAssetDetail
 from atlas_api.schemas.slicks import SlickDetail
+from atlas_api.services.ais import AisService
 from atlas_api.services.forcing import ForcingService
 from atlas_api.services.slicks import Provenance, SlickService
 
-Kind = Literal["slick_geojson", "forcing_nc"]  # other asset kinds arrive with their modules
+Kind = Literal["slick_geojson", "forcing_nc", "ais_csv"]  # other asset kinds arrive with their modules
 
 # Requiring a non-simple media type means a browser cannot send these cross-origin without a
 # preflight request, which CORS refuses.
 UPLOADS = {
     "slick_geojson": (("application/geo+json", "application/json"), 5 * 1024 * 1024),
     "forcing_nc": (("application/x-netcdf", "application/netcdf"), 64 * 1024 * 1024),
+    "ais_csv": (("text/csv",), 20 * 1024 * 1024),
 }
 
 router = APIRouter(prefix="/cases/{case_id}", tags=["assets"])
@@ -41,7 +44,7 @@ async def upload_body(request: Request, kind: Kind) -> bytes:
 @router.post(
     "/assets",
     status_code=201,
-    response_model=SlickDetail | ForcingAssetDetail,
+    response_model=SlickDetail | ForcingAssetDetail | AisAssetDetail,
     responses={code: {"model": ApiError} for code in (404, 409, 413, 415, 422, 503)},
     openapi_extra={
         "requestBody": {
@@ -49,6 +52,7 @@ async def upload_body(request: Request, kind: Kind) -> bytes:
             "content": {
                 "application/geo+json": {"schema": {"type": "object"}},
                 "application/x-netcdf": {"schema": {"type": "string", "format": "binary"}},
+                "text/csv": {"schema": {"type": "string"}},
             },
         }
     },
@@ -65,9 +69,11 @@ def upload_asset(
     product_id: Text_ | None = None,
     license: Text_ | None = None,
     sha256: Sha256 | None = None,
-) -> SlickDetail | ForcingAssetDetail:
+) -> SlickDetail | ForcingAssetDetail | AisAssetDetail:
     store = request.app.state.artifacts
     provenance = Provenance(data_mode, provider, product_id, license, sha256)
+    if kind == "ais_csv":
+        return AisService(session, store).intake(case_id, body, provenance)
     if kind == "forcing_nc":
         return ForcingService(session, store).intake(case_id, body, provenance)
     slick = SlickService(session, store).intake(case_id, body, provenance)

@@ -198,7 +198,7 @@ BOWTIE = {"type": "Polygon",
         ("validation_error", feature(crs="EPSG:3857"), {}),
         ("validation_error", feature(), {"data_mode": "real"}),
         ("validation_error", feature(), {"sha256": "0" * 64}),
-        ("validation_error", feature(), {"kind": "ais_csv"}),  # not supported yet
+        ("validation_error", feature(), {"kind": "manifest_json"}),  # not supported
     ],
 )
 def test_rejected_uploads_store_nothing(client, sql, root, code, body, params):

@@ -9,9 +9,9 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Ensemble backtracking and origin surfaces (M2.2) on top of the transport solver, forcing preflight, slick
-intake, the database, synthetic evaluation data and a frontend shell. There is no vessel matching or
-attribution yet.
+AIS intake and space-time compatibility (M2.3) on top of ensemble backtracking, the transport solver,
+forcing preflight, slick intake, the database, synthetic data and a frontend shell. There is no ranking,
+forward testing or attribution decision yet.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -107,6 +107,8 @@ curl -X POST http://127.0.0.1:8001/api/v1/cases/$CASE_ID/preflight -H 'Content-T
 ```
 
 The response is 200 whether or not the inputs pass; read `report.passed`.
+
+AIS files use `kind=ais_csv` with `-H 'Content-Type: text/csv' --data-binary @ais.csv`.
 
 ### Synthetic fixtures
 
