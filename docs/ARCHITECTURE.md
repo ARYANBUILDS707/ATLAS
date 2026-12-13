@@ -3,7 +3,8 @@
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
 contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
 intake with geometry and review, environmental forcing with interpolation and preflight, the
-particle transport solver, and ensemble backtracking with origin surfaces. Science is defined by V3; differences are in
+particle transport solver, ensemble backtracking with origin surfaces, and AIS intake with
+space-time compatibility. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -61,8 +62,8 @@ neither `atlas_science` nor `atlas_api`; see [evaluation/README.md](../evaluatio
 ## API (`/api/v1`)
 
 Implemented: `POST /cases`, `GET /cases` (`limit` 1-100, default 50; `offset`; newest first, ties
-broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON and
-forcing NetCDF), `POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]`,
+broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON,
+forcing NetCDF and AIS CSV), `POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]`,
 `POST /cases/{id}/preflight` and the two health checks. The other
 rows below are contracts only and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
 
@@ -202,6 +203,33 @@ Every internal time is kept; display sampling is separate.
 the stored forcing, computes outside any transaction, then re-checks the slick under a lock,
 publishes the files and records an immutable run with no decision. It has no endpoint or job; the
 executor arrives in M3.4.
+
+## AIS intake and space-time compatibility
+
+**Intake** keeps the original file and labels every row: `accepted`, `duplicate` (same vessel,
+time and position), or `quarantined` (impossible position, or rows that disagree about one vessel at
+one instant, including an earlier accepted one, which is relabelled, never edited). Rows without a
+usable vessel ID, time or source are listed on the asset and remain only in the file.
+
+**Retrieval** (one query) selects vessels that reported inside the density grid's envelope or whose
+supported segment crosses it, with their reports from 30 minutes before to after the window.
+
+**Positions** at each internal origin time are `OBSERVED`, `INTERPOLATED` along the geodesic (gap at
+most 30 min, implied speed at most 40 kn) or `UNAVAILABLE`. No extrapolation.
+
+**f(t):** grid cells split into 200 m sub-cells; average over the tolerance disk (1 km; 0.5 and 2
+for sensitivity), divided by the slice's maximum of the same average. `VALUE` (0 included),
+`NO_POSITION` and `NO_ORIGIN_SUPPORT` stay distinct.
+
+**Coverage:** eligible bins are usable origin slices; global coverage is bins with a position over
+all bins; local coverage is over eligible bins within ±30 min of the best time. Best time is the
+largest non-zero f, earliest on a tie.
+
+**Anomalies** (context only): gaps over 30 min, speed over the cap, course change of 45° or more
+between legs of at most 10 min at 3 kn or more.
+
+`services/correlate` publishes `ais_evidence.json` and `tracks.geojson` once under a backtrack run.
+No score, rank, job or endpoint.
 
 ## Jobs and artifacts
 

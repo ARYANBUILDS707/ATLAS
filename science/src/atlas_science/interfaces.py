@@ -54,6 +54,7 @@ class AisRecord:
     sog_knots: float | None
     cog_degrees: float | None
     source_id: str
+    point_id: str = ""  # evidence reference
 
 
 @dataclass(frozen=True)

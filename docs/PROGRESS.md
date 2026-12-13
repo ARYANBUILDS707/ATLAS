@@ -1,6 +1,7 @@
 # Progress
 
-Status values: NOT STARTED, IN PROGRESS, COMPLETE. Test values: NOT RUN, PASS, FAIL, DEFERRED.
+Status values: NOT STARTED, IN PROGRESS, COMPLETE. Test values: NOT RUN, PARTIAL, PASS, FAIL,
+DEFERRED.
 A test is PASS only with recorded evidence.
 
 ## Modules
@@ -14,8 +15,8 @@ A test is PASS only with recorded evidence.
 | M1.2 Slick intake and geometry | P0 | COMPLETE, approved and merged |
 | M1.3 Environmental providers and preflight | P0 | COMPLETE, approved and merged |
 | M2.1 Vectorized transport solver | P0 | COMPLETE, approved and merged |
-| M2.2 Backtracking and origin surfaces | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M2.3 AIS ingestion and matching | P0 | NOT STARTED |
+| M2.2 Backtracking and origin surfaces | P0 | COMPLETE, approved and merged |
+| M2.3 AIS ingestion and matching | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M3.1 Ranking, anomalies, abstention | P0 | NOT STARTED |
 | M3.2 Forward consistency | P0 | NOT STARTED |
 | M3.3 Forward forecasting | P1 | NOT STARTED |
@@ -249,6 +250,33 @@ where one start position is compared with a 30-minute release.
 
 F02, AC06, AC08 and attribution accuracy remain NOT RUN. Held-out data was not used.
 
+## M2.3 verification (2026-12-14, branch `feature/ais-correlation`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-5 | Intake, string IDs, UTC, duplicates, conflicts, invalid values, preservation | PASS |
+| 6-8 | Real persistence, both indexes usable, bracketing and crossing tracks | PASS |
+| 9-13 | Exact and interpolated positions, gap and speed limits, no extrapolation | PASS |
+| 14-17 | Disk average against a direct count; range; zero/missing/invalid distinct | PASS |
+| 18-21 | Correct against wrong time; coverage; anomalies without score effect; radii | PASS |
+| 22 | 9 development fixtures end to end through the real API | PASS |
+| 23 | `science` 282 of 282; `backend` 256 of 256; `evaluation` 36 of 36 | PASS |
+| 24 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+**Runtimes** (Apple Silicon): 20,000-row upload 1.7 s; correlation of a development run (5-11
+vessels, about 900-2,000 reports) 0.12-0.21 s including database and publication. No migration; the
+local `atlas` database was not changed.
+
+**Development measurement, not an acceptance test** (nothing tuned). In the five cases whose source
+reports AIS through the release, its peak f occurs within 0.3 h of the true release time, but it is
+the highest of all vessels in only one (F01a). Higher peaks come from vessels passing the slick near
+observation time (F02: 0.92 at 0.2 h), crossing the origin cloud at another time (F01b 0.78, F02
+0.62) or travelling with the source (F06). f is normalized per time slice, so it cannot by itself
+prefer one release time over another; V3 relies on forward testing (M3.2) for that. In F04 the
+wrong-time vessel reaches 0.30, above the preliminary gate of 0.2.
+
+No ranking was computed. Held-out data was not used.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
@@ -256,7 +284,7 @@ F02, AC06, AC08 and attribution accuracy remain NOT RUN. Held-out data was not u
 | F01 | PASS | M2.1: analytical and stationary behaviour (p15) on both development variants; the end-to-end path through matching and forward testing is M3.2 |
 | F02 | NOT RUN | Fixture generated (M1.1); no inference |
 | F03 | NOT RUN | Fixture generated (M1.1); no inference |
-| F04 | NOT RUN | Fixture generated (M1.1); no inference |
+| F04 | PARTIAL | M2.3: silent source gets no position during its gap; wrong-time support must be refused by M3.1/M3.2 |
 | F05 | PASS | M1.3: the three development variants are blocked by preflight; no held-out F05 case |
 | F06 | NOT RUN | Fixture generated (M1.1); no inference |
 | F07 | NOT RUN | Fixture generated (M1.1); no inference |
@@ -268,7 +296,7 @@ F02, AC06, AC08 and attribution accuracy remain NOT RUN. Held-out data was not u
 | AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
 | AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
 | AC04 | PASS | M2.2: finite non-negative mass, valid slices sum to 1 within 1e-6, survival recorded (`science/tests/test_backtrack.py`) |
-| AC05 | NOT RUN | |
+| AC05 | PARTIAL | M2.3: no long-gap or end extrapolation (PASS). "Wrong-time fixture not supported" needs the M3.1 decision |
 | AC06 | NOT RUN | |
 | AC07 | NOT RUN | |
 | AC08 | NOT RUN | |
@@ -301,6 +329,11 @@ F02, AC06, AC08 and attribution accuracy remain NOT RUN. Held-out data was not u
 - Results are conditional on the transport model and the stated uncertainty ranges; regions are not
   calibrated, and on development cases the 50% region often misses the true release position.
 - Each run stores about 7 MB; no retention policy exists.
+- Peak compatibility alone does not identify the source (see M2.3 measurement); M3.1 and M3.2 must
+  be evaluated against that.
+- One speed cap for all vessels: the AIS contract carries no vessel class.
+- "Other vessels reporting" during a gap counts only vessels retrieved for the run.
+- Correlation and backtracking have no job or endpoint until M3.4.
 - Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.

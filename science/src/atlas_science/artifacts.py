@@ -1,11 +1,13 @@
 """Backtracking artifacts (V3 p14). Built completely in memory, so nothing partial is published."""
 
 import hashlib
+import io
 import json
 import os
 import shutil
 import tempfile
 from collections.abc import Mapping
+from datetime import UTC, datetime
 from importlib.metadata import version
 from pathlib import Path
 
@@ -15,7 +17,7 @@ from shapely.geometry import mapping
 
 from atlas_science.backtrack import BacktrackResult
 from atlas_science.config import canonical_json
-from atlas_science.density import Quality
+from atlas_science.density import Grid, OriginDensity, Quality
 
 SEMANTICS = (
     "Model-conditional origin plausibility. Not a probability of the source location, not a "
@@ -183,3 +185,70 @@ def write_directory(files: Mapping[str, bytes], target: Path) -> None:
     except BaseException:
         shutil.rmtree(temporary, ignore_errors=True)
         raise
+
+
+def read_origin_slices(content: bytes) -> tuple[tuple[datetime, ...], OriginDensity]:
+    """The time-indexed density saved by `build_artifacts`, in its original time order."""
+    with xr.open_dataset(io.BytesIO(content), engine="scipy", decode_times=False) as data:
+        data = data.load()
+    x, y = np.asarray(data.x.values), np.asarray(data.y.values)
+    cell = float(data.attrs["cell_size_m"])
+    grid = Grid(str(data.attrs["crs"]), cell, float(x[0]) - cell / 2, float(y[0]) - cell / 2,
+                x.size, y.size)
+    times = tuple(datetime.fromtimestamp(float(s), UTC) for s in data.time.values)
+    density = OriginDensity(
+        grid,
+        np.asarray(data.density.values, float),
+        np.asarray(data.surviving_fraction.values, float),
+        np.asarray(data.grid_fraction.values, float),
+        np.asarray(data.overflow_fraction.values, float),
+        np.asarray(data.quality.values, np.int8),
+    )
+    return times, density
+
+
+def build_ais_artifacts(
+    vessels, records, config, provenance: Mapping[str, object]
+) -> dict[str, bytes]:
+    """ais_evidence.json and tracks.geojson (V3 p14). Paths are drawn only where interpolation
+    is supported: never across a long gap or an implausible jump."""
+    ordered = sorted(records, key=lambda r: (r.vessel_id, r.observed_at))
+    by_vessel: dict[str, list] = {}
+    for record in ordered:
+        by_vessel.setdefault(record.vessel_id, []).append(record)
+    features = []
+    for item in vessels:
+        points = by_vessel[item.vessel_id]
+        blocked = [
+            (a.start, a.end) for a in item.anomalies
+            if a.type in ("REPORTING_GAP", "IMPLAUSIBLE_SPEED")
+        ]
+        segments = [
+            [[p.lon, p.lat], [q.lon, q.lat]]
+            for p, q in zip(points, points[1:], strict=False)
+            if not any(start <= p.observed_at and q.observed_at <= end for start, end in blocked)
+        ]
+        common = {"vessel_id": item.vessel_id}
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "MultiPoint", "coordinates": [[p.lon, p.lat] for p in points]},
+            "properties": {**common, "kind": "observed",
+                           "times": [p.observed_at.strftime("%Y-%m-%dT%H:%M:%SZ") for p in points],
+                           "evidence": [p.point_id for p in points]},
+        })
+        features.append({
+            "type": "Feature",
+            "geometry": {"type": "MultiLineString", "coordinates": segments},
+            "properties": {**common, "kind": "interpolation_supported"},
+        })
+    return {
+        "ais_evidence.json": _json({
+            "semantics": "Compatibility indices, not probabilities. Missing values are null. "
+                         "Reporting gaps are missing data, not evidence of intent.",
+            "config_sha256": config.sha256(),
+            "matching": config.matching.model_dump(mode="json"),
+            "provenance": json.loads(canonical_json(dict(provenance))),
+            "vessels": [item.model_dump(mode="json") for item in vessels],
+        }),
+        "tracks.geojson": _json({"type": "FeatureCollection", "features": features}),
+    }
