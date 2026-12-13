@@ -127,14 +127,14 @@ def db(databases, migrated) -> Iterator[Session]:
 
 # Values from V3 and the approved clarifications, stated here as test input, not as defaults.
 CONFIG = {
-    "schema_version": "1.0",
+    "schema_version": "1.1",
     "transport": {
         "horizon_hours": 12, "integration_step_s": 600, "members": 10,
         "particles_per_member": 100, "windage_min": 0.01, "windage_max": 0.04,
         "current_bias_sigma_ms": 0.10, "current_bias_bound_ms": 0.30,
         "diffusivity_min_m2_s": 1, "diffusivity_max_m2_s": 10,
         "diffusivity_distribution": "uniform",
-        "interpolation_margin_m": None, "stochastic_spread_margin_m": None,
+        "interpolation_margin_cells": 1, "stochastic_margin_sigmas": 5,
     },
     "density": {"grid_cell_m": 1000, "smoothing_m": None, "mass_region_levels": [0.5, 0.9]},
     "matching": {

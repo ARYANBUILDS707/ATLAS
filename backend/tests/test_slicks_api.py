@@ -14,7 +14,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session
 from sqlalchemy.pool import NullPool
 
-from atlas_api.api.v1.slicks import MAX_UPLOAD_BYTES
+from atlas_api.api.v1.assets import UPLOADS
 from atlas_api.config import REPO_ROOT, get_settings
 from atlas_api.errors import NotFound
 from atlas_api.main import create_app
@@ -29,6 +29,7 @@ WHEN = "2026-01-01T12:00:00Z"
 RING = [[72.0, 15.0], [72.03, 15.0], [72.03, 15.01], [72.0, 15.01], [72.0, 15.0]]
 HOLE = [[72.01, 15.003], [72.02, 15.003], [72.02, 15.007], [72.01, 15.007], [72.01, 15.003]]
 GEO = {"Content-Type": "application/geo+json"}
+MAX_UPLOAD_BYTES = UPLOADS["slick_geojson"][1]
 
 
 def feature(geometry=None, **properties) -> bytes:
@@ -197,7 +198,7 @@ BOWTIE = {"type": "Polygon",
         ("validation_error", feature(crs="EPSG:3857"), {}),
         ("validation_error", feature(), {"data_mode": "real"}),
         ("validation_error", feature(), {"sha256": "0" * 64}),
-        ("validation_error", feature(), {"kind": "forcing_nc"}),
+        ("validation_error", feature(), {"kind": "ais_csv"}),  # not supported yet
     ],
 )
 def test_rejected_uploads_store_nothing(client, sql, root, code, body, params):

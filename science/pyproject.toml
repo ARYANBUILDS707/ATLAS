@@ -7,7 +7,9 @@ dependencies = [
     "numpy>=2.5,<3",
     "pydantic>=2.14,<3",
     "pyproj>=3.8,<4",
+    "scipy>=1.18,<2",
     "shapely>=2.2,<3",
+    "xarray>=2026.1",
 ]
 
 [build-system]

@@ -47,6 +47,11 @@ def _no_constants(name: str):
     raise _invalid("NaN and Infinity are not valid JSON", "body")
 
 
+def check_data_mode(case: Case, data_mode: DataMode) -> None:
+    if case.data_mode != DataMode.MIXED and data_mode != case.data_mode:
+        raise _invalid("does not match the case data mode", "data_mode")
+
+
 def read_feature(raw: bytes) -> tuple[SlickProperties, object]:
     """(properties, parsed geometry) of an uploaded GeoJSON Feature."""
     try:
@@ -113,8 +118,7 @@ class SlickService:
                     raise _invalid(
                         "must equal the case observation time", "properties.observed_at"
                     )
-                if case.data_mode != DataMode.MIXED and provenance.data_mode != case.data_mode:
-                    raise _invalid("does not match the case data mode", "data_mode")
+                check_data_mode(case, provenance.data_mode)
                 if self.slicks.has_asset(case_id, AssetKind.SLICK, digest):
                     raise Rejected(409, "conflict", "this file is already attached to the case")
 

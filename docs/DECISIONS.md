@@ -54,16 +54,23 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D43 | Migration 0003: asset rows immutable; slicks immutable except review fields | Preserves observations and provenance | No ordinary delete | Retention procedure with its own migration |
 | D44 | `installations.geojson` intake deferred | No fixture or consumer before M3.2 | M1.2 plan item not delivered | Add with fixed-source hypotheses |
 
+| D45 | Scientific configuration 1.1: `interpolation_margin_cells` and `stochastic_margin_sigmas` replace the unset margin fields (C09) | Margins depend on grid and horizon, so rules are declared rather than distances | 1.0 is no longer accepted; no stored run used it | New schema version |
+| D46 | Geodesic position updates (resolves Q9) | East/north velocities need no rotation; differs from the truth generator's method | A geodesic call per step | Local projection with rotated vectors |
+| D47 | Gap limit 1.5 × median cadence; cadence ceiling 6 h (C10) | No interpolation across holes; daily means never treated as hourly | Provisional | Per-product limits from provider metadata |
+| D48 | Node-based conservative land rule (C11) | Consistent with interpolation support | Coastline only as fine as the grid; near-shore slicks are blocked | Vector coastline data |
+| D49 | Preflight endpoint, not in V3's table; returns a report, creates no run | Operator sees why inputs are unsupported before any job | Must be repeated at job admission | Fold into run creation |
+| D50 | Preflight runs inside the request | Bounded validation (tens of ms), not transport | Large real grids may be slow | Run it as a job |
+| D51 | NetCDF3 only; uploads at most 64 MB | No new backend; bounded input | NetCDF4 products need conversion | NetCDF4 backend with M4.2 |
+| D52 | Speed maxima taken over the whole file | Conservative and simple | A strong current far away enlarges the buffer | Maxima over an iterated domain |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled
-on 2026-12-13 (D13, D14, D16, D17, D30).
+on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46).
 
 | ID | Question | Module |
 |---|---|---|
 | Q5 | Which R0 is the "shortlist cutoff", and which checks are the "preliminary evidence gates"? (p12, C04) | M3.1, M3.2 |
-| Q6 | Values of the interpolation and stochastic spread margins. (p7) | M1.3 |
 | Q7 | Default smoothing for the histogram density, including whether it is off. (p9, C05) | M2.2 |
-| Q9 | Local metric projection or geodesic updates? (p8) | M2.1 |
 | Q10 | Which slices are "relevant", and what temporal coverage is "insufficient"? (C02) | M3.1 |
 | Q11 | Which sensitivity configurations run for each investigation to detect rank flips, and which only in evaluation? (C04, AC08) | M3.1 |

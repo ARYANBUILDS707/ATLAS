@@ -5,7 +5,7 @@ Approved 2026-12-13. Page numbers refer to `ATLAS_V3_SPECIFICATION.pdf`.
 ## Precedence
 
 1. **This amendment**, for architecture, tooling, schedule, workflow and the approved scientific
-   clarifications below (C01-C08).
+   clarifications below (C01-C11).
 2. **V3**, for all other science: models, equations, thresholds, uncertainty assumptions,
    decision gates, fixtures F01-F07, baselines B1-B4 and acceptance tests AC01-AC11.
 3. All other project documents.
@@ -70,6 +70,9 @@ held-out evaluation.
 | C06 | Decision precedence (p11) | See below |
 | C07 | Diffusivity (p7) | Sampled per member, uniform on 1-10 m²/s |
 | C08 | Unreviewed or rejected slicks (p6) | Refused before scientific job execution, with a structured reason and an audit event. No run decision is produced |
+| C09 | Buffer margins (p7) | Interpolation: 1 native grid cell. Stochastic: 5 √(2 K_max T). Bias magnitude: √2 × per-axis bound |
+| C10 | Gaps and cadence (p7) | An interval over 1.5 × native cadence is unsupported; cadence over 6 h is refused |
+| C11 | Land and coordinates (p7, p8) | A grid cell with any land corner is land; a slick touching land is blocked. Position updates are geodesic |
 
 **C06 precedence**, first match wins:
 

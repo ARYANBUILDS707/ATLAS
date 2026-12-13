@@ -10,7 +10,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "1.1"
 
 Positive = Annotated[float, Field(gt=0)]
 NonNegative = Annotated[float, Field(ge=0)]
@@ -34,8 +34,8 @@ class TransportConfig(_Frozen):
     diffusivity_min_m2_s: NonNegative
     diffusivity_max_m2_s: NonNegative
     diffusivity_distribution: Literal["uniform"]
-    interpolation_margin_m: NonNegative | None  # Q6
-    stochastic_spread_margin_m: NonNegative | None  # Q6
+    interpolation_margin_cells: NonNegative  # preflight buffer, in native grid cells
+    stochastic_margin_sigmas: NonNegative  # preflight buffer: k in k * sqrt(2 K_max T)
 
     @model_validator(mode="after")
     def ordered_ranges(self) -> Self:
@@ -109,7 +109,7 @@ class ForwardConfig(_Frozen):
 
 
 class ScientificConfig(_Frozen):
-    schema_version: Literal["1.0"]
+    schema_version: Literal["1.1"]
     transport: TransportConfig
     density: DensityConfig
     matching: MatchingConfig

@@ -36,6 +36,6 @@ def slick(db, owner: Case, source: Asset | None = None, **values) -> Slick:
 
 def run(db, owner: Case, observed: Slick | None = None, **values) -> Run:
     values = {"case_id": owner.id, "slick_id": (observed or slick(db, owner)).id,
-              "config": {}, "config_schema_version": "1.0", "config_hash": "a" * 64,
+              "config": {}, "config_schema_version": "1.1", "config_hash": "a" * 64,
               "input_snapshot": {}, "input_hash": "b" * 64, "seed": 1, **values}
     return add(db, Run(**values))

@@ -9,8 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Slick intake, geometry and review (M1.2) on top of the database, API contracts, synthetic evaluation data
-and frontend shell. There is no transport or attribution algorithm yet.
+Environmental forcing, interpolation and preflight (M1.3) on top of slick intake, the database, synthetic
+evaluation data and a frontend shell. There is no transport or attribution algorithm yet.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -95,6 +95,17 @@ curl -X POST http://127.0.0.1:8001/api/v1/cases/$CASE_ID/review \
 ```
 
 Uploads are stored under `artifacts/` (`ATLAS_ARTIFACT_ROOT`).
+
+### Forcing and preflight
+
+```sh
+curl -X POST "http://127.0.0.1:8001/api/v1/cases/$CASE_ID/assets?kind=forcing_nc&data_mode=synthetic&provider=atlas-synthetic&product_id=forcing&license=synthetic" \
+  -H 'Content-Type: application/x-netcdf' --data-binary @forcing.nc
+curl -X POST http://127.0.0.1:8001/api/v1/cases/$CASE_ID/preflight -H 'Content-Type: application/json' \
+  -d "{\"slick_id\":\"$SLICK_ID\",\"forcing_asset_id\":\"$FORCING_ID\",\"config\":$(cat docs/examples/scientific-config.json)}"
+```
+
+The response is 200 whether or not the inputs pass; read `report.passed`.
 
 ### Synthetic fixtures
 
