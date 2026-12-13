@@ -19,13 +19,19 @@ Latitude = Annotated[float, Field(ge=-90, le=90)]
 NonNegative = Annotated[float, Field(ge=0)]
 Fraction = Annotated[float, Field(ge=0, le=1)]
 Sha256 = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
-Text_ = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 
 
 def _no_nul(value: str) -> str:
     if "\x00" in value:
         raise ValueError("must not contain NUL characters")
     return value
+
+
+Text_ = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=500),
+    AfterValidator(_no_nul),
+]
 
 
 class Contract(BaseModel):
@@ -81,7 +87,14 @@ class ErrorDetail(Contract):
 
 class ErrorBody(Contract):
     code: Literal[
-        "validation_error", "not_found", "conflict", "database_unavailable", "internal_error"
+        "validation_error",
+        "not_found",
+        "conflict",
+        "database_unavailable",
+        "internal_error",
+        "invalid_geometry",
+        "payload_too_large",
+        "unsupported_media_type",
     ]
     message: str
     details: list[ErrorDetail] = []

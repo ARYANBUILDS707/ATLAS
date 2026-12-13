@@ -9,8 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Synthetic evaluation data (M1.1) on top of the database, API contracts and frontend shell. There is no
-inference algorithm yet, and no scientific test of one has been run.
+Slick intake, geometry and review (M1.2) on top of the database, API contracts, synthetic evaluation data
+and frontend shell. There is no transport or attribution algorithm yet.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -81,6 +81,20 @@ curl -X POST http://127.0.0.1:8001/api/v1/cases -H 'Content-Type: application/js
 (cd frontend && pnpm test:e2e)                       # ports 3000 and 8001 must be free
 (cd frontend && ATLAS_E2E_OUTAGE=1 pnpm test:e2e)    # also stops and restarts the ATLAS database
 ```
+
+### Slick intake
+
+Use the `id` returned when creating a case. `observed_at` in the file must equal the case
+observation time.
+
+```sh
+curl -X POST "http://127.0.0.1:8001/api/v1/cases/$CASE_ID/assets?kind=slick_geojson&data_mode=synthetic" \
+  -H 'Content-Type: application/geo+json' --data-binary @slick.geojson
+curl -X POST http://127.0.0.1:8001/api/v1/cases/$CASE_ID/review \
+  -H 'Content-Type: application/json' -d '{"slick_id":"...","decision":"accepted"}'
+```
+
+Uploads are stored under `artifacts/` (`ATLAS_ARTIFACT_ROOT`).
 
 ### Synthetic fixtures
 

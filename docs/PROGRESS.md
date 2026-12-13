@@ -10,8 +10,8 @@ A test is PASS only with recorded evidence.
 | M0.1 Repository foundation | P0 | COMPLETE, approved |
 | M0.2 Backend, frontend, PostGIS | P0 | COMPLETE; manually verified and merged into `develop`; truth isolation DEFERRED |
 | M0.3 Database models and API contracts | P0 | COMPLETE, approved and merged |
-| M1.1 Synthetic truth generator | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M1.2 Slick intake and geometry | P0 | NOT STARTED |
+| M1.1 Synthetic truth generator | P0 | COMPLETE, approved and merged |
+| M1.2 Slick intake and geometry | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M1.3 Environmental providers and preflight | P0 | NOT STARTED |
 | M2.1 Vectorized transport solver | P0 | NOT STARTED |
 | M2.2 Backtracking and origin surfaces | P0 | NOT STARTED |
@@ -143,6 +143,25 @@ fixture contract tests). `science`: 25. Browser tests NOT RUN: the frontend did 
 so the vessel could pass during the seep; exclusion zone followed the source vessel instead of the
 release location; wrong-time vessel crossed exactly at the release point (D36).
 
+## M1.2 verification (2026-12-13, branch `feature/slick-characterization`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-5 | Valid and invalid topology, empty, zero area, non-finite, out of range, polar, antimeridian | PASS |
+| 6, 7 | Area against closed-form ellipsoidal cells, rectangles, circle; perimeter; compactness | PASS |
+| 8, 9 | Orientation at bearings 0, 30, 90, 135, 179; undefined at ratio 1.19, defined at 1.21 | PASS |
+| 10, 11 | Holes, MultiPolygon; invariance to winding, start vertex and vertex density | PASS |
+| 12 | Real API persistence with PostgreSQL; stored bytes and hash; rejected uploads leave nothing | PASS |
+| 13, 14 | Review transitions, audit records, eligibility gate and its audit | PASS |
+| 15 | Cross-case access; immutability of observations | PASS |
+| 16 | `science` 71 of 71 (also from a clean copy); `backend` 200 of 200; `evaluation` 36 of 36 | PASS |
+| 17 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+Live check with uvicorn on a disposable database: upload 201, review 200, list 200, self-intersection
+422, stored file identical to the upload. Migration `0003` applied to local `atlas` (no domain rows
+before or after). The 12 development fixtures upload through the real API; no held-out case or truth
+file was used by the new tests. Browser tests NOT RUN: the frontend did not change.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
@@ -158,7 +177,7 @@ release location; wrong-time vessel crossed exactly at the release point (D36).
 | B2 | NOT RUN | |
 | B3 | NOT RUN | |
 | B4 | NOT RUN | |
-| AC01 | NOT RUN | |
+| AC01 | PASS | M1.2: invalid polygons and times rejected, metrics checked against reference geometries (`science/tests/test_geometry.py`, `backend/tests/test_slicks_api.py`) |
 | AC02 | NOT RUN | |
 | AC03 | NOT RUN | |
 | AC04 | NOT RUN | |
@@ -179,6 +198,14 @@ release location; wrong-time vessel crossed exactly at the release point (D36).
 | M0.2 | Frontend servers listened on the local network | Fixed: bound to 127.0.0.1 |
 
 ## Limitations and prerequisites
+
+- Only slick assets can be uploaded; forcing and AIS intake arrive in M1.3 and M2.3.
+- The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
+  under a row lock when creating a job; the database does not enforce it.
+- No frontend for upload or review (M4.1); CORS still allows `GET` only.
+- Rejected uploads are not audited. There is no authentication, so audit events name no person.
+- A crash between publishing a file and committing can leave an unreferenced file in `artifacts/`.
+- `installations.geojson` intake is deferred (D44).
 
 - Synthetic data only: open water, no coastline (land-crossing rejection is not exercised), gently
   curving tracks, sparse traffic.

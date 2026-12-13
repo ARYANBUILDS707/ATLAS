@@ -13,6 +13,14 @@ from atlas_api.schemas.common import ApiError, ErrorBody, ErrorDetail
 logger = logging.getLogger("atlas_api")
 
 
+class Rejected(Exception):
+    """A request refused with a specific status and code."""
+
+    def __init__(self, status: int, code: str, message: str, field: str | None = None) -> None:
+        super().__init__(message)
+        self.status, self.code, self.message, self.field = status, code, message, field
+
+
 class NotFound(Exception):
     def __init__(self, resource: str) -> None:
         self.resource = resource
@@ -29,6 +37,11 @@ async def _validation(request: Request, error: RequestValidationError) -> JSONRe
         for item in error.errors()
     ]
     return _response(422, "validation_error", "request is invalid", details)
+
+
+async def _rejected(request: Request, error: Rejected) -> JSONResponse:
+    details = [] if error.field is None else [ErrorDetail(field=error.field, message=error.message)]
+    return _response(error.status, error.code, error.message, details)
 
 
 async def _not_found(request: Request, error: NotFound) -> JSONResponse:
@@ -53,6 +66,7 @@ async def _internal(request: Request, error: Exception) -> JSONResponse:
 def install_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(RequestValidationError, _validation)
     app.add_exception_handler(NotFound, _not_found)
+    app.add_exception_handler(Rejected, _rejected)
     app.add_exception_handler(IntegrityError, _conflict)
     app.add_exception_handler(OperationalError, _unavailable)
     app.add_exception_handler(PoolTimeout, _unavailable)

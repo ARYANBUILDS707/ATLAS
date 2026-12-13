@@ -1,7 +1,8 @@
 # Architecture
 
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
-contracts, job state rules, interfaces, the frontend shell and the synthetic truth generator. Science is defined by V3; differences are in
+contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator and
+slick intake with geometry and review. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -59,10 +60,12 @@ neither `atlas_science` nor `atlas_api`; see [evaluation/README.md](../evaluatio
 ## API (`/api/v1`)
 
 Implemented: `POST /cases`, `GET /cases` (`limit` 1-100, default 50; `offset`; newest first, ties
-broken by ID), `GET /cases/{id}` and the two health checks. The other rows below are contracts only
-and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
+broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON only),
+`POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]` and the two health checks. The other
+rows below are contracts only and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
 
-Errors have one shape, `{"error": {"code", "message", "details"}}`, for 422, 404, 409, 503 and 500.
+Errors have one shape, `{"error": {"code", "message", "details"}}`, for 404, 409, 413, 415, 422,
+503 and 500.
 Input values and database messages are not echoed.
 
 | Endpoint | Contract |
@@ -95,6 +98,33 @@ accepted record per case, vessel and time. Quarantined and duplicate rows are re
 
 Artifact keys are server-built: `cases/{case_id}/assets/{asset_id}/{fixed name}` and
 `cases/{case_id}/runs/{run_id}/{name}`. No request accepts a file path.
+
+## Slick intake and geometry
+
+`POST /cases/{id}/assets` takes a raw GeoJSON Feature (at most 5 MB and 50,000 vertices) with
+`properties.observed_at` and `properties.source`. The original bytes are stored and hashed; the
+asset, slick version, metrics and audit event are committed together. Observation time must equal
+the case's; data mode must match unless the case is `mixed`. SAR-derived polygons (M4.2) use the
+same path.
+
+Geometry is validated and never repaired: 2D Polygon or MultiPolygon, closed rings, valid topology,
+area of at least 1 m², no latitude beyond ±80°, no antimeridian, extent at most 10° (the limits are
+provisional engineering choices).
+
+| Metric | Method |
+|---|---|
+| Area, perimeter | WGS84 geodesic per ring; holes subtract area and add perimeter; parts summed |
+| Compactness | 4πA/P² from those totals, so holes and multiple parts lower it |
+| Centroid | Area centroid in an equal-area projection (LAEA) centred on the slick; may lie outside it |
+| Axis ratio | Square root of the eigenvalue ratio of the polygon's second moments, all parts combined |
+| Orientation | Major axis, degrees clockwise from true north, [0, 180); null when ratio < 1.2 |
+
+For a MultiPolygon the axes describe the combined area, including the separation between parts.
+Geometry gives no thickness, volume, age or composition.
+
+Review: `pending → accepted | rejected`, changeable with each change audited. Accepted means
+accepted for investigation, not confirmed oil. `require_eligible_slick` refuses anything else with
+`SLICK_NOT_REVIEWED` or `SLICK_REJECTED` and records a `run_refused` audit event.
 
 ## Jobs and artifacts
 

@@ -57,7 +57,7 @@ untested alternatives (p17).
 - **Depends:** M0.3. **Priority:** P0.
 - **Deliverables:** WGS84 Polygon/MultiPolygon validation; area, perimeter, centroid, bounding box,
   compactness 4πA/P², orientation (undefined when axis ratio < 1.2); review and audit (A05);
-  optional sourced installations.
+  optional sourced installations (deferred to M3.2, D44).
 - **Acceptance:** AC01; invalid, zero-area, polar and antimeridian inputs rejected; unreviewed or
   rejected slicks cannot produce leads.
 - **Run gate (C08, D30):** unreviewed or rejected slicks are refused before job execution, with a
