@@ -87,10 +87,17 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D71 | Superseded by D72: a variant with no eligible vessel was counted as a rank flip | Conservative first reading | Mixed two different things | See D72 |
 | D72 | Q13: rank flips and eligibility instability are separate (C16); both prevent `SUPPORTED_LEADS`, and forward evidence removes neither. Decided after seeing development results, before any held-out run | A vessel dropping out is not a competing vessel, but the result still depends on the settings | Supported leads stay rare when 0.5 km finds no eligible vessel | Calibrate tolerance on independent incidents |
 
+| D73 | Forward hypothesis rules (C17), fixed before any development run | No hypothesis is chosen from its IoU | A centred window may not match a real release | New hypothesis set with a new config version |
+| D74 | Common random numbers and identical members for every vessel | Vessels differ only by release time and place | Member draws are not independent of the backtrack | Independent forward ensemble |
+| D75 | 1 km mask grid kept | One grid and definition for all comparisons (p12) | Slicks without a cell centre (about 1 km²) cannot be tested | Finer mask grid as a declared methodology change |
+| D76 | The final manifest is a new file; the backtrack manifest is not rewritten | Published files are never overwritten | Two manifests per run | Versioned manifests |
+| D77 | No gate was changed after the development false lead | Tuning on development cases would invalidate the evaluation | The known failure ships into M5.1 | Calibrate on new development cases, then evaluate on held-out |
+| D78 | Q14 approved (C18): sufficiency is judged per candidate, among those within the ambiguity margin of the top `R`; tied leaders are all leaders in sensitivity checks. Made after seeing development results, before any held-out run | A decision must not depend on vessel IDs or ordering, and a tied alternative must not be dropped | One development case moves from `UNKNOWN_SOURCE` to `AMBIGUOUS`; a tie under a variant now counts as a rank flip | Earlier rule under an earlier methodology ID |
+| D79 | Q15 approved (C19): V3 methodology frozen; scientific validation FAILED; MVP acceptance NOT MET; validation status is a separate contract, looked up by `methodology_id`. Recalibration deferred until after the application integration milestones | Tuning now would hide the failure; a status stored in immutable runs would go stale | The known false lead stays in the product, labelled experimental | A new versioned methodology, evaluated without tuning on held-out truth |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled
-on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46); Q7 in M2.2 (D57); Q5, Q10 and Q11 in M3.1 (D68); Q13 at M3.1 approval (D72).
+on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46); Q7 in M2.2 (D57); Q5, Q10 and Q11 in M3.1 (D68); Q13 at M3.1 approval (D72); Q14 and Q15 at M3.2 closure (D78, D79).
 
-| ID | Question | Module |
-|---|---|---|
+None open.

@@ -17,14 +17,17 @@ A test is PASS only with recorded evidence.
 | M2.1 Vectorized transport solver | P0 | COMPLETE, approved and merged |
 | M2.2 Backtracking and origin surfaces | P0 | COMPLETE, approved and merged |
 | M2.3 AIS ingestion and matching | P0 | COMPLETE, approved and merged |
-| M3.1 Ranking, anomalies, abstention | P0 | COMPLETE, approved (uncommitted) |
-| M3.2 Forward consistency | P0 | NOT STARTED |
+| M3.1 Ranking, anomalies, abstention | P0 | COMPLETE, approved and merged |
+| M3.2 Forward consistency | P0 | Implementation COMPLETE (uncommitted); scientific validation FAILED |
 | M3.3 Forward forecasting | P1 | NOT STARTED |
 | M3.4 Job execution and run API | P0 | NOT STARTED |
 | M4.1 Dashboard and timeline | P0 | NOT STARTED |
 | M4.2 SAR extraction and data integration | P1 | NOT STARTED |
 | M4.3 Evidence reports and integrity | P0 | NOT STARTED |
 | M5.1 Evaluation, integration, release | P0 | NOT STARTED |
+
+**Scientific validation status: FAILED. Complete scientific MVP acceptance: NOT MET** (F03, F07,
+AC09). `SUPPORTED_LEADS` is experimental algorithm output (C19).
 
 M0.1 checks, 2026-12-13: V3 SHA-256 unchanged
 (`76b06ec32d087c35aec123ddd3dba871c435337d8a0f7cbe7d3d00ff57783837`); ignore rules checked on
@@ -311,17 +314,81 @@ cannot give `SUPPORTED_LEADS`. No weight, threshold, radius or fixture changed. 
 
 No held-out data was used.
 
+## M3.2 verification (2026-12-14, branch `feature/forward-consistency`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-4 | Selection, separation, point and moving releases, unsupported gaps | PASS |
+| 5-7 | Equal budgets, transport against analytic drift, common grid | PASS |
+| 8-13 | IoU, empty masks, centroid distance, coverage, survival gates | PASS |
+| 14-20 | Median, scheduled against valid, `R`, nulls, weight sensitivity, Q13, states | PASS |
+| 21 | Published decisions immutable; earlier artifacts untouched; failures publish nothing | PASS |
+| 22 | 12 development fixtures: 9 decided, 3 `BLOCKED` | RAN; scientific failure below |
+| 23 | `science` 363 of 363; `backend` 283 of 283; `evaluation` 36 of 36 (after C18) | PASS |
+| 24 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+**Full investigation, per development case:** 1.1-3.3 s, 3.7-8.8 MB of artifacts. No migration; the
+local `atlas` database was not changed.
+
+### Original development results, before C18 (nothing tuned; held-out not used)
+
+Full values: [original](results/m3.2-development-original.json),
+[after C18](results/m3.2-development-c18.json).
+
+| Case | Expected | Decision | Source: preliminary → final rank | Notes |
+|---|---|---|---|---|
+| F01a | analytic | UNKNOWN_SOURCE | 1 → untested | slick has no 1 km cell centre |
+| F01b | stationary | UNKNOWN_SOURCE | 2 → untested | same |
+| F02 (1) | measure | UNKNOWN_SOURCE | 2 → 2 | leader by `R` has F 0.05; source ties it at R 0.48, F 0.15 (Q14) |
+| F02 (2) | measure | AMBIGUOUS | 3 → 3 | margin and rank flip |
+| F03 | UNKNOWN | **SUPPORTED_LEADS** | absent | **false lead**: wrong-time vessel, R0 0.62, F 0.14, R 0.43, next 0.25 |
+| F04 | UNKNOWN | UNKNOWN_SOURCE | excluded | wrong-time vessel F 0.04 |
+| F05 a-c | BLOCKED | BLOCKED | - | time, space, missing data; no run recorded |
+| F06 | AMBIGUOUS | AMBIGUOUS | 2 → 2 | margin, rank flip, plausible untested |
+| F07a | UNKNOWN or BLOCKED | AMBIGUOUS | absent | eligibility instability; no vessel shortlisted |
+| F07b | UNKNOWN or BLOCKED | UNKNOWN_SOURCE | absent | |
+
+No correct supported lead was produced in any development case. Rank flips: F02 (both), F06.
+Eligibility instability: F01a, F04, F07a.
+
+**Forward IoU is low and discriminates weakly.** Candidate medians are 0.02-0.17 and best values at
+most 0.38. Sources: median 0.15, 0.06, 0.13 (best 0.38, 0.12, 0.19). Wrong-time vessels: 0.14, 0.15,
+0.14, 0.04 (best 0.20 or less). The 0.1 gate on `F` sits inside this range for right and wrong
+vessels alike.
+
+**Consequence:** a failed mandatory gate (AC09, F03) means a complete V3 MVP cannot be claimed
+(p18) unless it is resolved and re-evaluated.
+
+### Closure: Q14 and Q15 (2026-12-14)
+
+All 12 development cases were rerun after C18. One changed; scores, IoU values, rankings and the
+other 11 decisions are identical.
+
+| Case | Before | After |
+|---|---|---|
+| F02 (1) `3b6da7f53ef1` | `UNKNOWN_SOURCE`: insufficient evidence | `AMBIGUOUS`: margin, rank flip, plausible untested |
+
+Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
+
+- **Known false supported lead:** F03, source absent, a wrong-time vessel is supported.
+- **No correct supported lead** on any development case.
+- **IoU ranges overlap:** true-source medians 0.06-0.15, wrong-time vessels 0.04-0.15.
+- **Shared model:** forward consistency reuses the backtracking transport; it is not verification.
+- **Small slicks:** a slick with no 1 km cell centre (both F01 cases) cannot be forward tested.
+- **Scientific validation: FAILED. Complete scientific MVP acceptance: NOT MET.** F03, F07 and
+  AC09 remain FAIL.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
 |---|---|---|
 | F01 | PASS | M2.1: analytical and stationary behaviour (p15) on both development variants; the end-to-end path through matching and forward testing is M3.2 |
-| F02 | NOT RUN | Fixture generated (M1.1); no inference |
-| F03 | PARTIAL | M3.1: development case left pending; needs forward testing |
-| F04 | PARTIAL | M3.1: silent source excluded; wrong-time vessel (R0 0.24) passes preliminary gates and must be refused by M3.2 |
+| F02 | PARTIAL | M3.2: measured on 2 development cases; the source is not ranked first in either (below) |
+| F03 | FAIL | M3.2: with the source absent, a wrong-time vessel got `SUPPORTED_LEADS` (expected `UNKNOWN_SOURCE`) |
+| F04 | PARTIAL | M3.2: development case returns `UNKNOWN_SOURCE`, no wrong-time or gap-only support; held-out not run |
 | F05 | PASS | M1.3: the three development variants are blocked by preflight; no held-out F05 case |
-| F06 | PARTIAL | M3.1: shortlist of source and two companions, flip recorded; final state needs M3.2 |
-| F07 | PARTIAL | M3.1: no supported lead possible; final states need M3.2 |
+| F06 | PARTIAL | M3.2: development case `AMBIGUOUS` with source and companions visible; held-out not run |
+| F07 | FAIL | M3.2: look-alike `UNKNOWN_SOURCE`; seep `AMBIGUOUS`, expected unknown or blocked. Neither gave a lead |
 | B1 | NOT RUN | |
 | B2 | NOT RUN | |
 | B3 | NOT RUN | |
@@ -330,11 +397,11 @@ No held-out data was used.
 | AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
 | AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
 | AC04 | PASS | M2.2: finite non-negative mass, valid slices sum to 1 within 1e-6, survival recorded (`science/tests/test_backtrack.py`) |
-| AC05 | PARTIAL | No long-gap or end extrapolation (PASS, M2.3). "Wrong-time fixture not supported" needs forward testing (M3.2) |
+| AC05 | PARTIAL | No extrapolation (M2.3); F04 wrong-time vessel refused, but a wrong-time vessel was supported in F03 |
 | AC06 | NOT RUN | |
-| AC07 | NOT RUN | |
+| AC07 | PASS | M3.2: identical masks IoU 1, disjoint 0, empty invalid (`science/tests/test_forward.py`) |
 | AC08 | NOT RUN | |
-| AC09 | PARTIAL | M3.1: unknown and ambiguous rules tested on synthetic records; no source forced. Fixture outcomes need M3.2 |
+| AC09 | FAIL | M3.2: F06 ambiguous as expected, but the F03 unknown case forced a source |
 | AC10 | NOT RUN | |
 | AC11 | NOT RUN | |
 
@@ -370,7 +437,10 @@ No held-out data was used.
 - Correlation, ranking and backtracking have no job or endpoint until M3.4.
 - Rank flips or eligibility instability affect 6 of 9 development cases; each prevents a supported
   lead.
-- The decision rules have never seen real forward evidence (M3.2).
+- Forward consistency does not reliably separate the source from other vessels; a supported lead can
+  be wrong, including when the source is absent (D79).
+- Slicks containing no 1 km cell centre cannot be forward tested.
+- `BLOCKED` results from failed preflight are not stored as runs.
 - Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.
@@ -411,4 +481,7 @@ No held-out data was used.
 - Docker is 29.10.1; the project brief listed 29.9.3.
 - Truth isolation is enforced only when the API runs in a container.
 - Synthetic results will not be real-world validation.
-- No science question is open; settled ones are in [DECISIONS.md](DECISIONS.md).
+- Recalibration is deferred until after the application integration milestones (D79).
+- The validation status contract is defined but nothing serves or displays it yet (M3.4, M4.1, M4.3).
+- With more tied vessels than the forward budget, which of them are tested follows vessel ID; the
+  rest stay plausible untested.

@@ -151,6 +151,7 @@ def rank_stored_run(
                 run.decision_state = decision.state.value
                 run.reason_codes = [code.value for code in decision.reason_codes]
                 run.decided_at = datetime.now(UTC)
+                run.quality = {**run.quality, "degraded": decision.degraded}
                 session.add(AuditEvent(
                     case_id=case_id, run_id=run_id, slick_id=slick_id,
                     event_type="decision_published",

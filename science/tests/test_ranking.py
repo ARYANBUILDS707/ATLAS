@@ -237,3 +237,18 @@ def test_global_coverage_alone_excludes_nothing(config):
     ranking = preliminary_ranking(vessels, TIMES, origin(), config)
     assert ranking.shortlist == ("v",)
     assert ranking.scores[0].peak_time < WHEN - timedelta(minutes=40)
+
+
+@pytest.mark.parametrize("names", [("a", "b"), ("b", "a")])
+def test_a_tied_variant_lead_is_reported_whatever_the_names(config, names):
+    # Both peak at 1.0, so the peak-only variant has two leaders; the baseline has one.
+    steady, sharp = names
+    records = [report(m, x=500, vessel=steady) for m in range(0, 121, 10)]
+    records += [report(m, x=(500 if m == 60 else 9000), vessel=sharp) for m in range(0, 121, 10)]
+    ranking = preliminary_ranking(
+        correlate(TIMES, origin(), records, config), TIMES, origin(), config)
+    by_id = {s.vessel_id: s for s in ranking.scores}
+    assert by_id[steady].peak_fit == by_id[sharp].peak_fit == 1.0
+    assert ranking.scores[0].vessel_id == steady
+    peak = next(v for v in ranking.variants if v.name == "peak_only")
+    assert peak.change == VariantChange.RANK_FLIP and ranking.rank_flip

@@ -8,7 +8,7 @@ Scores are compatibility indices, not probabilities. Nothing here uses forward e
 a preliminary ranking and never a decision. Anomalies are carried as context and enter no score.
 """
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from datetime import datetime
 from enum import StrEnum
 
@@ -58,10 +58,19 @@ class VariantChange(StrEnum):
     ELIGIBILITY_INSTABILITY = "ELIGIBILITY_INSTABILITY"  # a leader on one side only
 
 
-def variant_change(baseline: str | None, variant: str | None) -> VariantChange:
+def co_leaders(scores: Mapping[str, float]) -> frozenset[str]:
+    """Every vessel with the top score: a tie has several leaders, not the first by ID (C18)."""
+    top = max(scores.values(), default=0.0)
+    return frozenset(v for v, s in scores.items() if top - s <= _EPS)
+
+
+def variant_change(
+    baseline: str | frozenset[str] | None, variant: str | frozenset[str] | None
+) -> VariantChange:
+    """Compare leaders, or sets of tied leaders; an empty set or None means no leader."""
     if baseline == variant:
         return VariantChange.NONE
-    if baseline is None or variant is None:
+    if not baseline or not variant:
         return VariantChange.ELIGIBILITY_INSTABILITY
     return VariantChange.RANK_FLIP
 
@@ -241,7 +250,10 @@ def preliminary_ranking(
 
     baseline = scored(None)
     chosen, cutoff, untested, ranked = shortlist(baseline, config)
-    leader = ranked[0] if ranked else None
+    def leading(scores: Sequence[Score], key: str) -> frozenset[str]:
+        return co_leaders({s.vessel_id: getattr(s, key) for s in scores if not s.exclusions})
+
+    leaders = leading(baseline, "preliminary_score")
 
     variants = []
     for radius in config.sensitivity.tolerance_radii_m:
@@ -252,13 +264,14 @@ def preliminary_ranking(
         first = ids[0] if ids else None
         variants.append(Variant(name=f"tolerance_{radius:g}_m", scores=tuple(scores),
                                 shortlist=tuple(picked), leader=first,
-                                change=variant_change(leader, first)))
+                                change=variant_change(
+                                    leaders, leading(scores, "preliminary_score"))))
     if config.sensitivity.peak_only:
         picked, _, _, ids = shortlist(baseline, config, key="peak_fit")
         first = ids[0] if ids else None
         variants.append(Variant(name=PEAK_ONLY, scores=tuple(baseline),
                                 shortlist=tuple(picked), leader=first,
-                                change=variant_change(leader, first)))
+                                change=variant_change(leaders, leading(baseline, "peak_fit"))))
 
     elsewhere = sorted({v for variant in variants for v in variant.shortlist} - set(chosen))
     untested = untested + [v for v in elsewhere if v not in untested]

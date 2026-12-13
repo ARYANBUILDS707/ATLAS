@@ -5,7 +5,7 @@ Approved 2026-12-13. Page numbers refer to `ATLAS_V3_SPECIFICATION.pdf`.
 ## Precedence
 
 1. **This amendment**, for architecture, tooling, schedule, workflow and the approved scientific
-   clarifications below (C01-C16).
+   clarifications below (C01-C19).
 2. **V3**, for all other science: models, equations, thresholds, uncertainty assumptions,
    decision gates, fixtures F01-F07, baselines B1-B4 and acceptance tests AC01-AC11.
 3. All other project documents.
@@ -78,6 +78,9 @@ held-out evaluation.
 | C14 | Temporal coverage (p11) | At least 50% of origin bins usable (provisional, not calibrated). Global AIS coverage excludes nothing |
 | C15 | Sensitivity (p11, p16) | Per investigation: final weights 0.6/0.4, 0.4/0.6, 0.8/0.2; tolerance 0.5, 1, 2 km; peak-only. Particles, members, time step, seeds and smoothing only in evaluation |
 | C16 | Rank flip and eligibility instability (p11; clarifies C04) | See below |
+| C17 | Forward hypotheses (p11, p12) | Best hypothesis is the point release at the peak bin. Moving release is centred on the bin; unavailable ones count as scheduled. A degraded best hypothesis cannot support a lead |
+| C18 | Ties and candidate sufficiency (p11; approved 2026-12-14) | See below |
+| C19 | Validation status and supported leads (p18, p19; approved 2026-12-14) | See below |
 
 **C06 precedence**, first match wins:
 
@@ -101,6 +104,32 @@ A result that reaches step 4 but fails a required gate, such as a sole degraded 
 Context: this was decided after M3.1 development results showed both kinds of change. It changes how
 they are named and reported, not any weight, threshold, radius or fixture, and it does not make a
 supported lead easier to obtain. It was fixed before any held-out run.
+
+**C18** (decision, after forward testing):
+
+- Sufficiency (`R0 ≥ 0.2`, `F ≥ 0.1`) is judged for each tested candidate on its own.
+- Candidates within 0.1 of the top `R` contend for the lead. None sufficient: `UNKNOWN_SOURCE`.
+  Two or more contenders with at least one sufficient: `AMBIGUOUS`.
+- A sufficient candidate more than 0.1 behind an insufficient leader does not contend:
+  `UNKNOWN_SOURCE`, as before.
+- In sensitivity checks, vessels tied for the top are all leaders; a different set of leaders is a
+  rank flip. Vessel IDs and input order never decide.
+- `BLOCKED` precedence, the sensitivity settings and the other abstention gates are unchanged.
+
+Context: it changed one development result (`UNKNOWN_SOURCE` to `AMBIGUOUS`) and no weight,
+threshold or fixture. It does not make a supported lead easier to obtain.
+
+**C19** (validation status):
+
+- A decision is algorithm output. Whether the methodology is validated is a separate record
+  (`atlas_science.validation`), keyed by the run's `methodology_id`; stored decisions and
+  artifacts are never rewritten.
+- Current methodology: scientific validation `FAILED`, complete scientific MVP acceptance
+  `NOT_MET` (F03, F07, AC09).
+- `SUPPORTED_LEADS` is shown as experimental algorithm output, never as a reliable identification
+  of a responsible vessel.
+- The V3 equations, thresholds, particle counts, grid, sensitivity settings and fixtures stay
+  frozen. A later method gets a new ID and is evaluated without tuning on held-out truth.
 
 ## Scope and isolation
 
