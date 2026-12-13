@@ -1,5 +1,7 @@
 """Decision rules. Forward evidence here is SYNTHETIC TEST INPUT, not a result of any simulation."""
 
+from itertools import permutations
+
 import pytest
 from conftest import WHEN
 
@@ -191,3 +193,86 @@ def test_an_ineligible_vessel_cannot_flip_the_final_ranking(config):
     outcome = decide(ranking(score("a", 0.9), score("b", 0.3), variants=(variant,)),
                      forward(a=0.6, b=0.2), config)
     assert outcome.decision.state == DecisionState.SUPPORTED_LEADS
+
+
+def degraded_forward(**values):
+    return {v: e.model_copy(update={"degraded": True}) for v, e in forward(**values).items()}
+
+
+def test_degraded_best_hypothesis_bars_a_supported_lead(config):
+    one = ranking(score("a", 0.9))
+    outcome = decide(one, degraded_forward(a=0.9), config)
+    check(outcome, DecisionState.UNKNOWN_SOURCE, ReasonCode.DEGRADED_EVIDENCE)
+    assert outcome.decision.degraded and not outcome.supported
+    close = decide(ranking(score("a", 0.8), score("b", 0.78)), degraded_forward(a=0.5, b=0.5),
+                   config)
+    check(close, DecisionState.AMBIGUOUS, ReasonCode.TOP_SCORES_WITHIN_MARGIN)
+
+
+# Q14 (C18): sufficiency is judged per candidate, and names or ordering never decide.
+
+
+def decide_named(config, names, candidates, order=None):
+    """`candidates` are (R0, F) pairs; `names` their vessel IDs, listed in `order`."""
+    order = order or range(len(candidates))
+    outcome = decide(
+        ranking(*(score(names[i], candidates[i][0]) for i in order)),
+        forward(**{names[i]: candidates[i][1] for i in order}), config)
+    return outcome.decision, len(outcome.supported)
+
+
+def every_naming_and_order(config, candidates):
+    """One result if the decision ignores vessel IDs and input order."""
+    indices = range(len(candidates))
+    results = [
+        decide_named(config, names, candidates, order)
+        for names in permutations("abcde"[: len(candidates)])
+        for order in permutations(indices)
+    ]
+    assert all(r == results[0] for r in results), {(r[0].state, r[0].reason_codes) for r in results}
+    return results[0]
+
+
+# R = 0.6 R0 + 0.4 F. FAILS has F below 0.1; the others pass both gates.
+FAILS = (0.77, 0.05)  # R 0.482
+TIES_IT = (0.7033333333333334, 0.15)  # R 0.482
+
+
+@pytest.mark.parametrize(("candidates", "state"), [
+    ([FAILS, TIES_IT], DecisionState.AMBIGUOUS),  # one sufficient, its equal fails a gate
+    ([(0.6, 0.3), (0.6, 0.3)], DecisionState.AMBIGUOUS),  # both sufficient
+    ([(0.6, 0.05), (0.6, 0.05)], DecisionState.UNKNOWN_SOURCE),  # neither sufficient
+    ([(0.6, 0.3), (0.6, 0.3), (0.77, 0.045)], DecisionState.AMBIGUOUS),  # mixed, all tied
+])
+def test_tied_scores(config, candidates, state):
+    decision, supported = every_naming_and_order(config, candidates)
+    assert decision.state == state and supported == 0
+    if state == DecisionState.AMBIGUOUS:
+        assert ReasonCode.TOP_SCORES_WITHIN_MARGIN in decision.reason_codes
+
+
+@pytest.mark.parametrize(("candidates", "state"), [
+    # The leader by R fails the F gate; a sufficient candidate is just behind, or ahead.
+    ([FAILS, (0.70, 0.15)], DecisionState.AMBIGUOUS),  # 0.482 against 0.480
+    ([FAILS, (0.71, 0.15)], DecisionState.AMBIGUOUS),  # 0.482 against 0.486
+    ([FAILS, (0.536666666666666666, 0.15)], DecisionState.AMBIGUOUS),  # exactly 0.1 behind
+    # More than the margin behind, so not an equal of the leader: still insufficient (p11).
+    ([FAILS, (0.5, 0.15)], DecisionState.UNKNOWN_SOURCE),  # 0.360
+    ([(0.6, 0.05), (0.59, 0.05)], DecisionState.UNKNOWN_SOURCE),
+])
+def test_near_tied_scores_and_mixed_sufficiency(config, candidates, state):
+    decision, supported = every_naming_and_order(config, candidates)
+    assert decision.state == state and supported == 0
+
+
+def test_a_tie_under_a_weight_pair_does_not_depend_on_names(config):
+    # 0.6/0.4: 0.66 against 0.51. 0.4/0.6: both 0.54. The second vessel co-leads there.
+    decision, supported = every_naming_and_order(config, [(0.9, 0.3), (0.45, 0.6)])
+    assert decision.state == DecisionState.AMBIGUOUS and supported == 0
+    assert ReasonCode.RANK_FLIP in decision.reason_codes
+
+
+def test_invalid_inputs_block_whatever_the_ties(config):
+    outcome = decide(ranking(score("a", 0.77), score("b", 0.77)), forward(a=0.3, b=0.3), config,
+                     blocked=(ReasonCode.INVALID_FORCING,))
+    check(outcome, DecisionState.BLOCKED, ReasonCode.INVALID_FORCING)

@@ -3,7 +3,13 @@
     BLOCKED > UNKNOWN_SOURCE > AMBIGUOUS > SUPPORTED_LEADS
 
 A supported lead needs valid forward evidence; without it the decision is either an abstention that
-forward testing cannot change, or nothing at all (pending). A supported lead is a lead to
+forward testing cannot change, or nothing at all (pending).
+
+Sufficiency (R0 and F gates) is judged per candidate. Every tested candidate within the ambiguity
+margin of the top R contends for the lead: none sufficient is UNKNOWN_SOURCE, any sufficient one
+beside another contender is AMBIGUOUS. Vessel IDs and input order never decide (C18).
+
+SUPPORTED_LEADS is experimental algorithm output; see `validation`. A supported lead is a lead to
 investigate, not an identified polluter. Candidate-specific forward consistency shares the
 transport model and is not independent verification. An unknown source is always possible.
 """
@@ -20,6 +26,7 @@ from atlas_science.ranking import (
     PreliminaryRanking,
     PreliminaryStatus,
     VariantChange,
+    co_leaders,
     variant_change,
 )
 
@@ -36,6 +43,7 @@ class ForwardEvidence(BaseModel):
     scheduled_hypotheses: int
     valid_hypotheses: int
     best_hypothesis_valid: bool
+    degraded: bool = False  # the best hypothesis lost too much mass to support a lead
 
     @property
     def usable(self) -> bool:
@@ -73,12 +81,8 @@ def _abstention_reasons(ranking: PreliminaryRanking) -> list[ReasonCode]:
     return [ReasonCode.INSUFFICIENT_EVIDENCE]
 
 
-def _leader(scores: Mapping[str, float]) -> str:
-    return min(scores, key=lambda v: (-scores[v], v))
-
-
-def _final_changes(ranking, tested, forward, config, leader) -> set[VariantChange]:
-    """How the leader changes across every final weight pair and tolerance radius.
+def _final_changes(ranking, tested, forward, config, leaders) -> set[VariantChange]:
+    """How the leaders change across every final weight pair and tolerance radius.
 
     Only tested candidates are compared, and in each radius only those eligible there.
     """
@@ -92,7 +96,7 @@ def _final_changes(ranking, tested, forward, config, leader) -> set[VariantChang
                 for v in tested
                 if v in eligible
             }
-            changes.add(variant_change(leader, _leader(final) if final else None))
+            changes.add(variant_change(leaders, co_leaders(final)))
     return changes
 
 
@@ -146,22 +150,31 @@ def decide(
         + scoring.forward_weight * forward[v].forward_median_iou
         for v in tested
     }
-    leader = _leader(final)
     gates = config.gates
-    if (scores[leader] < gates.min_preliminary_score - _EPS
-            or forward[leader].forward_median_iou < gates.min_forward_score - _EPS):
+    top = max(final.values())
+    contenders = [v for v in tested if top - final[v] <= gates.ambiguity_margin + _EPS]
+    sufficient = [
+        v for v in contenders
+        if scores[v] >= gates.min_preliminary_score - _EPS
+        and forward[v].forward_median_iou >= gates.min_forward_score - _EPS
+    ]
+    if not sufficient:
         return _outcome(
             DecisionState.UNKNOWN_SOURCE, [ReasonCode.INSUFFICIENT_EVIDENCE], degraded,
             final=final)
 
-    reasons = []
-    ordered = sorted(final.values(), reverse=True)
-    if len(ordered) > 1 and ordered[0] - ordered[1] <= gates.ambiguity_margin + _EPS:
-        reasons.append(ReasonCode.TOP_SCORES_WITHIN_MARGIN)
+    leaders = co_leaders(final)
+    reasons = [ReasonCode.TOP_SCORES_WITHIN_MARGIN] if len(contenders) > 1 else []
     reasons += _sensitivity_reasons(
-        ranking, _final_changes(ranking, tested, forward, config, leader))
+        ranking, _final_changes(ranking, tested, forward, config, leaders))
     if ranking.plausible_untested or len(tested) < len(ranking.shortlist):
         reasons.append(ReasonCode.PLAUSIBLE_UNTESTED_ALTERNATIVE)
+    leader_degraded = any(forward[v].degraded for v in leaders)
     if reasons:
-        return _outcome(DecisionState.AMBIGUOUS, reasons, degraded, final=final)
-    return _outcome(DecisionState.SUPPORTED_LEADS, [], False, [leader], final)
+        return _outcome(
+            DecisionState.AMBIGUOUS, reasons, degraded or leader_degraded, final=final)
+    if leader_degraded:
+        return _outcome(
+            DecisionState.UNKNOWN_SOURCE, [ReasonCode.DEGRADED_EVIDENCE], True, final=final)
+    # No reason left means one contender, which is the sufficient one and the leader.
+    return _outcome(DecisionState.SUPPORTED_LEADS, [], False, sufficient, final)

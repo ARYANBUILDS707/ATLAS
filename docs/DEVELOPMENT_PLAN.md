@@ -117,6 +117,8 @@ untested alternatives (p17).
   labelled shared-model consistency. Gates: top tested R0 < 0.2 or F < 0.1 gives insufficient
   evidence; top two R within 0.1, rank flips or plausible untested gives AMBIGUOUS.
 - **Settled:** Q13 (C16): forward evidence removes neither a rank flip nor eligibility instability.
+- **Settled:** Q14 (C18), Q15 (C19). Scientific validation FAILED; MVP acceptance NOT MET.
+- **Deferred:** recalibration, until after M3.4, M4.1 and M4.3; any new method is versioned.
 
 ### M3.3 Conditional forward forecasting
 - **Depends:** M1.3, M2.1. **Priority:** P1.
@@ -127,14 +129,14 @@ untested alternatives (p17).
 ### M3.4 Job execution and run API
 - **Depends:** M2.2, M3.2. **Priority:** P0.
 - **Deliverables:** `ProcessPoolExecutor` implementation of the executor interface; run creation,
-  job status, cancel and result endpoints (p13); orphaned-job handling (A06).
+  job status, cancel and result endpoints (p13), with validation status (C19); orphaned-job handling (A06).
 - **Acceptance:** eligibility and preflight repeated at admission; legal state transitions; no
   partial results; no scientific computation inside HTTP requests.
 
 ### M4.1 Investigator dashboard and timeline
 - **Depends:** M3.2, M3.4 (skeleton may start after M0.3). **Priority:** P0.
 - **Deliverables:** case header, map, UTC timeline, candidates, footprint comparison, decision
-  panel, export control (p14).
+  panel, export control (p14); validation status and experimental label (C19).
 - **Acceptance:** UI part of AC10; keyboard timeline control; scoring cadence shown separately from
   display cadence; real job status; works offline; no mock results shown as science.
 
@@ -148,7 +150,7 @@ untested alternatives (p17).
 
 ### M4.3 Evidence reports and integrity verification
 - **Depends:** M3.2, M4.1. **Priority:** P0.
-- **Deliverables:** ReportLab/Matplotlib report; export set; manifest; verification script.
+- **Deliverables:** ReportLab/Matplotlib report; export set; manifest; verification script; validation status and limitations (C19).
 - **Acceptance:** integrity part of AC10 (altered or missing files detected); report states
   limitations and NOT RUN items; no legal admissibility claim.
 

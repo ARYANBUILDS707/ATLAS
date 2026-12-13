@@ -18,6 +18,7 @@ from shapely.geometry import mapping
 from atlas_science.backtrack import BacktrackResult
 from atlas_science.config import canonical_json
 from atlas_science.density import Grid, OriginDensity, Quality
+from atlas_science.validation import METHODOLOGY_ID
 
 SEMANTICS = (
     "Model-conditional origin plausibility. Not a probability of the source location, not a "
@@ -268,3 +269,76 @@ def build_ranking_artifact(ranking, outcome, config, provenance: Mapping[str, ob
         "preliminary": ranking.model_dump(mode="json"),
         "decision": None if outcome is None else outcome.decision.model_dump(mode="json"),
     })
+
+
+def final_ranking(ranking, result, config) -> dict:
+    """R for tested candidates, under every final weight pair and tolerance radius."""
+    evidence = {c.vessel_id: c.evidence for c in result.candidates}
+    final = result.outcome.final_scores
+    baseline = {s.vessel_id: s.preliminary_score for s in ranking.scores}
+    radii = {"baseline": ranking.scores} | {
+        v.name: v.scores for v in ranking.variants if v.name != "peak_only"
+    }
+    sensitivity = []
+    for name, scores in radii.items():
+        eligible = {s.vessel_id: s.preliminary_score for s in scores if not s.exclusions}
+        for weight_r0, weight_f in config.sensitivity.final_weight_pairs:
+            values = {
+                v: weight_r0 * eligible[v] + weight_f * evidence[v].forward_median_iou
+                for v in final if v in eligible
+            }
+            sensitivity.append({
+                "tolerance": name, "weight_r0": weight_r0, "weight_f": weight_f,
+                "order": sorted(values, key=lambda v: (-values[v], v)), "scores": values,
+            })
+    return {
+        "preliminary_order": [s.vessel_id for s in ranking.scores if not s.exclusions],
+        "final_order": sorted(final, key=lambda v: (-final[v], v)),
+        "candidates": [
+            {"vessel_id": c.vessel_id, "R0": baseline[c.vessel_id], "F": c.median_iou,
+             "R": final.get(c.vessel_id)}
+            for c in result.candidates
+        ],
+        "sensitivity": sensitivity,
+        "rank_flip": ranking.rank_flip,
+        "eligibility_instability": ranking.eligibility_instability,
+        "plausible_untested": list(ranking.plausible_untested),
+        "decision": result.outcome.decision.model_dump(mode="json"),
+        "supported": list(result.outcome.supported),
+    }
+
+
+def build_forward_artifacts(
+    ranking, result, config, provenance: Mapping[str, object]
+) -> dict[str, bytes]:
+    grid = result.grid
+    masks = {"observed": (("y", "x"), result.observed.astype("i1"))}
+    if result.masks:
+        masks["simulated"] = (("hypothesis", "y", "x"), np.stack(result.masks).astype("i1"))
+    data = xr.Dataset(
+        masks,
+        coords={"y": ("y", grid.y_centres, {"units": "m"}),
+                "x": ("x", grid.x_centres, {"units": "m"})},
+        attrs={"crs": grid.crs_proj4, "cell_size_m": grid.cell_m,
+               "observed_rule": "cell centre inside the slick",
+               "simulated_rule": "90% highest-density mass region of surviving particles",
+               "hypotheses": json.dumps(result.simulated)},
+    )
+    header = {
+        "semantics": "Shared-model consistency, not independent verification. Scores are "
+                     "compatibility indices, not probabilities. A supported lead is a lead to "
+                     "investigate, not an identified polluter. An unknown source remains possible.",
+        "methodology_id": METHODOLOGY_ID,
+        "config_sha256": config.sha256(),
+        "provenance": json.loads(canonical_json(dict(provenance))),
+    }
+    return {
+        "forward_evidence.json": _json({
+            **header,
+            "observed_cells": int(result.observed.sum()),
+            "cell_size_m": grid.cell_m,
+            "candidates": [c.model_dump(mode="json") for c in result.candidates],
+        }),
+        "forward_masks.nc": _netcdf(data),
+        "final_ranking.json": _json({**header, **final_ranking(ranking, result, config)}),
+    }

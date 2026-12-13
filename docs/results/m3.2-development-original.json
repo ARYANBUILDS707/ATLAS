@@ -1,0 +1,365 @@
+{
+ "19ad862370f1": {
+  "case": "F05b",
+  "state": "BLOCKED"
+ },
+ "32f3840106b2": {
+  "candidates": [
+   {
+    "F": null,
+    "R": null,
+    "R0": 0.6352931841504106,
+    "best_iou": null,
+    "min_iou": null,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 0,
+    "vessel_id": "SYN9508458"
+   },
+   {
+    "F": null,
+    "R": null,
+    "R0": 0.3899205728285494,
+    "best_iou": null,
+    "min_iou": null,
+    "role": "source",
+    "scheduled": 2,
+    "valid": 0,
+    "vessel_id": "SYN2445911"
+   }
+  ],
+  "case": "F01b",
+  "degraded": true,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": false,
+  "reasons": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "state": "UNKNOWN_SOURCE",
+  "supported": []
+ },
+ "3b6da7f53ef1": {
+  "candidates": [
+   {
+    "F": 0.05,
+    "R": 0.48404689138876233,
+    "R0": 0.7734114856479373,
+    "best_iou": 0.05,
+    "min_iou": 0.05,
+    "role": "other",
+    "scheduled": 2,
+    "valid": 1,
+    "vessel_id": "SYN8966725"
+   },
+   {
+    "F": 0.1488095238095238,
+    "R": 0.47754054439917626,
+    "R0": 0.6966945581256112,
+    "best_iou": 0.38,
+    "min_iou": 0.0,
+    "role": "source",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN2271173"
+   },
+   {
+    "F": 0.13952380952380952,
+    "R": 0.28939824949811793,
+    "R0": 0.38931454281432354,
+    "best_iou": 0.16,
+    "min_iou": 0.11904761904761904,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN1472110"
+   },
+   {
+    "F": 0.11976744186046512,
+    "R": 0.24375160735308293,
+    "R0": 0.3264077176814948,
+    "best_iou": 0.14035087719298245,
+    "min_iou": 0.061224489795918366,
+    "role": "near-miss",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN8470260"
+   }
+  ],
+  "case": "F02",
+  "degraded": false,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": true,
+  "reasons": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "state": "UNKNOWN_SOURCE",
+  "supported": []
+ },
+ "4871863fc7e2": {
+  "candidates": [],
+  "case": "F07a",
+  "degraded": false,
+  "preliminary_instability": true,
+  "preliminary_rank_flip": false,
+  "reasons": [
+   "ELIGIBILITY_INSTABILITY",
+   "PLAUSIBLE_UNTESTED_ALTERNATIVE"
+  ],
+  "state": "AMBIGUOUS",
+  "supported": []
+ },
+ "507609de641f": {
+  "candidates": [
+   {
+    "F": null,
+    "R": null,
+    "R0": 0.4233076263924589,
+    "best_iou": null,
+    "min_iou": null,
+    "role": "source",
+    "scheduled": 2,
+    "valid": 0,
+    "vessel_id": "SYN6165415"
+   }
+  ],
+  "case": "F01a",
+  "degraded": true,
+  "preliminary_instability": true,
+  "preliminary_rank_flip": false,
+  "reasons": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "state": "UNKNOWN_SOURCE",
+  "supported": []
+ },
+ "8c2462d0787f": {
+  "case": "F05a",
+  "state": "BLOCKED"
+ },
+ "d6d66a840348": {
+  "candidates": [
+   {
+    "F": 0.13863636363636364,
+    "R": 0.4275910307754784,
+    "R0": 0.6202274755348882,
+    "best_iou": 0.20454545454545456,
+    "min_iou": 0.07272727272727272,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN7096934"
+   },
+   {
+    "F": 0.08739495798319327,
+    "R": 0.24523727862115274,
+    "R0": 0.3504654923797924,
+    "best_iou": 0.17647058823529413,
+    "min_iou": 0.03636363636363636,
+    "role": "near-miss",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN7545203"
+   },
+   {
+    "F": 0.07662947739283618,
+    "R": 0.2294275031688427,
+    "R0": 0.3312928536861804,
+    "best_iou": 0.07692307692307693,
+    "min_iou": 0.07633587786259542,
+    "role": "other",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN1301481"
+   },
+   {
+    "F": 0.023809523809523808,
+    "R": 0.20373015640329858,
+    "R0": 0.32367724479914844,
+    "best_iou": 0.047619047619047616,
+    "min_iou": 0.0,
+    "role": "other",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN4615098"
+   }
+  ],
+  "case": "F03",
+  "degraded": false,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": false,
+  "reasons": [],
+  "state": "SUPPORTED_LEADS",
+  "supported": [
+   "wrong-time"
+  ]
+ },
+ "dac346ae313e": {
+  "candidates": [
+   {
+    "F": 0.10312426591496358,
+    "R": 0.5624191538578223,
+    "R0": 0.868615745819728,
+    "best_iou": 0.20454545454545456,
+    "min_iou": 0.0,
+    "role": "companion",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN3355481"
+   },
+   {
+    "F": 0.12777777777777777,
+    "R": 0.5419151746391153,
+    "R0": 0.8180067725466736,
+    "best_iou": 0.1875,
+    "min_iou": 0.0,
+    "role": "source",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN2051035"
+   },
+   {
+    "F": 0.14343126385809313,
+    "R": 0.5323629894937959,
+    "R0": 0.7916508065842645,
+    "best_iou": 0.20930232558139536,
+    "min_iou": 0.0,
+    "role": "companion",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN0561907"
+   }
+  ],
+  "case": "F06",
+  "degraded": false,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": true,
+  "reasons": [
+   "TOP_SCORES_WITHIN_MARGIN",
+   "RANK_FLIP",
+   "PLAUSIBLE_UNTESTED_ALTERNATIVE"
+  ],
+  "state": "AMBIGUOUS",
+  "supported": []
+ },
+ "ee1865915fa8": {
+  "candidates": [
+   {
+    "F": 0.043859649122807015,
+    "R": 0.159548043399906,
+    "R0": 0.23667363958463866,
+    "best_iou": 0.07894736842105263,
+    "min_iou": 0.008771929824561403,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN7788040"
+   }
+  ],
+  "case": "F04",
+  "degraded": false,
+  "preliminary_instability": true,
+  "preliminary_rank_flip": false,
+  "reasons": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "state": "UNKNOWN_SOURCE",
+  "supported": []
+ },
+ "f49fea2b8e3f": {
+  "case": "F05c",
+  "state": "BLOCKED"
+ },
+ "f600c0aff2af": {
+  "candidates": [
+   {
+    "F": 0.15485264227642276,
+    "R": 0.37676546955019724,
+    "R0": 0.5247073543993802,
+    "best_iou": 0.1951219512195122,
+    "min_iou": 0.11458333333333333,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN9902127"
+   },
+   {
+    "F": 0.16875981161695447,
+    "R": 0.3801064158946212,
+    "R0": 0.5210041520797324,
+    "best_iou": 0.1836734693877551,
+    "min_iou": 0.15384615384615385,
+    "role": "near-miss",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN4671989"
+   },
+   {
+    "F": 0.05576441102756892,
+    "R": 0.20332843796556785,
+    "R0": 0.3017044559242338,
+    "best_iou": 0.12149532710280374,
+    "min_iou": 0.0,
+    "role": "source",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN2393387"
+   }
+  ],
+  "case": "F02",
+  "degraded": false,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": true,
+  "reasons": [
+   "TOP_SCORES_WITHIN_MARGIN",
+   "RANK_FLIP"
+  ],
+  "state": "AMBIGUOUS",
+  "supported": []
+ },
+ "fbb34c57f1d5": {
+  "candidates": [
+   {
+    "F": 0.045118047218887555,
+    "R": 0.38153708747821075,
+    "R0": 0.6058164476510929,
+    "best_iou": 0.125,
+    "min_iou": 0.022727272727272728,
+    "role": "near-miss",
+    "scheduled": 4,
+    "valid": 4,
+    "vessel_id": "SYN3643008"
+   },
+   {
+    "F": 0.03571428571428571,
+    "R": 0.19625024735426483,
+    "R0": 0.30327422178091756,
+    "best_iou": 0.07142857142857142,
+    "min_iou": 0.0,
+    "role": "other",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN5646274"
+   },
+   {
+    "F": 0.044884169884169885,
+    "R": 0.1475048224650034,
+    "R0": 0.21591859085222576,
+    "best_iou": 0.05405405405405406,
+    "min_iou": 0.03571428571428571,
+    "role": "wrong-time",
+    "scheduled": 2,
+    "valid": 2,
+    "vessel_id": "SYN9513285"
+   }
+  ],
+  "case": "F07b",
+  "degraded": false,
+  "preliminary_instability": false,
+  "preliminary_rank_flip": false,
+  "reasons": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "state": "UNKNOWN_SOURCE",
+  "supported": []
+ }
+}

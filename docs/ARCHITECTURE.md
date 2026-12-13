@@ -4,7 +4,7 @@ Planned design. Implemented so far (M0.3): health and case endpoints, the databa
 contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
 intake with geometry and review, environmental forcing with interpolation and preflight, the
 particle transport solver, ensemble backtracking with origin surfaces, AIS intake with space-time
-compatibility, and preliminary ranking with the decision rules. Science is defined by V3; differences are in
+compatibility, preliminary ranking with the decision rules, and candidate forward testing. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -243,13 +243,53 @@ leader to none or none to leader is eligibility instability (C16). A vessel shor
 variant is plausible untested.
 
 **Decision** (`decision.py`): `BLOCKED` > `UNKNOWN_SOURCE` > `AMBIGUOUS` > `SUPPORTED_LEADS`. With
-forward evidence, `R = 0.6 R0 + 0.4 F` for tested candidates only; `F < 0.1` abstains; top two
-within 0.1, a rank flip, eligibility instability (both also checked over final weights and radii) or
-any untested alternative is ambiguous. Without forward evidence the result is pending, except an abstention that testing cannot
+forward evidence, `R = 0.6 R0 + 0.4 F` for tested candidates only. Candidates within 0.1 of the top
+`R` contend: none passing `R0 ≥ 0.2` and `F ≥ 0.1` abstains; more than one, a rank flip, eligibility
+instability (both also checked over final weights and radii) or any untested alternative is
+ambiguous. Ties make every tied vessel a leader, so IDs and order never decide (C18). Without
+forward evidence the result is pending, except an abstention that testing cannot
 change.
 
 `services/rank` writes `candidates` rows (`F` and `R` null), `ranking.json` and, only for such an
 abstention, the run's decision, which the database then keeps immutable.
+
+## Forward consistency
+
+For each shortlisted vessel (`forward.py`), fixed before simulating: release bins at the peak time
+and the best f at least 30 min away; per bin a point release and a moving release over ±15 min
+(`UNAVAILABLE` without supported positions, still counted as scheduled). The point release at the
+peak is the best hypothesis. 200 particles each, the backtrack's members, common random numbers
+across vessels. Observed mask: cells whose centre is in the slick; simulated: 90% mass region.
+Survival below 0.5 or an empty mask is invalid; a degraded best hypothesis bars a supported lead.
+`F` = median valid IoU; `R = 0.6 R0 + 0.4 F` when at least half the scheduled and the best are valid.
+
+`services/forward` adds `forward_evidence.json`, `forward_masks.nc`, `final_ranking.json` and
+`final_manifest.json`, fills the candidate columns and publishes the decision.
+`services/inference.run_inference` chains all stages; failed preflight returns `BLOCKED` with no run.
+M3.4 will run it as a job.
+
+## Validation status (C19)
+
+A contract for M3.4, M4.1 and M4.3; nothing serves or displays it yet. A run records
+`summary.forward.methodology_id` (also in the forward artifacts). Consumers call
+`atlas_science.validation.validation_status(id)`:
+
+| Field | Meaning |
+|---|---|
+| `methodology_id` | The ID asked about |
+| `scientific_validation` | `FAILED` or `NOT_ASSESSED` |
+| `mvp_acceptance` | `NOT_MET` |
+| `failed_criteria` | Test and acceptance IDs that failed |
+| `limitations` | Codes with statements |
+| `supported_leads_label` | Text that must accompany `SUPPORTED_LEADS` |
+
+- API: run results carry `validation` beside `decision`, never merged into it.
+- Dashboard: the status and, for `SUPPORTED_LEADS`, the label are visible with the decision, not
+  only in a tooltip or details panel.
+- Evidence reports: state status, failed criteria, limitations and label next to the decision, with
+  the date the status was read.
+- A run without an ID (abstention at ranking, blocked inputs) or with an unknown one is
+  `NOT_ASSESSED`.
 
 ## Jobs and artifacts
 

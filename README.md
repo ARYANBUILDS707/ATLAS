@@ -9,9 +9,12 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Preliminary ranking and abstention rules (M3.1) on top of AIS compatibility, ensemble backtracking,
-forcing preflight, slick intake, synthetic data and a frontend shell. Forward testing is not built, so no
-supported lead can be produced.
+The investigation chain runs end to end in Python (M3.2): backtracking, AIS compatibility, ranking,
+forward consistency and a decision. There is no job, API or dashboard for it yet.
+
+**Scientific validation: FAILED. Complete scientific MVP acceptance: NOT MET.** On development cases
+it produced one false supported lead and no correct one. `SUPPORTED_LEADS` is experimental algorithm
+output, not a reliable identification of a responsible vessel.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout

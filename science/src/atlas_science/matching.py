@@ -192,6 +192,17 @@ def _positions(track: _Track, times: np.ndarray, max_gap_s: float, max_knots: fl
     return status, reason, lon, lat, np.where(exact, upper, a), np.where(exact, upper, a + 1)
 
 
+def positions_at(
+    records: Sequence[AisRecord], seconds: np.ndarray, config: ScientificConfig
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(status, lon, lat) of one vessel at arbitrary UTC epoch seconds, under the matching rules."""
+    status, _, lon, lat, _, _ = _positions(
+        _Track(records), np.asarray(seconds, float),
+        config.matching.max_gap_minutes * 60, config.matching.max_speed_knots,
+    )
+    return status, lon, lat
+
+
 def _anomalies(
     track: _Track, stamp, max_gap_s: float, max_knots: float, others: list[np.ndarray]
 ) -> list[Anomaly]:
