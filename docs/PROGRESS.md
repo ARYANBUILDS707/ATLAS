@@ -9,8 +9,8 @@ A test is PASS only with recorded evidence.
 |---|---|---|
 | M0.1 Repository foundation | P0 | COMPLETE, approved |
 | M0.2 Backend, frontend, PostGIS | P0 | COMPLETE; manually verified and merged into `develop`; truth isolation DEFERRED |
-| M0.3 Database models and API contracts | P0 | COMPLETE, approved (uncommitted) |
-| M1.1 Synthetic truth generator | P0 | NOT STARTED |
+| M0.3 Database models and API contracts | P0 | COMPLETE, approved and merged |
+| M1.1 Synthetic truth generator | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M1.2 Slick intake and geometry | P0 | NOT STARTED |
 | M1.3 Environmental providers and preflight | P0 | NOT STARTED |
 | M2.1 Vectorized transport solver | P0 | NOT STARTED |
@@ -110,17 +110,50 @@ is now 114 of 114. Carried forward:
 - Run gate for unreviewed or rejected slicks (D30) and decision immutability (D31) are recorded,
   not implemented.
 
+## M1.1 verification (2026-12-13, branch `feature/synthetic-generator`)
+
+These test the generator and its data. No inference algorithm exists, so no F, B or AC item has run.
+
+| # | Check (`evaluation/` unless stated) | Result |
+|---|---|---|
+| 1 | RK4 against meridian arc, parallel circle and rhumb line over 12 h; fourth-order convergence | PASS, < 1 m |
+| 2 | Zero velocity without spreading | PASS, exact |
+| 3, 4 | Same seed byte-identical; other seed differs; `generate --check` | PASS |
+| 5 | UTC stamps and WGS84 coordinates | PASS |
+| 6 | NetCDF variables, units, axes, masks | PASS |
+| 7 | Slick polygons valid; accepted by PostGIS constraints (`backend/`) | PASS |
+| 8 | AIS order, uniqueness, speed against SOG | PASS |
+| 9-11 | Wrong-time crossings, F04 gap, F05 damage, F03 source absent | PASS |
+| 12 | Manifest and frozen-registry integrity; edit, removal and addition detected | PASS |
+| 13 | Leakage scan of inputs; domain follows the slick, not the release | PASS |
+| 14 | Development and held-out seeds and folders disjoint | PASS |
+| 15 | `science` 25 of 25; `backend` 144 of 144; `alembic check` | PASS |
+
+**Test counts.** `evaluation`: 36 of 36, also from a clean copy. `backend`: 144 (114 earlier plus 30
+fixture contract tests). `science`: 25. Browser tests NOT RUN: the frontend did not change.
+
+**Runtimes** (Apple Silicon): development 12 cases in 2.7 s; held-out 16 in 4.1 s.
+
+**Sizes.** 28 cases: development 3.47 MB, held-out 5.16 MB, truth 0.22 MB; largest file 184 KB.
+
+**Mismatch, development cases.** Without spreading, drift under the true fields plus bias ends
+0.15-2.9 km from drift under the fields in `forcing.nc` (ages 3.6-8.2 h; windage held at truth).
+
+**Fixed during development, before freezing:** wrong-time offset measured from the release start,
+so the vessel could pass during the seep; exclusion zone followed the source vessel instead of the
+release location; wrong-time vessel crossed exactly at the release point (D36).
+
 ## Scientific tests
 
 | Item | Result | Evidence |
 |---|---|---|
-| F01 | NOT RUN | |
-| F02 | NOT RUN | |
-| F03 | NOT RUN | |
-| F04 | NOT RUN | |
-| F05 | NOT RUN | |
-| F06 | NOT RUN | |
-| F07 | NOT RUN | |
+| F01 | NOT RUN | Fixture generated (M1.1); no inference |
+| F02 | NOT RUN | Fixture generated (M1.1); no inference |
+| F03 | NOT RUN | Fixture generated (M1.1); no inference |
+| F04 | NOT RUN | Fixture generated (M1.1); no inference |
+| F05 | NOT RUN | Fixture generated (M1.1); no inference |
+| F06 | NOT RUN | Fixture generated (M1.1); no inference |
+| F07 | NOT RUN | Fixture generated (M1.1); no inference |
 | B1 | NOT RUN | |
 | B2 | NOT RUN | |
 | B3 | NOT RUN | |
@@ -146,6 +179,14 @@ is now 114 of 114. Carried forward:
 | M0.2 | Frontend servers listened on the local network | Fixed: bound to 127.0.0.1 |
 
 ## Limitations and prerequisites
+
+- Synthetic data only: open water, no coastline (land-crossing rejection is not exercised), gently
+  curving tracks, sparse traffic.
+- Truth and generator share the repository and author. Held-out tests read held-out truth to check
+  construction; no inference has been tuned against it.
+- Mismatch is moderate and lies within V3's ensemble ranges, which may favour the inference engine.
+- F05a (short time coverage) could also be handled by an explicit horizon reduction (p7).
+- Byte-identical regeneration is expected only on the same platform and locked versions.
 
 - Only case endpoints exist. Assets, slicks, runs, jobs and candidates have tables and schemas but
   no API; no executor, artifact store or data provider is implemented.

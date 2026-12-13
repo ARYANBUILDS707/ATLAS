@@ -39,6 +39,12 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D30 | A run on an unreviewed or rejected slick is refused before scientific job execution, with a structured reason and audit event (C08, resolves Q12). Implement in M1.2 and the execution workflow | A refusal is not an attribution outcome | Every path that starts a job must apply the gate | Move the gate into a shared run-admission service |
 | D31 | Published scientific decisions become immutable. Enforce when result publication is implemented | Exported evidence must not change afterwards | Corrections need a new run | Superseding-run links |
 
+| D32 | Synthetic mismatch and perturbation magnitudes as listed in `evaluation/README.md` (approved with the M1.1 plan) | Creates controlled, reproducible mismatch | Not calibrated; shapes how hard evaluation is | New generator version with a new held-out set |
+| D33 | 12 development and 16 held-out cases; held-out manifest and truth hashes frozen 2026-12-13 | Fixed before inference code exists | Same developer can read truth; protection is procedural | Held-out set kept by another person |
+| D34 | Opaque case folders; no seed or family in investigation inputs | A seed plus the generator rebuilds truth | Mapping needs the truth file | Private truth store |
+| D35 | `forcing.nc` is NetCDF3 written by SciPy | No HDF5 dependency; byte-reproducible | Real products are usually NetCDF4 | Add a NetCDF4 backend with real-data adapters |
+| D36 | Added during M1.1, before freezing: wrong-time crossings offset 200-1200 m, and a vessel passing 5.5-12 km from the release at release time | Exact crossings revealed the release point; source-present cases were nearly trivial | Departs from the approved plan by one extra vessel | Revisit only with a new held-out set |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled

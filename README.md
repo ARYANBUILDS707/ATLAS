@@ -9,8 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Data contracts (M0.3): database schema, API contracts, case endpoints and a frontend shell. There are no
-scientific algorithms yet, and no scientific test has been run.
+Synthetic evaluation data (M1.1) on top of the database, API contracts and frontend shell. There is no
+inference algorithm yet, and no scientific test of one has been run.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -81,6 +81,17 @@ curl -X POST http://127.0.0.1:8001/api/v1/cases -H 'Content-Type: application/js
 (cd frontend && pnpm test:e2e)                       # ports 3000 and 8001 must be free
 (cd frontend && ATLAS_E2E_OUTAGE=1 pnpm test:e2e)    # also stops and restarts the ATLAS database
 ```
+
+### Synthetic fixtures
+
+```sh
+(cd evaluation && uv sync --locked)
+(cd evaluation && uv run python -m atlas_evaluation.verify)
+(cd evaluation && uv run python -m atlas_evaluation.generate --check)
+(cd evaluation && uv run pytest)
+```
+
+Equations, assumptions and regeneration rules: [evaluation/README.md](evaluation/README.md).
 
 ### Stop
 
