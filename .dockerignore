@@ -1,0 +1,15 @@
+# Guard for future image builds with the repository root as context.
+# No inference image exists yet, so truth isolation is not yet verified.
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+evaluation/
+data/raw/
+data/processed/
+artifacts/
+**/node_modules/
+**/.venv/
+**/.next/
+**/__pycache__/

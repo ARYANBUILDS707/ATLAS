@@ -1,6 +1,6 @@
 # Architecture
 
-Planned design; nothing here is implemented yet. Science is defined by V3; differences are in
+Planned design. M0.2 implements the API health checks, database connection and frontend shell only. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -89,6 +89,13 @@ dependency versions, code commit and settings.
 - A process pool does not restrict file access, so evaluation runs use the containerized API.
   Running the API natively gives no enforced isolation.
 - A test will check that `backend/` and `science/` contain no reference to truth paths.
+
+### Future inference container
+
+Today the API runs natively on the host, so truth isolation is not enforced. When the inference
+image is built: copy only `backend/` and `science/` into it, never `evaluation/`; mount no parent
+directory that contains truth; and test the built image and running container for its absence.
+The root `.dockerignore` is a first guard only.
 
 ## Security (p14)
 

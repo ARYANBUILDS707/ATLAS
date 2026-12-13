@@ -1,0 +1,31 @@
+[project]
+name = "atlas-backend"
+version = "0.1.0"
+description = "ATLAS API and persistence"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.20,<2",
+    "fastapi>=0.168,<0.169",
+    "psycopg[binary]>=3.3,<4",
+    "pydantic-settings>=2.16,<3",
+    "sqlalchemy>=2.1,<2.2",
+    "uvicorn>=0.56,<0.57",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "atlas_api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs the ATLAS PostGIS container"]
+addopts = "--strict-markers"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29,<0.30",
+    "pytest>=9.2,<10",
+]
