@@ -1,0 +1,97 @@
+# Pre-registered on 2026-12-13, before any inference code exists. Evaluator-only: never mount or
+# copy this file into an inference runtime. Do not edit a held-out entry after freezing.
+
+[[dev]]
+family = "F01"
+variant = "a"
+seed = 1101
+[[dev]]
+family = "F01"
+variant = "b"
+seed = 1102
+[[dev]]
+family = "F02"
+seed = 1201
+[[dev]]
+family = "F02"
+seed = 1202
+[[dev]]
+family = "F03"
+seed = 1301
+[[dev]]
+family = "F04"
+seed = 1401
+[[dev]]
+family = "F05"
+variant = "a"
+seed = 1501
+[[dev]]
+family = "F05"
+variant = "b"
+seed = 1502
+[[dev]]
+family = "F05"
+variant = "c"
+seed = 1503
+[[dev]]
+family = "F06"
+seed = 1601
+[[dev]]
+family = "F07"
+variant = "a"
+seed = 1701
+[[dev]]
+family = "F07"
+variant = "b"
+seed = 1702
+
+[[heldout]]
+family = "F02"
+seed = 902101
+[[heldout]]
+family = "F02"
+seed = 902102
+[[heldout]]
+family = "F02"
+seed = 902103
+[[heldout]]
+family = "F02"
+seed = 902104
+[[heldout]]
+family = "F02"
+seed = 902105
+[[heldout]]
+family = "F02"
+seed = 902106
+[[heldout]]
+family = "F03"
+seed = 903101
+[[heldout]]
+family = "F03"
+seed = 903102
+[[heldout]]
+family = "F03"
+seed = 903103
+[[heldout]]
+family = "F04"
+seed = 904101
+[[heldout]]
+family = "F04"
+seed = 904102
+[[heldout]]
+family = "F06"
+seed = 906101
+[[heldout]]
+family = "F06"
+seed = 906102
+[[heldout]]
+family = "F06"
+seed = 906103
+[[heldout]]
+family = "F07"
+variant = "a"
+seed = 907101
+[[heldout]]
+family = "F07"
+variant = "b"
+seed = 907102

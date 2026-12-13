@@ -1,0 +1,14 @@
+{
+ "bounding_box": {
+  "max_lat": 17.3,
+  "max_lon": 71.0,
+  "min_lat": 14.9,
+  "min_lon": 68.6
+ },
+ "case_id": "dac346ae-313e-5aeb-a0e2-02275096fe91",
+ "data_mode": "synthetic",
+ "horizon_hours": 12,
+ "observation_time": "2026-03-23T11:10:00Z",
+ "review_status": "pending",
+ "title": "Synthetic case dac346ae313e"
+}

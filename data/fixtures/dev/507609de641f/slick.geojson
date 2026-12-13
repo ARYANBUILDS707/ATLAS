@@ -1,0 +1,44 @@
+{
+ "geometry": {
+  "coordinates": [
+   [
+    [
+     69.343953,
+     13.505432
+    ],
+    [
+     69.351342,
+     13.503624
+    ],
+    [
+     69.354114,
+     13.507239
+    ],
+    [
+     69.35319,
+     13.510855
+    ],
+    [
+     69.348571,
+     13.513566
+    ],
+    [
+     69.343029,
+     13.509047
+    ],
+    [
+     69.343953,
+     13.505432
+    ]
+   ]
+  ],
+  "type": "Polygon"
+ },
+ "properties": {
+  "crs": "EPSG:4326",
+  "data_mode": "synthetic",
+  "observed_at": "2026-08-12T14:20:00Z",
+  "source": "ATLAS synthetic observation, not a satellite detection"
+ },
+ "type": "Feature"
+}

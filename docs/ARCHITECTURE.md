@@ -1,7 +1,7 @@
 # Architecture
 
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
-contracts, job state rules, interfaces and the frontend shell. Science is defined by V3; differences are in
+contracts, job state rules, interfaces, the frontend shell and the synthetic truth generator. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -51,6 +51,10 @@ including bracketing points. Integration and matching then run in memory.
 
 `case.json`, `slick.geojson`, `forcing.nc`, `ais.csv`, optional `installations.geojson`,
 `manifest.json`, and `truth.json` (evaluator only).
+
+Synthetic fixtures are in `data/fixtures/{dev,heldout}/<opaque id>/`, with ground truth in
+`evaluation/truth/`. The generator is a separate uv project (`atlas_evaluation`) that imports
+neither `atlas_science` nor `atlas_api`; see [evaluation/README.md](../evaluation/README.md).
 
 ## API (`/api/v1`)
 
