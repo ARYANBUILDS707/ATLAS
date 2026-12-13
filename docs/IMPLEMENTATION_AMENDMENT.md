@@ -5,7 +5,7 @@ Approved 2026-12-13. Page numbers refer to `ATLAS_V3_SPECIFICATION.pdf`.
 ## Precedence
 
 1. **This amendment**, for architecture, tooling, schedule, workflow and the approved scientific
-   clarifications below (C01-C07).
+   clarifications below (C01-C08).
 2. **V3**, for all other science: models, equations, thresholds, uncertainty assumptions,
    decision gates, fixtures F01-F07, baselines B1-B4 and acceptance tests AC01-AC11.
 3. All other project documents.
@@ -69,6 +69,7 @@ held-out evaluation.
 | C05 | Density (p9) | Fixed metric histogram grid; any smoothing is explicit and configurable |
 | C06 | Decision precedence (p11) | See below |
 | C07 | Diffusivity (p7) | Sampled per member, uniform on 1-10 m²/s |
+| C08 | Unreviewed or rejected slicks (p6) | Refused before scientific job execution, with a structured reason and an audit event. No run decision is produced |
 
 **C06 precedence**, first match wins:
 

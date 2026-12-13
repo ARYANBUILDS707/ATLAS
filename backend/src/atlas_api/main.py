@@ -4,9 +4,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from atlas_api.api.v1 import health
+from atlas_api.api.v1 import cases, health
 from atlas_api.config import Settings, get_settings
 from atlas_api.db import make_engine, make_probe_engine
+from atlas_api.errors import install_error_handlers
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -26,7 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET"],
         allow_headers=[],
     )
+    install_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")
+    app.include_router(cases.router, prefix="/api/v1")
     return app
 
 

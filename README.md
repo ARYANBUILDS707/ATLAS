@@ -9,8 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Application foundation (M0.2): API health checks, PostGIS and a frontend shell. There is no domain model
-or science yet, and no scientific test has been run.
+Data contracts (M0.3): database schema, API contracts, case endpoints and a frontend shell. There are no
+scientific algorithms yet, and no scientific test has been run.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -59,17 +59,24 @@ change it.
 ```sh
 docker compose up -d --wait                       # database
 (cd backend && uv run alembic upgrade head)
-(cd backend && uv run python -m atlas_api)        # API, keep running
+(cd backend && uv run uvicorn atlas_api.main:app --app-dir src --host 127.0.0.1 --port 8001)
 (cd frontend && pnpm dev)                         # in a second terminal
 ```
 
-Open http://localhost:3000.
+The uvicorn command keeps running. Open http://localhost:3000; API docs are at
+http://127.0.0.1:8001/docs.
+
+```sh
+curl -X POST http://127.0.0.1:8001/api/v1/cases -H 'Content-Type: application/json' \
+  -d '{"title":"Demo","data_mode":"synthetic","observation_time":"2026-01-01T12:00:00Z","horizon_hours":12}'
+```
 
 ### Test
 
 ```sh
+(cd science && uv run pytest)                        # standalone, no database
 (cd backend && uv run pytest -m "not integration")   # no database needed
-(cd backend && uv run pytest)                        # needs the database
+(cd backend && uv run pytest)                        # needs the database; uses throwaway copies
 (cd frontend && pnpm typecheck && pnpm lint && pnpm build)
 (cd frontend && pnpm test:e2e)                       # ports 3000 and 8001 must be free
 (cd frontend && ATLAS_E2E_OUTAGE=1 pnpm test:e2e)    # also stops and restarts the ATLAS database

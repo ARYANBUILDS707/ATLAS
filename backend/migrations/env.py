@@ -1,11 +1,12 @@
 from logging.config import fileConfig
 
 from alembic import context
+from geoalchemy2 import alembic_helpers
 from sqlalchemy import create_engine
 from sqlalchemy.pool import NullPool
 
 from atlas_api.config import get_settings
-from atlas_api.db import Base
+from atlas_api.models import Base
 
 config = context.config
 if config.config_file_name:
@@ -34,14 +35,24 @@ def run(url) -> None:
             connection=connection,
             target_metadata=Base.metadata,
             include_object=include_object,
+            render_item=alembic_helpers.render_item,
         )
         with context.begin_transaction():
             context.run_migrations()
     engine.dispose()
 
 
-if context.is_offline_mode():
-    raise SystemExit("Offline SQL generation is not supported; run against a database.")
+
+def run_offline(url) -> None:
+    """Print SQL for inspection (`alembic upgrade 0001:head --sql`) without connecting."""
+    context.configure(url=url, target_metadata=Base.metadata, literal_binds=True)
+    with context.begin_transaction():
+        context.run_migrations()
+
 
 # Tests override the target database through config.attributes.
-run(config.attributes.get("url", get_settings().database_url))
+target_url = config.attributes.get("url", get_settings().database_url)
+if context.is_offline_mode():
+    run_offline(target_url)
+else:
+    run(target_url)

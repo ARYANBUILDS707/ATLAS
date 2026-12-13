@@ -60,6 +60,8 @@ untested alternatives (p17).
   optional sourced installations.
 - **Acceptance:** AC01; invalid, zero-area, polar and antimeridian inputs rejected; unreviewed or
   rejected slicks cannot produce leads.
+- **Run gate (C08, D30):** unreviewed or rejected slicks are refused before job execution, with a
+  structured reason and audit event; the execution workflow applies the same gate, and both are tested.
 
 ### M1.3 Environmental providers and preflight
 - **Depends:** M0.3, M1.1. **Priority:** P0.
@@ -102,6 +104,8 @@ untested alternatives (p17).
 - **Acceptance:** AC09, F03, F06, F07; local coverage < 0.5 or survival < 0.8 bars a supported
   lead; gaps add no rank; UNKNOWN_SOURCE always retained.
 - **Blocked by:** Q5, Q10, Q11.
+- **Publication (D31):** whichever module first publishes results makes published decisions
+  immutable and tests it.
 
 ### M3.2 Candidate-specific forward consistency
 - **Depends:** M3.1. **Priority:** P0.

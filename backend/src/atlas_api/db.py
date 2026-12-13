@@ -3,16 +3,12 @@ from collections.abc import Iterator
 
 from fastapi import Request
 from sqlalchemy import Engine, create_engine, text
-from sqlalchemy.orm import DeclarativeBase, Session
+from sqlalchemy.orm import Session
 from sqlalchemy.pool import NullPool
 
 from atlas_api.config import Settings
 
 logger = logging.getLogger("atlas_api")
-
-
-class Base(DeclarativeBase):
-    """Declarative base. Domain models are added in M0.3."""
 
 
 def _connect_args(settings: Settings) -> dict[str, object]:
@@ -26,7 +22,11 @@ def make_engine(settings: Settings) -> Engine:
         settings.database_url,
         pool_pre_ping=True,
         pool_timeout=settings.db_connect_timeout_seconds,
-        connect_args={"connect_timeout": settings.db_connect_timeout_seconds},
+        # Return timestamptz values in UTC regardless of server configuration.
+        connect_args={
+            "connect_timeout": settings.db_connect_timeout_seconds,
+            "options": "-c timezone=UTC",
+        },
     )
 
 

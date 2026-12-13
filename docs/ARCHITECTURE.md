@@ -1,6 +1,7 @@
 # Architecture
 
-Planned design. M0.2 implements the API health checks, database connection and frontend shell only. Science is defined by V3; differences are in
+Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
+contracts, job state rules, interfaces and the frontend shell. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -21,8 +22,9 @@ frontend ──HTTP──> backend ──> science
 evaluation ──> backend API or science public interface
 ```
 
-- `science/` takes in-memory arrays and typed config, and returns typed results. It imports no
-  web, database or UI code.
+- `science/` (package `atlas_science`, own lockfile) takes in-memory arrays and typed config, and
+  returns typed results. It imports no web, database or UI code. The backend installs it as an
+  editable path dependency.
 - `backend/` loads data, calls `science/`, and persists results.
 - The truth generator does not import the `science/` solver, interpolation or density code.
 
@@ -52,6 +54,13 @@ including bracketing points. Integration and matching then run in memory.
 
 ## API (`/api/v1`)
 
+Implemented: `POST /cases`, `GET /cases` (`limit` 1-100, default 50; `offset`; newest first, ties
+broken by ID), `GET /cases/{id}` and the two health checks. The other rows below are contracts only
+and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
+
+Errors have one shape, `{"error": {"code", "message", "details"}}`, for 422, 404, 409, 503 and 500.
+Input values and database messages are not echoed.
+
 | Endpoint | Contract |
 |---|---|
 | `POST /cases` | Create case: title, mode, observation time, horizon |
@@ -71,7 +80,17 @@ Entities: `cases`, `assets`, `slicks`, `ais_points`, `runs`, `jobs`, `candidates
 
 UUID keys, case/run foreign keys, `timestamptz` in UTC, geometry SRID 4326, JSONB evidence.
 AIS points have a GiST spatial index and a B-tree on `(case_id, vessel_id, timestamp)`, with one
-accepted record per case, vessel and time.
+accepted record per case, vessel and time. Quarantined and duplicate rows are retained.
+
+- Composite foreign keys such as `(case_id, slick_id)` prevent cross-case links; deletes are
+  restricted.
+- Triggers preserve AIS observations (only status and quarantine reason may change), audit events,
+  and each run's configuration and input snapshot.
+- `runs.decision_state` is NULL until a decision is computed. Job state never implies a decision.
+- Candidate scores are compatibility indices. NULL means unavailable; R requires R0 and F.
+
+Artifact keys are server-built: `cases/{case_id}/assets/{asset_id}/{fixed name}` and
+`cases/{case_id}/runs/{run_id}/{name}`. No request accepts a file path.
 
 ## Jobs and artifacts
 
