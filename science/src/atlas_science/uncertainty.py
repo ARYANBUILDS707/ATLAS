@@ -11,7 +11,7 @@ from scipy.stats import truncnorm
 from atlas_science.config import ScientificConfig
 from atlas_science.interfaces import MemberEnsemble
 
-_PARAMETERS, _NOISE = 0, 1
+_PARAMETERS, _NOISE, _SEEDING = 0, 1, 2
 
 
 def _generator(seed: int, purpose: int, member: int) -> np.random.Generator:
@@ -21,6 +21,11 @@ def _generator(seed: int, purpose: int, member: int) -> np.random.Generator:
 def noise_generator(seed: int, member: int) -> np.random.Generator:
     """Source of a member's stochastic displacements."""
     return _generator(seed, _NOISE, member)
+
+
+def seeding_generator(seed: int, member: int) -> np.random.Generator:
+    """Source of a member's initial particle positions."""
+    return _generator(seed, _SEEDING, member)
 
 
 def sample_members(config: ScientificConfig, seed: int, count: int) -> MemberEnsemble:

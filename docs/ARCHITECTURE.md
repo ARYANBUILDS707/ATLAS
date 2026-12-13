@@ -2,8 +2,8 @@
 
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
 contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
-intake with geometry and review, environmental forcing with interpolation and preflight, and the
-particle transport solver. Science is defined by V3; differences are in
+intake with geometry and review, environmental forcing with interpolation and preflight, the
+particle transport solver, and ensemble backtracking with origin surfaces. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -179,6 +179,29 @@ v0 = v(X, t);  Xm = X (+) dt v0 / 2;  Xnew = X (+) [dt v(Xm, t + dt/2) + sqrt(2 
   the grid, or a non-finite value. A lost particle is NaN in later steps and keeps its last valid
   position; weights are never renormalized.
 - Ensemble seeding, density and job execution are not part of the solver.
+
+## Ensemble backtracking and origin surfaces
+
+`atlas_science.backtrack` runs preflight, samples members, seeds particles and transports them from
+the observation back over the lookback horizon, which is a search range and not an age estimate.
+Every internal time is kept; display sampling is separate.
+
+- **Seeding:** uniform by area (triangulation in an equal-area frame), stratified per member, equal
+  weights, never inside holes.
+- **Grid:** one Lambert azimuthal equal-area grid for all times, centred on the slick, covering the
+  preflighted domain, edges on multiples of the cell size (1 km).
+- **H(t, x, y):** weighted particle histogram; Gaussian smoothing off unless configured. Each slice
+  keeps surviving, on-grid and overflow fractions. Quality uses the on-grid fraction: at least 0.8
+  normal, at least 0.5 degraded, else invalid. Valid slices sum to 1; invalid slices are NaN.
+- **Mass regions:** every cell at or above the density at which the cumulative mass reaches 50% or
+  90%, ties included, with the actual enclosed mass and area. They are not confidence regions.
+- **Artifacts:** `origin_slices.nc`, `particles.nc`, `contours.geojson`, `summary.json`,
+  `manifest.json`, built completely before anything is written.
+
+**Stored cases.** `services/backtrack.backtrack_stored_case` requires an accepted slick, verifies
+the stored forcing, computes outside any transaction, then re-checks the slick under a lock,
+publishes the files and records an immutable run with no decision. It has no endpoint or job; the
+executor arrives in M3.4.
 
 ## Jobs and artifacts
 

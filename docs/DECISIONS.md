@@ -68,14 +68,19 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D55 | One random stream per (seed, member) for parameters and for noise; noise drawn for lost particles too | Adding members or losing particles changes nothing else | Paired 600/300 s runs do not share noise | Counter-based keyed noise |
 | D56 | Lost particles are NaN in trajectories; last valid position, reason and time kept separately | Lost mass cannot be used by accident | Consumers must use the alive mask | Masked arrays |
 
+| D57 | Q7: 1 km histogram, smoothing off unless stated; `smoothing_m` must be given (0 = off) | Primary density is what was simulated | Sparse, noisy slices with about 1000 particles | Sensitivity with a one-cell Gaussian |
+| D58 | Mass regions include all tied cells; overflow counts against usability (C12) | Independent of cell order; missing mass is never hidden | Enclosed mass can exceed the level (90-93% seen for 90%) | Split ties by a documented spatial rule |
+| D59 | Seeding by constrained triangulation with stratified area sampling | Exact area uniformity, holes and parts handled | Denser edges add triangles for large shapes | Other low-discrepancy sampling |
+| D60 | The stored-case entry point records a run without a job | Every published result has an immutable record | Runs exist before the job system | M3.4 creates the run at admission |
+| D61 | New module M3.4: job execution and run API, before M4.1 | No module scheduled the executor, and AC10 needs real job status | One more module in the schedule | None |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled
-on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46).
+on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46); Q7 in M2.2 (D57).
 
 | ID | Question | Module |
 |---|---|---|
 | Q5 | Which R0 is the "shortlist cutoff", and which checks are the "preliminary evidence gates"? (p12, C04) | M3.1, M3.2 |
-| Q7 | Default smoothing for the histogram density, including whether it is off. (p9, C05) | M2.2 |
 | Q10 | Which slices are "relevant", and what temporal coverage is "insufficient"? (C02) | M3.1 |
 | Q11 | Which sensitivity configurations run for each investigation to detect rank flips, and which only in evaluation? (C04, AC08) | M3.1 |

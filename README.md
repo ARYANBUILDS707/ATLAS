@@ -9,8 +9,9 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Particle transport solver (M2.1) on top of forcing preflight, slick intake, the database, synthetic
-evaluation data and a frontend shell. There is no backtracking orchestration or attribution yet.
+Ensemble backtracking and origin surfaces (M2.2) on top of the transport solver, forcing preflight, slick
+intake, the database, synthetic evaluation data and a frontend shell. There is no vessel matching or
+attribution yet.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -122,6 +123,7 @@ Equations, assumptions and regeneration rules: [evaluation/README.md](evaluation
 
 ```sh
 (cd science && uv run python ../scripts/benchmark_transport.py)
+(cd science && uv run python ../scripts/benchmark_backtrack.py)
 ```
 
 ### Stop
