@@ -3,7 +3,7 @@ from pathlib import Path
 
 import atlas_science
 
-FORBIDDEN = {"atlas_api", "fastapi", "starlette", "sqlalchemy", "geoalchemy2", "alembic", "psycopg"}
+FORBIDDEN = {"atlas_api", "atlas_evaluation", "fastapi", "starlette", "sqlalchemy", "geoalchemy2", "alembic", "psycopg"}
 
 
 def test_package_imports_no_web_or_database_code():

@@ -12,8 +12,8 @@ A test is PASS only with recorded evidence.
 | M0.3 Database models and API contracts | P0 | COMPLETE, approved and merged |
 | M1.1 Synthetic truth generator | P0 | COMPLETE, approved and merged |
 | M1.2 Slick intake and geometry | P0 | COMPLETE, approved and merged |
-| M1.3 Environmental providers and preflight | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M2.1 Vectorized transport solver | P0 | NOT STARTED |
+| M1.3 Environmental providers and preflight | P0 | COMPLETE, approved and merged |
+| M2.1 Vectorized transport solver | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M2.2 Backtracking and origin surfaces | P0 | NOT STARTED |
 | M2.3 AIS ingestion and matching | P0 | NOT STARTED |
 | M3.1 Ranking, anomalies, abstention | P0 | NOT STARTED |
@@ -182,11 +182,42 @@ No migration. Live uvicorn run on a disposable database: forcing upload 201 in 1
 Median times at 2,000 particles (Apple Silicon, synthetic grid): interpolation 1.3 ms, land check
 1.2 ms, geodesic update 0.5 ms. No held-out case or truth file was used. Browser tests NOT RUN.
 
+## M2.1 verification (2026-12-13, branch `feature/transport-engine`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-3 | Stationary; constant velocity at 0, 15, -45 and 60° latitude, both directions, 12 h | PASS, worst 0.0002 m (limit 10 m) |
+| 4, 5 | Signed time step; east/north directions; current, windage and bias add | PASS |
+| 6, 7 | Accelerating flow; rotating flow convergence | PASS: errors 107.2, 26.7, 6.6 m at 1200, 600, 300 s (ratios 4.01, 4.05) |
+| 8 | 600 against 300 s, rotating flow | 20.1 m apart |
+| 9-12 | Seeded repeatability; variance 2KT within 3%; persistent bias; truncation bounds | PASS |
+| 13-17 | Missing data, invalid midpoint, grid exit, land crossing, no revival, weight accounting | PASS |
+| 18 | Final partial step | PASS |
+| 19 | Benchmarks (below) | Measured |
+| 20 | `science` 204 of 204; `backend` 226 of 226; `evaluation` 36 of 36 | PASS |
+| 21 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+A clean copy of `science/` gives 201 passed and 2 F01 tests skipped, because they need the
+repository fixtures. F01 errors: 0.49 m (constant) and 0.78 m (zero velocity) in both directions,
+which is the sampling scatter of the truth release disk.
+
+**Benchmarks** (`scripts/benchmark_transport.py`, Apple Silicon, one development fixture, 10
+members, 12 h backward, median of 5):
+
+| Particles | 600 s | 300 s |
+|---|---|---|
+| 500 | 0.16 s | 0.31 s |
+| 1000 | 0.25 s | 0.49 s |
+| 2000 | 0.42 s | 0.81 s |
+
+AC06 and AC08 remain NOT RUN: solver repeatability and step sensitivity are only part of them.
+Held-out data was not used.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
 |---|---|---|
-| F01 | NOT RUN | Fixture generated (M1.1); no inference |
+| F01 | PASS | M2.1: analytical and stationary behaviour (p15) on both development variants; the end-to-end path through matching and forward testing is M3.2 |
 | F02 | NOT RUN | Fixture generated (M1.1); no inference |
 | F03 | NOT RUN | Fixture generated (M1.1); no inference |
 | F04 | NOT RUN | Fixture generated (M1.1); no inference |
@@ -199,7 +230,7 @@ Median times at 2,000 particles (Apple Silicon, synthetic grid): interpolation 1
 | B4 | NOT RUN | |
 | AC01 | PASS | M1.2: invalid polygons and times rejected, metrics checked against reference geometries (`science/tests/test_geometry.py`, `backend/tests/test_slicks_api.py`) |
 | AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
-| AC03 | NOT RUN | |
+| AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
 | AC04 | NOT RUN | |
 | AC05 | NOT RUN | |
 | AC06 | NOT RUN | |
@@ -223,8 +254,14 @@ Median times at 2,000 particles (Apple Silicon, synthetic grid): interpolation 1
 - Forcing is NetCDF3 only; no real product has been loaded.
 - Land is resolved only to the forcing grid; the synthetic fixtures contain no coastline, so land
   behaviour is tested on code-built fields only.
-- A passing preflight does not guarantee particles stay inside the domain; M2.1 must track exits.
+- A passing preflight does not guarantee particles stay inside the domain; the solver records exits.
 - Preflight is not yet called by any job, and is not stored beyond its audit event.
+- The solver has not been compared with truth under variable forcing; that needs backtracking and
+  origin surfaces (M2.2) and is measured in M5.1.
+- Transport runs only within the preflighted window before the observation; forecasting beyond it
+  needs its own preflight (M3.3).
+- No executor runs the solver; it is not reachable through the API.
+- Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.
 - No frontend for upload or review (M4.1); CORS still allows `GET` only.

@@ -11,6 +11,7 @@ are still to be tracked by the transport engine. Nothing is truncated or filled 
 """
 
 import math
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
 
@@ -60,6 +61,7 @@ class Box(_Frozen):
 class PreflightReport(_Frozen):
     passed: bool
     failures: tuple[Finding, ...]
+    config_hash: str
     horizon_hours: float
     window_start: datetime
     window_end: datetime
@@ -172,6 +174,7 @@ def preflight(
     return PreflightReport(
         passed=not failures,
         failures=tuple(failures),
+        config_hash=config.sha256(),
         horizon_hours=transport.horizon_hours,
         window_start=start,
         window_end=observation_time,
@@ -188,3 +191,30 @@ def preflight(
         native_cadence_s=cadence,
         land_fraction_in_domain=float((nodes & ~field.water_mask).sum() / max(nodes.sum(), 1)),
     )
+
+
+class PreflightFailed(Exception):
+    def __init__(self, report: PreflightReport) -> None:
+        super().__init__(", ".join(finding.code for finding in report.failures))
+        self.report = report
+
+
+@dataclass(frozen=True)
+class Clearance:
+    """Permission to transport: this forcing, this configuration, inside the checked window."""
+
+    field: ForcingField
+    config: ScientificConfig
+    report: PreflightReport
+
+
+def clear(
+    field: ForcingField,
+    slick: Polygon | MultiPolygon,
+    observation_time: datetime,
+    config: ScientificConfig,
+) -> Clearance:
+    report = preflight(field, slick, observation_time, config)
+    if not report.passed:
+        raise PreflightFailed(report)
+    return Clearance(field, config, report)

@@ -64,18 +64,34 @@ class SlickRecord:
 
 
 @dataclass(frozen=True)
-class MemberParameters:
-    windage: float
-    current_bias_u: float
-    current_bias_v: float
-    diffusivity_m2_s: float
+class MemberEnsemble:
+    """Persistent parameters, one value per ensemble member."""
+
+    windage: FloatArray
+    bias_u: FloatArray
+    bias_v: FloatArray
+    diffusivity_m2_s: FloatArray
+
+    def __len__(self) -> int:
+        return len(self.windage)
 
 
 @dataclass(frozen=True)
-class ParticleState:
+class Particles:
+    """Initial particles. Positions, member and weight stay attached to each particle's index."""
+
     lon: FloatArray
     lat: FloatArray
-    alive: BoolArray  # lost particles stay lost
+    member: NDArray[np.intp]
+    weight: FloatArray
+
+
+@dataclass(frozen=True)
+class StepResult:
+    lon: FloatArray  # new position, valid only where reason == 0
+    lat: FloatArray
+    reason: NDArray[np.int8]  # transport.LossReason values
+    velocity: FloatArray  # (4, n): current u, v and wind u, v at the new position
 
 
 class EnvironmentalProvider(Protocol):
@@ -95,12 +111,21 @@ class SlickProvider(Protocol):
 class DriftModel(Protocol):
     def step(
         self,
-        state: ParticleState,
-        time: datetime,
-        dt_s: float,
         forcing: ForcingField,
-        member: MemberParameters,
-        rng: np.random.Generator,
-    ) -> ParticleState:
-        """Advance all particles at once. A negative dt_s integrates backward."""
+        lon: FloatArray,
+        lat: FloatArray,
+        velocity: FloatArray,
+        time_s: float,
+        dt_s: float,
+        windage: FloatArray,
+        bias_u: FloatArray,
+        bias_v: FloatArray,
+        diffusivity: FloatArray,
+        normals: FloatArray,
+    ) -> StepResult:
+        """Advance a batch of valid particles at once. A negative dt_s integrates backward.
+
+        `velocity` is the forcing at the current positions; parameters are per particle;
+        `normals` is (2, n) standard normal values.
+        """
         ...

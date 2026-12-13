@@ -2,7 +2,8 @@
 
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
 contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
-intake with geometry and review, and environmental forcing with interpolation and preflight. Science is defined by V3; differences are in
+intake with geometry and review, environmental forcing with interpolation and preflight, and the
+particle transport solver. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -143,8 +144,9 @@ land. Resolution is the forcing grid (about 11 km for the synthetic fields). `cr
 segment at every grid line and tests each piece, which is exact for this representation; segments
 are straight in lon/lat.
 
-**Coordinates.** Velocities stay east/north. Positions move by geodesic updates
-(`coordinates.displace`); the azimuthal equidistant frame is only for buffering and metric grids.
+**Coordinates.** Velocities stay east/north. Positions move by geodesic updates at constant heading
+(`coordinates.displace`: the azimuth is turned back by half the step's meridian convergence, so a
+step follows the rhumb line); the azimuthal equidistant frame is only for buffering and metric grids.
 
 **Preflight** (V3 p7): `D = V_bound × T + m_interp + m_stoch`, with
 `V_bound = max|current| + α_max × max|wind| + √2 × bias bound`, `m_interp` = 1 native cell and
@@ -154,6 +156,29 @@ buffered. Failures: `TIME_COVERAGE`, `TIME_GAP`, `CADENCE_TOO_COARSE` (over 6 h)
 envelope; the transport engine must still track exits. A shorter horizon is a new request.
 
 The transport engine must run this preflight again when a job is admitted.
+
+## Particle transport
+
+`atlas_science.transport.simulate` takes a `Clearance` (from `preflight.clear`), initial particles,
+member parameters, start, end and seed. It runs inside the preflighted window only, refuses start
+positions outside the preflighted domain and member values beyond what preflight assumed.
+
+```
+v(x, t) = u_current + windage * u_wind + member_bias
+v0 = v(X, t);  Xm = X (+) dt v0 / 2;  Xnew = X (+) [dt v(Xm, t + dt/2) + sqrt(2 K |dt|) Z]
+```
+
+- **Time.** Step size from the configuration, sign from start and end; a shorter last step ends
+  exactly at the end time. Every step is saved, in integration order.
+- **Backward runs** reverse advection; the spreading stays positive, so it is a search heuristic,
+  not reversed diffusion. The midpoint has no noise.
+- **Members** (`uncertainty.py`): windage uniform, bias truncated normal per component, diffusivity
+  uniform. Parameter and noise streams depend only on (seed, member).
+- **Losses**, permanent: invalid start, midpoint or endpoint (`OUTSIDE_TIME`, `OUTSIDE_SPACE`,
+  `TIME_GAP`, `LAND`, `MISSING`), either movement segment touching land (`LAND_CROSSING`) or leaving
+  the grid, or a non-finite value. A lost particle is NaN in later steps and keeps its last valid
+  position; weights are never renormalized.
+- Ensemble seeding, density and job execution are not part of the solver.
 
 ## Jobs and artifacts
 
