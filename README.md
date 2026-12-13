@@ -9,9 +9,9 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-AIS intake and space-time compatibility (M2.3) on top of ensemble backtracking, the transport solver,
-forcing preflight, slick intake, the database, synthetic data and a frontend shell. There is no ranking,
-forward testing or attribution decision yet.
+Preliminary ranking and abstention rules (M3.1) on top of AIS compatibility, ensemble backtracking,
+forcing preflight, slick intake, synthetic data and a frontend shell. Forward testing is not built, so no
+supported lead can be produced.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout

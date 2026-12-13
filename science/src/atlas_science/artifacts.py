@@ -252,3 +252,19 @@ def build_ais_artifacts(
         }),
         "tracks.geojson": _json({"type": "FeatureCollection", "features": features}),
     }
+
+
+def build_ranking_artifact(ranking, outcome, config, provenance: Mapping[str, object]) -> bytes:
+    """ranking.json: preliminary evidence and, only if already determined, the decision."""
+    return _json({
+        "semantics": "Compatibility indices, not probabilities. Preliminary ranking: forward "
+                     "consistency has not been tested. An unknown source is always possible.",
+        "config_sha256": config.sha256(),
+        "scoring": config.scoring.model_dump(mode="json"),
+        "gates": config.gates.model_dump(mode="json"),
+        "sensitivity": config.sensitivity.model_dump(mode="json"),
+        "tolerance_radius_m": config.matching.tolerance_radius_m,
+        "provenance": json.loads(canonical_json(dict(provenance))),
+        "preliminary": ranking.model_dump(mode="json"),
+        "decision": None if outcome is None else outcome.decision.model_dump(mode="json"),
+    })

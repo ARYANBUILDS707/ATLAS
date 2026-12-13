@@ -16,8 +16,8 @@ A test is PASS only with recorded evidence.
 | M1.3 Environmental providers and preflight | P0 | COMPLETE, approved and merged |
 | M2.1 Vectorized transport solver | P0 | COMPLETE, approved and merged |
 | M2.2 Backtracking and origin surfaces | P0 | COMPLETE, approved and merged |
-| M2.3 AIS ingestion and matching | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M3.1 Ranking, anomalies, abstention | P0 | NOT STARTED |
+| M2.3 AIS ingestion and matching | P0 | COMPLETE, approved and merged |
+| M3.1 Ranking, anomalies, abstention | P0 | COMPLETE, approved (uncommitted) |
 | M3.2 Forward consistency | P0 | NOT STARTED |
 | M3.3 Forward forecasting | P1 | NOT STARTED |
 | M3.4 Job execution and run API | P0 | NOT STARTED |
@@ -277,17 +277,51 @@ wrong-time vessel reaches 0.30, above the preliminary gate of 0.2.
 
 No ranking was computed. Held-out data was not used.
 
+## M3.1 verification (2026-12-14, branch `feature/candidate-ranking`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-4 | `L`, `S`, `R0`; ties; missing against zero; isolated peaks | PASS |
+| 5-9 | Gates and boundaries, top three, expansion, plausible untested, ordering | PASS |
+| 10-13 | Anomalies add nothing; abstention; ambiguity; variants | PASS |
+| 14, 15 | Decision rules on synthetic test records; no supported lead without forward evidence | PASS |
+| 16, 17 | Real persistence, hashes, immutability; 9 development fixtures end to end | PASS |
+| 18 | `science` 314 of 314; `backend` 268 of 268; `evaluation` 36 of 36 | PASS |
+| 19 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+Ranking takes 0.24-0.37 s per development run. Migration `0004` applied to local `atlas` (no domain
+rows before or after).
+
+**Development outcomes, not an acceptance test** (nothing tuned):
+
+- No run was published: every one awaits forward testing (the seep case has no shortlist, only a
+  plausible vessel, and would be `AMBIGUOUS` if left so). The three damaged cases are refused earlier.
+- The reporting source is shortlisted in 5 of 5 cases, but first by `R0` in only 1 (ranks 1, 2, 2,
+  3, 2).
+- F04: the silent source is excluded; a wrong-time vessel is shortlisted at `R0` 0.24.
+- F07b (look-alike) and F03 (absent source) shortlist three or four vessels; only forward testing
+  or ambiguity can stop a lead there.
+- Under the first definition 6 of 9 cases had a preliminary rank flip, mixing two things. Q13 was
+  then clarified (below).
+
+**Q13 clarification (C16, D72), after these results.** Rank flip: F02 (both cases) and F06, 3 of 9.
+Eligibility instability: F01a, F04 and F07a, 3 of 9. No case had both. The same 6 of 9 cases still
+cannot give `SUPPORTED_LEADS`. No weight, threshold, radius or fixture changed. After the change:
+`science` 326 of 326, `backend` 268 of 268, `evaluation` 36 of 36, fixtures intact.
+
+No held-out data was used.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
 |---|---|---|
 | F01 | PASS | M2.1: analytical and stationary behaviour (p15) on both development variants; the end-to-end path through matching and forward testing is M3.2 |
 | F02 | NOT RUN | Fixture generated (M1.1); no inference |
-| F03 | NOT RUN | Fixture generated (M1.1); no inference |
-| F04 | PARTIAL | M2.3: silent source gets no position during its gap; wrong-time support must be refused by M3.1/M3.2 |
+| F03 | PARTIAL | M3.1: development case left pending; needs forward testing |
+| F04 | PARTIAL | M3.1: silent source excluded; wrong-time vessel (R0 0.24) passes preliminary gates and must be refused by M3.2 |
 | F05 | PASS | M1.3: the three development variants are blocked by preflight; no held-out F05 case |
-| F06 | NOT RUN | Fixture generated (M1.1); no inference |
-| F07 | NOT RUN | Fixture generated (M1.1); no inference |
+| F06 | PARTIAL | M3.1: shortlist of source and two companions, flip recorded; final state needs M3.2 |
+| F07 | PARTIAL | M3.1: no supported lead possible; final states need M3.2 |
 | B1 | NOT RUN | |
 | B2 | NOT RUN | |
 | B3 | NOT RUN | |
@@ -296,11 +330,11 @@ No ranking was computed. Held-out data was not used.
 | AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
 | AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
 | AC04 | PASS | M2.2: finite non-negative mass, valid slices sum to 1 within 1e-6, survival recorded (`science/tests/test_backtrack.py`) |
-| AC05 | PARTIAL | M2.3: no long-gap or end extrapolation (PASS). "Wrong-time fixture not supported" needs the M3.1 decision |
+| AC05 | PARTIAL | No long-gap or end extrapolation (PASS, M2.3). "Wrong-time fixture not supported" needs forward testing (M3.2) |
 | AC06 | NOT RUN | |
 | AC07 | NOT RUN | |
 | AC08 | NOT RUN | |
-| AC09 | NOT RUN | |
+| AC09 | PARTIAL | M3.1: unknown and ambiguous rules tested on synthetic records; no source forced. Fixture outcomes need M3.2 |
 | AC10 | NOT RUN | |
 | AC11 | NOT RUN | |
 
@@ -333,7 +367,10 @@ No ranking was computed. Held-out data was not used.
   be evaluated against that.
 - One speed cap for all vessels: the AIS contract carries no vessel class.
 - "Other vessels reporting" during a gap counts only vessels retrieved for the run.
-- Correlation and backtracking have no job or endpoint until M3.4.
+- Correlation, ranking and backtracking have no job or endpoint until M3.4.
+- Rank flips or eligibility instability affect 6 of 9 development cases; each prevents a supported
+  lead.
+- The decision rules have never seen real forward evidence (M3.2).
 - Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.
@@ -374,4 +411,4 @@ No ranking was computed. Held-out data was not used.
 - Docker is 29.10.1; the project brief listed 29.9.3.
 - Truth isolation is enforced only when the API runs in a container.
 - Synthetic results will not be real-world validation.
-- Open science questions Q5, Q10 and Q11 are in [DECISIONS.md](DECISIONS.md).
+- No science question is open; settled ones are in [DECISIONS.md](DECISIONS.md).

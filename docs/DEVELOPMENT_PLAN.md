@@ -103,7 +103,7 @@ untested alternatives (p17).
   decision gates and precedence (p11, A07, C06).
 - **Acceptance:** AC09, F03, F06, F07; local coverage < 0.5 or survival < 0.8 bars a supported
   lead; gaps add no rank; UNKNOWN_SOURCE always retained.
-- **Blocked by:** Q5, Q10, Q11.
+- **Settled:** Q5, Q10, Q11 (C13-C15).
 - **Publication (D31):** whichever module first publishes results makes published decisions
   immutable and tests it.
 
@@ -116,7 +116,7 @@ untested alternatives (p17).
   hypotheses and the best one valid for a strong lead; R never compared with untested R0; output
   labelled shared-model consistency. Gates: top tested R0 < 0.2 or F < 0.1 gives insufficient
   evidence; top two R within 0.1, rank flips or plausible untested gives AMBIGUOUS.
-- **Blocked by:** Q5.
+- **Settled:** Q13 (C16): forward evidence removes neither a rank flip nor eligibility instability.
 
 ### M3.3 Conditional forward forecasting
 - **Depends:** M1.3, M2.1. **Priority:** P1.

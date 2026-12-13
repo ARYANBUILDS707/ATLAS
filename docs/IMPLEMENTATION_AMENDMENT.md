@@ -5,7 +5,7 @@ Approved 2026-12-13. Page numbers refer to `ATLAS_V3_SPECIFICATION.pdf`.
 ## Precedence
 
 1. **This amendment**, for architecture, tooling, schedule, workflow and the approved scientific
-   clarifications below (C01-C12).
+   clarifications below (C01-C16).
 2. **V3**, for all other science: models, equations, thresholds, uncertainty assumptions,
    decision gates, fixtures F01-F07, baselines B1-B4 and acceptance tests AC01-AC11.
 3. All other project documents.
@@ -74,6 +74,10 @@ held-out evaluation.
 | C10 | Gaps and cadence (p7) | An interval over 1.5 × native cadence is unsupported; cadence over 6 h is refused |
 | C11 | Land and coordinates (p7, p8) | A grid cell with any land corner is land; a slick touching land is blocked. Position updates are geodesic, holding heading over each step |
 | C12 | Mass regions and overflow (p9) | Tied cells are included together. Mass off the grid counts against slice usability |
+| C13 | Preliminary eligibility (p11) | `R0 ≥ 0.2`, local AIS coverage ≥ 0.5, at least 2 support bins, every support bin with survival ≥ 0.8. Cutoff is the third eligible `R0` |
+| C14 | Temporal coverage (p11) | At least 50% of origin bins usable (provisional, not calibrated). Global AIS coverage excludes nothing |
+| C15 | Sensitivity (p11, p16) | Per investigation: final weights 0.6/0.4, 0.4/0.6, 0.8/0.2; tolerance 0.5, 1, 2 km; peak-only. Particles, members, time step, seeds and smoothing only in evaluation |
+| C16 | Rank flip and eligibility instability (p11; clarifies C04) | See below |
 
 **C06 precedence**, first match wins:
 
@@ -84,6 +88,19 @@ held-out evaluation.
 
 A result that reaches step 4 but fails a required gate, such as a sole degraded leader, is
 `UNKNOWN_SOURCE` with a reason.
+
+**C16** (approved 2026-12-14):
+
+- A **rank flip** is a change between two different eligible leading vessels across the approved
+  sensitivity configurations.
+- Leader to none, or none to leader, is **eligibility instability**, not a flip.
+- Both are recorded and reported separately, with the original variant results, and each makes the
+  decision `AMBIGUOUS` unless a higher state applies. Neither can give `SUPPORTED_LEADS`.
+- Forward consistency does not remove either one.
+
+Context: this was decided after M3.1 development results showed both kinds of change. It changes how
+they are named and reported, not any weight, threshold, radius or fixture, and it does not make a
+supported lead easier to obtain. It was fixed before any held-out run.
 
 ## Scope and isolation
 
