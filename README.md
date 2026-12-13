@@ -9,8 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Environmental forcing, interpolation and preflight (M1.3) on top of slick intake, the database, synthetic
-evaluation data and a frontend shell. There is no transport or attribution algorithm yet.
+Particle transport solver (M2.1) on top of forcing preflight, slick intake, the database, synthetic
+evaluation data and a frontend shell. There is no backtracking orchestration or attribution yet.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -117,6 +117,12 @@ The response is 200 whether or not the inputs pass; read `report.passed`.
 ```
 
 Equations, assumptions and regeneration rules: [evaluation/README.md](evaluation/README.md).
+
+### Transport benchmark
+
+```sh
+(cd science && uv run python ../scripts/benchmark_transport.py)
+```
 
 ### Stop
 

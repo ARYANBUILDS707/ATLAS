@@ -63,6 +63,11 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D51 | NetCDF3 only; uploads at most 64 MB | No new backend; bounded input | NetCDF4 products need conversion | NetCDF4 backend with M4.2 |
 | D52 | Speed maxima taken over the whole file | Conservative and simple | A strong current far away enlarges the buffer | Maxima over an iterated domain |
 
+| D53 | Geodesic steps turn the azimuth back by half the meridian convergence (refines D46) | A plain geodesic drifts off a constant heading and misses AC03 at 60° | Approximation valid for short steps | Exact rhumb-line direct solution |
+| D54 | `simulate` requires a preflight clearance and stays inside its window and domain | Coverage assumptions cannot be bypassed by the caller | Forecasting past the observation needs its own preflight (M3.3) | Add a forward preflight |
+| D55 | One random stream per (seed, member) for parameters and for noise; noise drawn for lost particles too | Adding members or losing particles changes nothing else | Paired 600/300 s runs do not share noise | Counter-based keyed noise |
+| D56 | Lost particles are NaN in trajectories; last valid position, reason and time kept separately | Lost mass cannot be used by accident | Consumers must use the alive mask | Masked arrays |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled

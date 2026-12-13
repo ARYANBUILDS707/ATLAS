@@ -72,7 +72,7 @@ held-out evaluation.
 | C08 | Unreviewed or rejected slicks (p6) | Refused before scientific job execution, with a structured reason and an audit event. No run decision is produced |
 | C09 | Buffer margins (p7) | Interpolation: 1 native grid cell. Stochastic: 5 √(2 K_max T). Bias magnitude: √2 × per-axis bound |
 | C10 | Gaps and cadence (p7) | An interval over 1.5 × native cadence is unsupported; cadence over 6 h is refused |
-| C11 | Land and coordinates (p7, p8) | A grid cell with any land corner is land; a slick touching land is blocked. Position updates are geodesic |
+| C11 | Land and coordinates (p7, p8) | A grid cell with any land corner is land; a slick touching land is blocked. Position updates are geodesic, holding heading over each step |
 
 **C06 precedence**, first match wins:
 

@@ -221,7 +221,9 @@ def test_geodesic_displacement_in_known_directions():
     lon, lat = displace(np.full(4, 72.0), np.full(4, 15.0), east, north)
     azimuth, _, distance = GEOD.inv(np.full(4, 72.0), np.full(4, 15.0), lon, lat)
     np.testing.assert_allclose(distance, [1000, 2000, 1000, 0], atol=1e-6)
-    np.testing.assert_allclose(azimuth[:3], [90, 0, -36.8698976], atol=1e-6)
+    # Constant heading: the starting azimuth differs from it by half the meridian convergence.
+    np.testing.assert_allclose(azimuth[:3], [90, 0, -36.8698976], atol=2e-3)
+    assert lat[0] == pytest.approx(15.0, abs=1e-9)  # due east stays on the parallel
     assert (lon[3], lat[3]) == (72.0, 15.0)  # exactly stationary
     assert lon[1] == pytest.approx(72.0) and lat[1] > 15.0
 
