@@ -136,7 +136,7 @@ CONFIG = {
         "diffusivity_distribution": "uniform",
         "interpolation_margin_cells": 1, "stochastic_margin_sigmas": 5,
     },
-    "density": {"grid_cell_m": 1000, "smoothing_m": None, "mass_region_levels": [0.5, 0.9]},
+    "density": {"grid_cell_m": 1000, "smoothing_m": 0, "mass_region_levels": [0.5, 0.9]},
     "matching": {
         "interval_s": 600, "tolerance_radius_m": 1000, "max_gap_minutes": 30,
         "max_speed_knots": 40,

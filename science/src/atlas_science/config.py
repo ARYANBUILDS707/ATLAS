@@ -48,7 +48,7 @@ class TransportConfig(_Frozen):
 
 class DensityConfig(_Frozen):
     grid_cell_m: Positive
-    smoothing_m: NonNegative | None  # Q7; 0 means off, None means undecided
+    smoothing_m: NonNegative | None  # Gaussian sigma; 0 is off. Backtracking rejects None.
     mass_region_levels: tuple[Annotated[float, Field(gt=0, lt=1)], ...] = Field(min_length=1)
 
 

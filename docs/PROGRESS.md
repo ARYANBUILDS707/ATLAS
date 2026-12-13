@@ -13,12 +13,13 @@ A test is PASS only with recorded evidence.
 | M1.1 Synthetic truth generator | P0 | COMPLETE, approved and merged |
 | M1.2 Slick intake and geometry | P0 | COMPLETE, approved and merged |
 | M1.3 Environmental providers and preflight | P0 | COMPLETE, approved and merged |
-| M2.1 Vectorized transport solver | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M2.2 Backtracking and origin surfaces | P0 | NOT STARTED |
+| M2.1 Vectorized transport solver | P0 | COMPLETE, approved and merged |
+| M2.2 Backtracking and origin surfaces | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M2.3 AIS ingestion and matching | P0 | NOT STARTED |
 | M3.1 Ranking, anomalies, abstention | P0 | NOT STARTED |
 | M3.2 Forward consistency | P0 | NOT STARTED |
 | M3.3 Forward forecasting | P1 | NOT STARTED |
+| M3.4 Job execution and run API | P0 | NOT STARTED |
 | M4.1 Dashboard and timeline | P0 | NOT STARTED |
 | M4.2 SAR extraction and data integration | P1 | NOT STARTED |
 | M4.3 Evidence reports and integrity | P0 | NOT STARTED |
@@ -213,6 +214,41 @@ members, 12 h backward, median of 5):
 AC06 and AC08 remain NOT RUN: solver repeatability and step sensitivity are only part of them.
 Held-out data was not used.
 
+## M2.2 verification (2026-12-13, branch `feature/ensemble-backtracking`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-4 | Uniform area, holes, parts, thin and concave shapes; weights, allocation, repeatability | PASS |
+| 5, 6 | Backtracking through the solver; 73 slices at 600 s, 145 at 300 s | PASS |
+| 7-10 | Finite non-negative density, sum within 1e-6, survival kept, degraded and invalid slices | PASS |
+| 11, 12 | Cell boundaries, grid coverage, overflow accounting | PASS |
+| 13-15 | 50% and 90% regions: mass, area, ties, nesting, disconnected parts, valid WGS84 GeoJSON | PASS |
+| 16, 17 | NetCDF round trip; byte-identical rerun; smoothing conserves mass | PASS |
+| 18 | Development fixtures: 9 reconstructed, 3 refused by preflight | PASS |
+| 19 | Benchmarks (below) | Measured |
+| 20 | `science` 234 of 234; `backend` 234 of 234; `evaluation` 36 of 36 | PASS |
+| 21 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+**Stored cases.** Unreviewed, rejected, failed-preflight, altered-forcing, cross-case, failed-record
+and rejected-during-computation paths leave no run and no file. A clean copy of `science/` gives 219
+passed and 3 skipped (they need the repository fixtures). The local `atlas` database was not changed.
+
+**Benchmarks** (`scripts/benchmark_backtrack.py`, Apple Silicon, one development fixture, 12 h,
+600 s, grid 124 × 126 × 73, median of 3):
+
+| Particles | Backtrack | Artifacts | Total size |
+|---|---|---|---|
+| 500 | 0.32 s | 0.05 s | 6.5 MB |
+| 1000 | 0.39 s | 0.04 s | 6.9 MB |
+| 2000 | 0.54 s | 0.04 s | 8.1 MB |
+
+**Development measurement, not an acceptance test** (truth compared at the release start; nothing
+tuned from it). Density centroid to true release position: 0.5-5.7 km over eight cases. The 90%
+region contained it in seven and the 50% region in two. The largest errors are moving releases,
+where one start position is compared with a 30-minute release.
+
+F02, AC06, AC08 and attribution accuracy remain NOT RUN. Held-out data was not used.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
@@ -231,7 +267,7 @@ Held-out data was not used.
 | AC01 | PASS | M1.2: invalid polygons and times rejected, metrics checked against reference geometries (`science/tests/test_geometry.py`, `backend/tests/test_slicks_api.py`) |
 | AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
 | AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
-| AC04 | NOT RUN | |
+| AC04 | PASS | M2.2: finite non-negative mass, valid slices sum to 1 within 1e-6, survival recorded (`science/tests/test_backtrack.py`) |
 | AC05 | NOT RUN | |
 | AC06 | NOT RUN | |
 | AC07 | NOT RUN | |
@@ -260,7 +296,11 @@ Held-out data was not used.
   origin surfaces (M2.2) and is measured in M5.1.
 - Transport runs only within the preflighted window before the observation; forecasting beyond it
   needs its own preflight (M3.3).
-- No executor runs the solver; it is not reachable through the API.
+- No executor runs the solver or backtracking; neither is reachable through the API (M3.4).
+- With about 1000 particles on 1 km cells, slices are sparse and noisy.
+- Results are conditional on the transport model and the stated uncertainty ranges; regions are not
+  calibrated, and on development cases the 50% region often misses the true release position.
+- Each run stores about 7 MB; no retention policy exists.
 - Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.
@@ -301,4 +341,4 @@ Held-out data was not used.
 - Docker is 29.10.1; the project brief listed 29.9.3.
 - Truth isolation is enforced only when the API runs in a container.
 - Synthetic results will not be real-world validation.
-- Open science questions Q5, Q7, Q10 and Q11 are in [DECISIONS.md](DECISIONS.md).
+- Open science questions Q5, Q10 and Q11 are in [DECISIONS.md](DECISIONS.md).
