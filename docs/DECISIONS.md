@@ -24,6 +24,11 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D18 | All new numerical defaults provisional, frozen before held-out evaluation | Prevents tuning on test cases | Poor defaults stay for that evaluation | New held-out set after any change |
 | D19 | Solo + Claude Code; advanced targets retained, scientific vertical slice first | One developer, 96 hours | P1 may be cut | Add contributors; follow the roadmap |
 
+| D20 | Database image `imresamu/postgis:17-3.6-bookworm`, pinned by digest `sha256:b7bc74aa…75afe2` | Official `postgis/postgis` images are amd64 only; this one is native arm64 | Community image whose publisher calls the repository a test repo and arm64 support experimental; not an official PostGIS release | Own image from official `postgres:17` plus PGDG PostGIS packages |
+| D21 | Ports on localhost: frontend 3000, API 8001, PostgreSQL 5435 | 8000, 5433 and 5434 were in use | Non-default ports | Change in env files |
+| D22 | Held below newest: MapLibre 5.24 (not 6), TypeScript 5.9 (not 7), ESLint 9 (not 10); Tailwind through PostCSS; Cache Components not enabled | MapLibre 6 needs a separately hosted ESM worker; TypeScript 7 and ESLint 10 exceed lint tooling peer ranges | Upgrades needed later; ESLint 9 is marked deprecated | Revisit when peers support them |
+| D23 | Migration connections use `search_path=public`; PostGIS downgrade is a no-op | The image adds `tiger` and `topology` to the search path, so autogenerate proposed dropping their tables; dropping PostGIS would cascade to data | Models in other schemas need explicit handling | Own image without the extra extensions |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4 and Q8 were settled

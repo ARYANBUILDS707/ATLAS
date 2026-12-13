@@ -9,7 +9,8 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-Repository foundation only. There is no application code yet, and no scientific test has been run.
+Application foundation (M0.2): API health checks, PostGIS and a frontend shell. There is no domain model
+or science yet, and no scientific test has been run.
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Layout
@@ -37,4 +38,47 @@ See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Running
 
-Run instructions will be added in M0.2, after they have been tested.
+Needs Docker, `uv`, Node 24 and `pnpm`. Ports: frontend 3000, API 8001, PostgreSQL 5435, all on
+localhost. Run from the repository root unless a `cd` is shown.
+
+### Install
+
+```sh
+cp .env.example .env                    # then set POSTGRES_PASSWORD
+cp frontend/.env.example frontend/.env.local
+(cd backend && uv sync --locked)
+(cd frontend && pnpm install --frozen-lockfile)
+(cd frontend && pnpm exec playwright install chromium)   # browser tests only
+```
+
+The password is applied when the database volume is first created; editing `.env` later does not
+change it.
+
+### Start
+
+```sh
+docker compose up -d --wait                       # database
+(cd backend && uv run alembic upgrade head)
+(cd backend && uv run python -m atlas_api)        # API, keep running
+(cd frontend && pnpm dev)                         # in a second terminal
+```
+
+Open http://localhost:3000.
+
+### Test
+
+```sh
+(cd backend && uv run pytest -m "not integration")   # no database needed
+(cd backend && uv run pytest)                        # needs the database
+(cd frontend && pnpm typecheck && pnpm lint && pnpm build)
+(cd frontend && pnpm test:e2e)                       # ports 3000 and 8001 must be free
+(cd frontend && ATLAS_E2E_OUTAGE=1 pnpm test:e2e)    # also stops and restarts the ATLAS database
+```
+
+### Stop
+
+Press Ctrl+C in the API and frontend terminals, then:
+
+```sh
+docker compose down        # keeps data; adding -v permanently deletes the atlas_pgdata volume
+```

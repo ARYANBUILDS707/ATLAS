@@ -1,0 +1,27 @@
+# Development infrastructure only. The API and frontend run natively on the host.
+name: atlas
+
+services:
+  db:
+    # Community-published image (not an official PostGIS release). See docs/DECISIONS.md D20.
+    image: imresamu/postgis:17-3.6-bookworm@sha256:b7bc74aa5c5b59112bf8effd46d993d0d4ed0948b83b83c804ab0fd96175afe2
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?set POSTGRES_DB in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5435}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # TCP check: the temporary server used during first-time init only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    name: atlas_pgdata
