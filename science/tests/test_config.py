@@ -51,7 +51,7 @@ def test_non_finite_values_rejected(config_data, bad):
 @pytest.mark.parametrize(
     "path",
     [("schema_version",), ("transport", "horizon_hours"), ("density", "smoothing_m"),
-     ("gates", "rank_flip_variants")],
+     ("gates", "min_support_bins"), ("sensitivity", "peak_only")],
 )
 def test_nothing_is_defaulted(config_data, path):
     target = config_data

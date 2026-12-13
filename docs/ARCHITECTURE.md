@@ -3,8 +3,8 @@
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
 contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
 intake with geometry and review, environmental forcing with interpolation and preflight, the
-particle transport solver, ensemble backtracking with origin surfaces, and AIS intake with
-space-time compatibility. Science is defined by V3; differences are in
+particle transport solver, ensemble backtracking with origin surfaces, AIS intake with space-time
+compatibility, and preliminary ranking with the decision rules. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -230,6 +230,26 @@ between legs of at most 10 min at 3 kn or more.
 
 `services/correlate` publishes `ais_evidence.json` and `tracks.geojson` once under a backtrack run.
 No score, rank, job or endpoint.
+
+## Ranking and decisions
+
+**Preliminary ranking** (`ranking.py`, from stored evidence): `L` peak f (earliest on a tie), `S`
+mean over ±20 min including the peak (`S = L` if fewer than 2 bins), `R0 = 0.75 L + 0.25 S`.
+Eligible: `R0 ≥ 0.2`, local AIS coverage ≥ 0.5, at least 2 support bins, and every support bin with
+survival ≥ 0.8. Top three by `R0`, then up to five within 0.1 of the third; further ones are
+plausible untested. Excluded vessels are kept with every failed gate. Run gate: usable origin bins
+≥ 50%. Variants: 0.5 and 2 km tolerance and peak-only. A different eligible leader is a rank flip;
+leader to none or none to leader is eligibility instability (C16). A vessel shortlisted only in a
+variant is plausible untested.
+
+**Decision** (`decision.py`): `BLOCKED` > `UNKNOWN_SOURCE` > `AMBIGUOUS` > `SUPPORTED_LEADS`. With
+forward evidence, `R = 0.6 R0 + 0.4 F` for tested candidates only; `F < 0.1` abstains; top two
+within 0.1, a rank flip, eligibility instability (both also checked over final weights and radii) or
+any untested alternative is ambiguous. Without forward evidence the result is pending, except an abstention that testing cannot
+change.
+
+`services/rank` writes `candidates` rows (`F` and `R` null), `ranking.json` and, only for such an
+abstention, the run's decision, which the database then keeps immutable.
 
 ## Jobs and artifacts
 

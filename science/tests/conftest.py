@@ -9,7 +9,7 @@ from atlas_science.forcing import NetcdfForcingProvider
 
 # Values from V3 and the approved clarifications, stated here as test input, not as defaults.
 CONFIG = {
-    "schema_version": "1.1",
+    "schema_version": "1.2",
     "transport": {
         "horizon_hours": 12, "integration_step_s": 600, "members": 10,
         "particles_per_member": 100, "windage_min": 0.01, "windage_max": 0.04,
@@ -30,12 +30,16 @@ CONFIG = {
     "gates": {
         "survival_degraded_below": 0.8, "survival_invalid_below": 0.5,
         "min_local_coverage": 0.5, "min_preliminary_score": 0.2, "min_forward_score": 0.1,
-        "ambiguity_margin": 0.1, "rank_flip_variants": None,
+        "ambiguity_margin": 0.1, "min_usable_origin_fraction": 0.5, "min_support_bins": 2,
     },
     "forward": {
         "initial_candidates": 3, "max_candidates": 5, "release_bins_per_candidate": 2,
         "release_bin_separation_minutes": 30, "moving_release_minutes": 30,
         "particles_per_hypothesis": 200,
+    },
+    "sensitivity": {
+        "final_weight_pairs": [[0.6, 0.4], [0.4, 0.6], [0.8, 0.2]],
+        "tolerance_radii_m": [500, 1000, 2000], "peak_only": True,
     },
 }
 

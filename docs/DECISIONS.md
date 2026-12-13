@@ -81,13 +81,16 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D66 | Abrupt course change: 45°, legs ≤ 10 min, ≥ 3 kn (provisional; anomalies only) | V3 gives no threshold | Uncalibrated | Vessel-class aware rules |
 | D67 | Evidence is computed once per backtrack run with its matching config | Immutable evidence per run | Sensitivity needs another run or the pure function | M3.4 run variants |
 
+| D68 | Q5, Q10, Q11 settled (C13-C15); scientific configuration 1.2 replaces the unset `rank_flip_variants` | Gates are stated in every run's snapshot | 1.1 runs cannot be ranked (none exist outside tests) | New schema version |
+| D69 | "Relevant survival" = every usable bin within ±20 min of the peak | Those bins carry the score | A degraded bin elsewhere is tolerated | Apply to the whole local window |
+| D70 | M3.1 publishes only abstentions forward testing cannot change; migration 0004 makes published decisions immutable | No premature decision | Most runs stay undecided until M3.2 | M3.2 publishes the rest |
+| D71 | Superseded by D72: a variant with no eligible vessel was counted as a rank flip | Conservative first reading | Mixed two different things | See D72 |
+| D72 | Q13: rank flips and eligibility instability are separate (C16); both prevent `SUPPORTED_LEADS`, and forward evidence removes neither. Decided after seeing development results, before any held-out run | A vessel dropping out is not a competing vessel, but the result still depends on the settings | Supported leads stay rare when 0.5 km finds no eligible vessel | Calibrate tolerance on independent incidents |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled
-on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46); Q7 in M2.2 (D57).
+on 2026-12-13 (D13, D14, D16, D17, D30); Q6 and Q9 in M1.3 (D45, D46); Q7 in M2.2 (D57); Q5, Q10 and Q11 in M3.1 (D68); Q13 at M3.1 approval (D72).
 
 | ID | Question | Module |
 |---|---|---|
-| Q5 | Which R0 is the "shortlist cutoff", and which checks are the "preliminary evidence gates"? (p12, C04) | M3.1, M3.2 |
-| Q10 | Which slices are "relevant", and what temporal coverage is "insufficient"? (C02) | M3.1 |
-| Q11 | Which sensitivity configurations run for each investigation to detect rank flips, and which only in evaluation? (C04, AC08) | M3.1 |

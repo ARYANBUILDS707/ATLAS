@@ -10,7 +10,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-SCHEMA_VERSION = "1.1"
+SCHEMA_VERSION = "1.2"
 
 Positive = Annotated[float, Field(gt=0)]
 NonNegative = Annotated[float, Field(ge=0)]
@@ -84,7 +84,8 @@ class GateConfig(_Frozen):
     min_preliminary_score: Fraction
     min_forward_score: Fraction
     ambiguity_margin: Fraction
-    rank_flip_variants: tuple[str, ...] | None  # Q11
+    min_usable_origin_fraction: Fraction  # Q10, provisional
+    min_support_bins: Count  # Q5
 
     @model_validator(mode="after")
     def ordered_survival(self) -> Self:
@@ -108,14 +109,29 @@ class ForwardConfig(_Frozen):
         return self
 
 
+class SensitivityConfig(_Frozen):
+    """Investigation-time variants (Q11)."""
+
+    final_weight_pairs: tuple[tuple[Fraction, Fraction], ...] = Field(min_length=1)
+    tolerance_radii_m: tuple[Positive, ...] = Field(min_length=1)
+    peak_only: bool
+
+    @model_validator(mode="after")
+    def weights_sum_to_one(self) -> Self:
+        if any(abs(a + b - 1.0) > 1e-9 for a, b in self.final_weight_pairs):
+            raise ValueError("final weight pairs must sum to 1")
+        return self
+
+
 class ScientificConfig(_Frozen):
-    schema_version: Literal["1.1"]
+    schema_version: Literal["1.2"]
     transport: TransportConfig
     density: DensityConfig
     matching: MatchingConfig
     scoring: ScoringConfig
     gates: GateConfig
     forward: ForwardConfig
+    sensitivity: SensitivityConfig
 
     def canonical_json(self) -> str:
         """Deterministic serialization: sorted keys, no whitespace, no NaN, -0.0 as 0.0."""

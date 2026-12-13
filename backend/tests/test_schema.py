@@ -97,5 +97,5 @@ def test_downgrade_and_reupgrade_leave_postgis_objects_untouched(databases):
         action()
         assert domain_tables() == expected
         assert protected() == before
-        assert len(rows(databases, name, TRIGGER_FUNCTIONS)) == (4 if expected else 0)
+        assert len(rows(databases, name, TRIGGER_FUNCTIONS)) == (5 if expected else 0)
     command.check(config)
