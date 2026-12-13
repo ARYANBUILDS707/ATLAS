@@ -29,10 +29,20 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D22 | Held below newest: MapLibre 5.24 (not 6), TypeScript 5.9 (not 7), ESLint 9 (not 10); Tailwind through PostCSS; Cache Components not enabled | MapLibre 6 needs a separately hosted ESM worker; TypeScript 7 and ESLint 10 exceed lint tooling peer ranges | Upgrades needed later; ESLint 9 is marked deprecated | Revisit when peers support them |
 | D23 | Migration connections use `search_path=public`; PostGIS downgrade is a no-op | The image adds `tiger` and `topology` to the search path, so autogenerate proposed dropping their tables; dropping PostGIS would cascade to data | Models in other schemas need explicit handling | Own image without the extra extensions |
 
+| D24 | `atlas_science` is its own uv project; the backend depends on it by editable path | Installs and tests alone; no `sys.path` changes | Two lockfiles | Publish a versioned package |
+| D25 | Composite foreign keys, restricted deletes, preservation triggers | Integrity holds for any client of the database | No ordinary delete of AIS, audit or run rows; Alembic does not compare triggers | Retention procedure with its own migration |
+| D26 | Decision stored on the run, nullable, separate from job state | A pending or failed run is not a scientific outcome | The service must keep the two consistent | Separate decisions table if history is needed |
+| D27 | Configuration has no defaults; canonical JSON and SHA-256; schema version required | No silent scientific values; reproducible hashes | Callers must state every value | New schema version alongside 1.0 |
+| D28 | Job transitions include `QUEUED → FAILED`, with a required error code | A process pool loses queued work on restart | Retry creates a new job | Queue with leases |
+| D29 | Database tests run on per-session `atlas_test_*` databases that mimic the image's extensions | The development database is never migrated or filled by tests | Needs `CREATE DATABASE` rights | Separate test server |
+
+| D30 | A run on an unreviewed or rejected slick is refused before scientific job execution, with a structured reason and audit event (C08, resolves Q12). Implement in M1.2 and the execution workflow | A refusal is not an attribution outcome | Every path that starts a job must apply the gate | Move the gate into a shared run-admission service |
+| D31 | Published scientific decisions become immutable. Enforce when result publication is implemented | Exported evidence must not change afterwards | Corrections need a new run | Superseding-run links |
+
 ## Open questions
 
-Resolve with approval before the named module; do not decide in code. Q1-Q4 and Q8 were settled
-on 2026-12-13 (D13, D14, D16, D17).
+Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled
+on 2026-12-13 (D13, D14, D16, D17, D30).
 
 | ID | Question | Module |
 |---|---|---|

@@ -8,8 +8,8 @@ A test is PASS only with recorded evidence.
 | Module | Priority | Status |
 |---|---|---|
 | M0.1 Repository foundation | P0 | COMPLETE, approved |
-| M0.2 Backend, frontend, PostGIS | P0 | COMPLETE, awaiting approval (uncommitted); truth isolation DEFERRED |
-| M0.3 Database models and API contracts | P0 | NOT STARTED |
+| M0.2 Backend, frontend, PostGIS | P0 | COMPLETE; manually verified and merged into `develop`; truth isolation DEFERRED |
+| M0.3 Database models and API contracts | P0 | COMPLETE, approved (uncommitted) |
 | M1.1 Synthetic truth generator | P0 | NOT STARTED |
 | M1.2 Slick intake and geometry | P0 | NOT STARTED |
 | M1.3 Environmental providers and preflight | P0 | NOT STARTED |
@@ -64,6 +64,52 @@ TypeScript 5.9.3, ESLint 9.39.5, Tailwind 4.3.3, Playwright 1.66.0.
 **Timings.** First `docker compose up` including image pull 20 s; Chromium download 26 s;
 backend tests 3 s; browser tests about 18 s.
 
+## M0.3 verification (2026-12-13, branch `feature/data-contracts`)
+
+Engineering checks, not scientific tests.
+
+| # | Check | Result |
+|---|---|---|
+| 1 | M0.2 regressions: backend tests; `ATLAS_E2E_OUTAGE=1` browser tests | PASS; browser 3 of 3 (on port 3100, see below) |
+| 2 | Migration applies to empty and image-like databases; `alembic check`; SQL inspected | PASS |
+| 3 | Downgrade and re-upgrade on disposable databases only | PASS |
+| 4 | Geometry types and SRID 4326 | PASS |
+| 5 | GiST and case/vessel/time indexes | PASS |
+| 6, 7 | Foreign-key, uniqueness and cross-case constraints; preservation triggers | PASS |
+| 8 | Case create and read back: tests, and live uvicorn on a disposable database | PASS: 201, 200, 422, 404 |
+| 9, 10 | Invalid coordinates, timestamps, non-finite numbers; missing records | PASS |
+| 11 | UTC round-trip from +05:30 | PASS |
+| 12 | NULL versus zero evidence | PASS |
+| 13 | Uncomputed decision, `UNKNOWN_SOURCE` reasons, serialization | PASS |
+| 14 | Failed audit write rolls back the case | PASS |
+| 15 | PostGIS, tiger and topology columns, extensions and row contents unchanged | PASS, on disposable databases and on `atlas` |
+| 16 | Health endpoints | PASS |
+
+**Test counts.** `science`: 25 of 25, also from a clean copy with no web or database packages.
+`backend`: 113 of 113; 60 of them without a database (`-m "not integration"`). Browser: 3 of 3.
+Frontend typecheck and lint pass. One Starlette deprecation warning.
+
+**Local database.** Migration `0002` applied to `atlas` (Compose project `atlas`, volume
+`atlas_pgdata`) after the disposable tests passed. It had no domain data before and has none now.
+
+**Added dependencies.** GeoAlchemy2 0.21.0 (backend); Pydantic 2.14.4 and NumPy 2.5.5 (`science`).
+
+**Deviations.** An existing `next dev` server held port 3000, so browser tests ran on port 3100 with
+a temporary config, removed afterwards. One M0.2 test that migrated the development database now
+uses a disposable one; the empty-database test also expects the new tables.
+
+**Truth isolation:** DEFERRED, not verified.
+
+**Closure.** AIS quarantine verified by an added test: a plain SQL relabel leaves every observation
+column identical, and a corrected row can then be accepted. No schema change was needed. `backend`
+is now 114 of 114. Carried forward:
+
+- The PostGIS image is community-published and experimental on arm64 (D20).
+- One `StarletteDeprecationWarning` (HTTPX in the test client).
+- Truth isolation stays DEFERRED until an inference image exists.
+- Run gate for unreviewed or rejected slicks (D30) and decision immutability (D31) are recorded,
+  not implemented.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
@@ -100,6 +146,15 @@ backend tests 3 s; browser tests about 18 s.
 | M0.2 | Frontend servers listened on the local network | Fixed: bound to 127.0.0.1 |
 
 ## Limitations and prerequisites
+
+- Only case endpoints exist. Assets, slicks, runs, jobs and candidates have tables and schemas but
+  no API; no executor, artifact store or data provider is implemented.
+- References inside JSONB (input snapshots, evidence) are not checked by the database.
+- Triggers do not stop `TRUNCATE` or a database owner who disables them.
+- `alembic check` does not compare check constraints or triggers.
+- A computed decision can still be overwritten until publication is implemented (D31); job transition rules are enforced in Python only.
+- CORS allows `GET` only; browser-side case creation needs that widened when the UI requires it.
+- Offset pagination can shift if cases are added between page requests.
 
 - No matched real incident, Indian historical AIS rights, trained SAR weights or empirical
   accuracy (V3 p19).

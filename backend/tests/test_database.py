@@ -1,11 +1,7 @@
 """Integration tests against the ATLAS PostGIS container configured in .env."""
 
-import uuid
-from pathlib import Path
-
 import pytest
 from alembic import command
-from alembic.config import Config
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.pool import NullPool
@@ -15,7 +11,9 @@ from atlas_api.main import create_app
 
 pytestmark = pytest.mark.integration
 
-ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
+DOMAIN_TABLES = {
+    "cases", "assets", "slicks", "ais_points", "runs", "jobs", "candidates", "audit_events",
+}
 
 
 @pytest.fixture
@@ -47,38 +45,36 @@ def test_readiness_ok():
     assert response.json() == {"status": "ready", "checks": {"database": "ok", "postgis": "ok"}}
 
 
-def test_configured_database_has_no_pending_operations():
-    """Extension schemas preinstalled by the image must not show up as differences."""
-    config = Config(str(ALEMBIC_INI))
+def test_extension_schemas_do_not_appear_as_differences(databases):
+    """M0.2 regression (D23), with the image's extensions and search_path."""
+    config = databases.alembic(databases.create())
     command.upgrade(config, "head")
     command.check(config)
 
 
-def test_migration_enables_postgis_on_empty_database(engine):
-    name = f"atlas_test_{uuid.uuid4().hex[:8]}"
-    url = get_settings().database_url.set(database=name)
-    admin = engine.execution_options(isolation_level="AUTOCOMMIT")
-    with admin.connect() as connection:
-        connection.execute(text(f'CREATE DATABASE "{name}" TEMPLATE template0'))
-    target = create_engine(url, poolclass=NullPool)
+def test_migrations_apply_to_an_empty_database(databases):
+    name = databases.create(image_like=False)
+    config = databases.alembic(name)
+    target = create_engine(databases.url(name), poolclass=NullPool)
     postgis = text("SELECT count(*) FROM pg_extension WHERE extname = 'postgis'")
-    try:
-        config = Config(str(ALEMBIC_INI))
-        config.attributes["url"] = url
-        with target.connect() as connection:
-            assert connection.execute(postgis).scalar_one() == 0
 
-        command.upgrade(config, "head")
-        command.upgrade(config, "head")  # repeat is a no-op
-        command.check(config)  # no difference between models and database
-        command.downgrade(config, "base")
-        command.upgrade(config, "head")
-
+    def tables() -> set[str]:
         with target.connect() as connection:
-            assert connection.execute(postgis).scalar_one() == 1
-            tables = set(inspect(connection).get_table_names(schema="public"))
-        assert tables == {"alembic_version", "spatial_ref_sys"}
-    finally:
-        target.dispose()
-        with admin.connect() as connection:
-            connection.execute(text(f'DROP DATABASE "{name}"'))
+            return set(inspect(connection).get_table_names(schema="public"))
+
+    with target.connect() as connection:
+        assert connection.execute(postgis).scalar_one() == 0
+
+    command.upgrade(config, "0001")
+    assert tables() == {"alembic_version", "spatial_ref_sys"}
+    command.upgrade(config, "head")
+    command.upgrade(config, "head")  # repeat is a no-op
+    command.check(config)  # no difference between models and database
+    command.downgrade(config, "base")
+    assert tables() == {"alembic_version", "spatial_ref_sys"}
+    command.upgrade(config, "head")
+
+    with target.connect() as connection:
+        assert connection.execute(postgis).scalar_one() == 1
+    assert DOMAIN_TABLES <= tables()
+    target.dispose()
