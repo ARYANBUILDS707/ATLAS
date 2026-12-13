@@ -45,6 +45,15 @@ All accepted 2026-12-13 with the M0.1 plan.
 | D35 | `forcing.nc` is NetCDF3 written by SciPy | No HDF5 dependency; byte-reproducible | Real products are usually NetCDF4 | Add a NetCDF4 backend with real-data adapters |
 | D36 | Added during M1.1, before freezing: wrong-time crossings offset 200-1200 m, and a vessel passing 5.5-12 km from the release at release time | Exact crossings revealed the release point; source-present cases were nearly trivial | Departs from the approved plan by one extra vessel | Revisit only with a new held-out set |
 
+| D37 | Slick upload is a raw GeoJSON body on `POST /cases/{id}/assets`; two slick read endpoints added | Original bytes and hash preserved; no multipart dependency | Metadata travels in query parameters; reads are not in V3's table | Multipart or a manifest upload |
+| D38 | Invalid geometry is rejected; no repair is offered | No silent change to an observation | The operator must correct and re-upload | Explicit reviewed repair keeping the original |
+| D39 | Area and perimeter geodesic; centroid and axes from second moments in LAEA | Accurate, independent of vertex density | Projected edges differ slightly from lon/lat lines on large shapes | New `metrics_version` |
+| D40 | Provisional limits: ±80° latitude, 10° extent, 1 m² area, 5 MB, 50,000 vertices | Bounded input | Valid high-latitude slicks are refused | Revisit with real data |
+| D41 | Slick observation time equals the case observation time | Backtracking starts from the case time | A second acquisition needs its own case | Per-slick times when multiple observations are supported |
+| D42 | A review decision can be changed, audited, never back to pending | Corrects operator mistakes | A slick accepted at job start can later be rejected | Freeze review once a run exists |
+| D43 | Migration 0003: asset rows immutable; slicks immutable except review fields | Preserves observations and provenance | No ordinary delete | Retention procedure with its own migration |
+| D44 | `installations.geojson` intake deferred | No fixture or consumer before M3.2 | M1.2 plan item not delivered | Add with fixed-source hypotheses |
+
 ## Open questions
 
 Resolve with approval before the named module; do not decide in code. Q1-Q4, Q8 and Q12 were settled

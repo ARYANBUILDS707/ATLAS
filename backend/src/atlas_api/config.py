@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, SecretStr
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -27,6 +27,13 @@ class Settings(BaseSettings):
     db_connect_timeout_seconds: int = Field(
         2, ge=2, le=30, validation_alias="ATLAS_DB_CONNECT_TIMEOUT_SECONDS"
     )
+
+    artifact_root: Path = Field(REPO_ROOT / "artifacts", validation_alias="ATLAS_ARTIFACT_ROOT")
+
+    @field_validator("artifact_root")
+    @classmethod
+    def relative_to_repository(cls, value: Path) -> Path:
+        return value if value.is_absolute() else REPO_ROOT / value
 
     @property
     def cors_origin_list(self) -> list[str]:
