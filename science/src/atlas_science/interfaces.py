@@ -29,7 +29,9 @@ class Domain:
 
 @dataclass(frozen=True)
 class ForcingField:
-    """Gridded surface forcing. Velocity arrays are (time, lat, lon); NaN marks missing data."""
+    """Gridded surface forcing. Velocity arrays are (time, lat, lon); NaN marks missing data and
+    land. Coordinates ascend. water_mask is (lat, lon); valid_mask is (time, lat, lon).
+    """
 
     times: Sequence[datetime]
     lats: FloatArray
@@ -38,6 +40,8 @@ class ForcingField:
     v_current: FloatArray
     u_wind: FloatArray
     v_wind: FloatArray
+    water_mask: BoolArray
+    valid_mask: BoolArray
     provenance: Mapping[str, object]
 
 

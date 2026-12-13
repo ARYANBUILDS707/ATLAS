@@ -1,8 +1,8 @@
 # Architecture
 
 Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
-contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator and
-slick intake with geometry and review. Science is defined by V3; differences are in
+contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
+intake with geometry and review, and environmental forcing with interpolation and preflight. Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -60,8 +60,9 @@ neither `atlas_science` nor `atlas_api`; see [evaluation/README.md](../evaluatio
 ## API (`/api/v1`)
 
 Implemented: `POST /cases`, `GET /cases` (`limit` 1-100, default 50; `offset`; newest first, ties
-broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON only),
-`POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]` and the two health checks. The other
+broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON and
+forcing NetCDF), `POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]`,
+`POST /cases/{id}/preflight` and the two health checks. The other
 rows below are contracts only and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
 
 Errors have one shape, `{"error": {"code", "message", "details"}}`, for 404, 409, 413, 415, 422,
@@ -125,6 +126,34 @@ Geometry gives no thickness, volume, age or composition.
 Review: `pending → accepted | rejected`, changeable with each change audited. Accepted means
 accepted for investigation, not confirmed oil. `require_eligible_slick` refuses anything else with
 `SLICK_NOT_REVIEWED` or `SLICK_REJECTED` and records a `run_refused` audit event.
+
+## Environmental forcing
+
+**Contract.** NetCDF3 with dims `time, lat, lon`; `u_current, v_current, u_wind, v_wind` in m/s;
+`water_mask(lat, lon)`, `valid_mask(time, lat, lon)`; attribute `surface_depth_m` in [0, 1]; strictly
+increasing UTC times. Only descending latitude, 0..360 longitude and `m s-1` / `m s**-1` unit
+spellings are normalized, and each is recorded. Real-data adapters (M4.2) must produce this.
+
+**Interpolation.** Bilinear in space, linear in time, vectorized, edges inclusive, no
+extrapolation. Support is the nodes with non-zero weight. Invalid queries return NaN with a reason:
+`OUTSIDE_TIME`, `OUTSIDE_SPACE`, `TIME_GAP` (interval over 1.5 × native cadence), `LAND`, `MISSING`.
+
+**Land.** A point is land if any supporting node is land, so a cell with any land corner counts as
+land. Resolution is the forcing grid (about 11 km for the synthetic fields). `crosses_land` cuts a
+segment at every grid line and tests each piece, which is exact for this representation; segments
+are straight in lon/lat.
+
+**Coordinates.** Velocities stay east/north. Positions move by geodesic updates
+(`coordinates.displace`); the azimuthal equidistant frame is only for buffering and metric grids.
+
+**Preflight** (V3 p7): `D = V_bound × T + m_interp + m_stoch`, with
+`V_bound = max|current| + α_max × max|wind| + √2 × bias bound`, `m_interp` = 1 native cell and
+`m_stoch = 5 √(2 K_max T)`. Maxima are over all valid water nodes in the file. The full slick is
+buffered. Failures: `TIME_COVERAGE`, `TIME_GAP`, `CADENCE_TOO_COARSE` (over 6 h),
+`SPATIAL_COVERAGE`, `MISSING_DATA`, `SLICK_ON_LAND`, `UNSUPPORTED_DOMAIN`. The margin is a planning
+envelope; the transport engine must still track exits. A shorter horizon is a new request.
+
+The transport engine must run this preflight again when a job is admitted.
 
 ## Jobs and artifacts
 

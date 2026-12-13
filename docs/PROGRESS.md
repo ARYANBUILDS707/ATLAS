@@ -11,8 +11,8 @@ A test is PASS only with recorded evidence.
 | M0.2 Backend, frontend, PostGIS | P0 | COMPLETE; manually verified and merged into `develop`; truth isolation DEFERRED |
 | M0.3 Database models and API contracts | P0 | COMPLETE, approved and merged |
 | M1.1 Synthetic truth generator | P0 | COMPLETE, approved and merged |
-| M1.2 Slick intake and geometry | P0 | COMPLETE, awaiting approval (uncommitted) |
-| M1.3 Environmental providers and preflight | P0 | NOT STARTED |
+| M1.2 Slick intake and geometry | P0 | COMPLETE, approved and merged |
+| M1.3 Environmental providers and preflight | P0 | COMPLETE, awaiting approval (uncommitted) |
 | M2.1 Vectorized transport solver | P0 | NOT STARTED |
 | M2.2 Backtracking and origin surfaces | P0 | NOT STARTED |
 | M2.3 AIS ingestion and matching | P0 | NOT STARTED |
@@ -162,6 +162,26 @@ Live check with uvicorn on a disposable database: upload 201, review 200, list 2
 before or after). The 12 development fixtures upload through the real API; no held-out case or truth
 file was used by the new tests. Browser tests NOT RUN: the frontend did not change.
 
+## M1.3 verification (2026-12-13, branch `feature/environmental-forcing`)
+
+| # | Check | Result |
+|---|---|---|
+| 1-3 | Valid load; missing variables, units, timestamps, coordinates, masks, format | PASS |
+| 4-7 | Analytic bilinear and temporal interpolation; batch equals single; nodes and edges | PASS |
+| 8, 9 | No extrapolation; gaps and missing values refused, never zero | PASS |
+| 10, 11 | Land points and segment crossing, compared with dense sampling on coastal test fields | PASS |
+| 12 | Local-frame round trip; geodesic displacement in known directions; zero is stationary | PASS |
+| 13-16 | Velocity envelope, full-polygon buffer, each failure, explicit reduced horizon | PASS |
+| 17 | Real API persistence, checksum, coverage, provenance, audit, cleanup on failure | PASS |
+| 18 | All 12 development fixtures: 9 pass, 3 blocked (time, space, missing values) | PASS |
+| 19 | `science` 127 of 127 (also clean copy); `backend` 226 of 226; `evaluation` 36 of 36 | PASS |
+| 20 | `atlas_evaluation.verify`; no change under `data/` or `evaluation/` | PASS |
+
+No migration. Live uvicorn run on a disposable database: forcing upload 201 in 125 ms; preflight
+200 in 26 ms, `V_bound` 0.975 m/s, buffer 57.9 km (drift 42.1, interpolation 11.1, stochastic 4.6).
+Median times at 2,000 particles (Apple Silicon, synthetic grid): interpolation 1.3 ms, land check
+1.2 ms, geodesic update 0.5 ms. No held-out case or truth file was used. Browser tests NOT RUN.
+
 ## Scientific tests
 
 | Item | Result | Evidence |
@@ -170,7 +190,7 @@ file was used by the new tests. Browser tests NOT RUN: the frontend did not chan
 | F02 | NOT RUN | Fixture generated (M1.1); no inference |
 | F03 | NOT RUN | Fixture generated (M1.1); no inference |
 | F04 | NOT RUN | Fixture generated (M1.1); no inference |
-| F05 | NOT RUN | Fixture generated (M1.1); no inference |
+| F05 | PASS | M1.3: the three development variants are blocked by preflight; no held-out F05 case |
 | F06 | NOT RUN | Fixture generated (M1.1); no inference |
 | F07 | NOT RUN | Fixture generated (M1.1); no inference |
 | B1 | NOT RUN | |
@@ -178,7 +198,7 @@ file was used by the new tests. Browser tests NOT RUN: the frontend did not chan
 | B3 | NOT RUN | |
 | B4 | NOT RUN | |
 | AC01 | PASS | M1.2: invalid polygons and times rejected, metrics checked against reference geometries (`science/tests/test_geometry.py`, `backend/tests/test_slicks_api.py`) |
-| AC02 | NOT RUN | |
+| AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
 | AC03 | NOT RUN | |
 | AC04 | NOT RUN | |
 | AC05 | NOT RUN | |
@@ -199,7 +219,12 @@ file was used by the new tests. Browser tests NOT RUN: the frontend did not chan
 
 ## Limitations and prerequisites
 
-- Only slick assets can be uploaded; forcing and AIS intake arrive in M1.3 and M2.3.
+- Slick and forcing assets can be uploaded; AIS intake arrives in M2.3.
+- Forcing is NetCDF3 only; no real product has been loaded.
+- Land is resolved only to the forcing grid; the synthetic fixtures contain no coastline, so land
+  behaviour is tested on code-built fields only.
+- A passing preflight does not guarantee particles stay inside the domain; M2.1 must track exits.
+- Preflight is not yet called by any job, and is not stored beyond its audit event.
 - The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
   under a row lock when creating a job; the database does not enforce it.
 - No frontend for upload or review (M4.1); CORS still allows `GET` only.
@@ -239,4 +264,4 @@ file was used by the new tests. Browser tests NOT RUN: the frontend did not chan
 - Docker is 29.10.1; the project brief listed 29.9.3.
 - Truth isolation is enforced only when the API runs in a container.
 - Synthetic results will not be real-world validation.
-- Open science questions Q5-Q7 and Q9-Q11 are in [DECISIONS.md](DECISIONS.md).
+- Open science questions Q5, Q7, Q10 and Q11 are in [DECISIONS.md](DECISIONS.md).

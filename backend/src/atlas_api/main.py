@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from atlas_api.api.v1 import cases, health, slicks
+from atlas_api.api.v1 import assets, cases, health, preflight, slicks
 from atlas_api.config import Settings, get_settings
 from atlas_api.db import make_engine, make_probe_engine
 from atlas_api.errors import install_error_handlers
@@ -32,7 +32,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     install_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(cases.router, prefix="/api/v1")
-    app.include_router(slicks.router, prefix="/api/v1")
+    for module in (assets, slicks, preflight):
+        app.include_router(module.router, prefix="/api/v1")
     return app
 
 

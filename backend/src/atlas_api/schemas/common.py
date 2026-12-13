@@ -93,6 +93,7 @@ class ErrorBody(Contract):
         "database_unavailable",
         "internal_error",
         "invalid_geometry",
+        "invalid_forcing",
         "payload_too_large",
         "unsupported_media_type",
     ]

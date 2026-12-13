@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
@@ -76,3 +78,11 @@ def test_snapshot_is_immutable(config_data):
     config = build(config_data)
     with pytest.raises(ValidationError):
         config.transport.members = 20
+
+
+def test_documented_example_config_is_valid_and_matches_the_test_values(config_data):
+    path = Path(__file__).resolve().parents[2] / "docs" / "examples" / "scientific-config.json"
+    if not path.is_file():
+        pytest.skip("repository documentation not present")
+    assert ScientificConfig.model_validate_json(path.read_text()).sha256() == build(
+        config_data).sha256()
