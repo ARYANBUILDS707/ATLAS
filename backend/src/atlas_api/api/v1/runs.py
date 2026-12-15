@@ -165,6 +165,11 @@ def get_candidate(candidate_id: uuid.UUID, result: Result) -> dict:
     return result.candidate(candidate_id)
 
 
+@router.get("/runs/{run_id}/candidates/{candidate_id}/behaviour", tags=["results"])
+def get_candidate_behaviour(candidate_id: uuid.UUID, result: Result) -> dict:
+    return result.behaviour(candidate_id)
+
+
 @router.get("/runs/{run_id}/forward", tags=["results"])
 def get_forward(result: Result) -> dict:
     return result.forward()
@@ -196,6 +201,20 @@ def download_artifact(name: str, result: Result) -> Response:
 @router.get("/runs/{run_id}/report", tags=["evidence"])
 def download_report(result: Result) -> Response:
     return download_artifact(package.REPORT, result)
+
+
+@router.get("/runs/{run_id}/presentation-report/info", tags=["evidence"])
+def presentation_report_info(result: Result) -> dict:
+    """Whether a regenerated presentation report exists, and how it was made. Not the run's own report."""
+    info = result.presentation()
+    return {"available": info is not None, **(info or {})}
+
+
+@router.get("/runs/{run_id}/presentation-report", tags=["evidence"])
+def download_presentation_report(result: Result) -> Response:
+    return Response(result.presentation_pdf(), media_type="application/pdf", headers={
+        "Content-Disposition": 'attachment; filename="presentation_report.pdf"',
+        "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/runs/{run_id}/package", tags=["evidence"])

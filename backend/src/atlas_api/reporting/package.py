@@ -48,51 +48,61 @@ def _zip(files: dict[str, bytes]) -> bytes:
     return out.getvalue()
 
 
+def report_context(session: Session, store: LocalArtifactStore, run_id: uuid.UUID,
+                   require_success: bool = False) -> tuple[Published, dict, bytes]:
+    """(view, build_report context, original slick bytes) from stored, hash-checked artifacts."""
+    view = Published(session, store, run_id, require_success=require_success)
+    run = view.run
+    case = session.get(Case, run.case_id)
+    slick = session.get(Slick, run.slick_id)
+    slick_asset = session.get(Asset, slick.asset_id)
+    snapshot = run.input_snapshot
+    wanted = [slick_asset.id, uuid.UUID(snapshot["forcing_asset_id"])]
+    wanted += [uuid.UUID(a["id"]) for a in snapshot.get("ais_assets", [])]
+    assets = session.scalars(select(Asset).where(Asset.id.in_(wanted))).all()
+    inputs = sorted(
+        ({"kind": a.kind, "sha256": a.sha256, "data_mode": a.data_mode,
+          "provider": a.provider, "product_id": a.product_id, "license": a.license}
+         for a in assets), key=lambda item: (item["kind"], item["sha256"]))
+    original_slick = store.read(slick_asset.storage_key)
+    if hashlib.sha256(original_slick).hexdigest() != slick_asset.sha256:
+        raise RuntimeError("the stored slick no longer matches its checksum")
+
+    identity = {"case_id": str(case.id), "run_id": str(run.id)}
+    validation = view.validation()
+    decision = view.decision()
+    candidates = view.candidates(10_000, 0)["items"]
+    software = {
+        "code_commit": run.code_commit,
+        "uncommitted_changes": None if run.code_commit is None
+        else run.code_commit.endswith("-dirty"),
+        "python": platform.python_version(),
+        "dependencies": (run.dependency_versions or {})
+        | {name: version(name) for name in ("atlas-backend", "matplotlib", "reportlab")},
+    }
+    summary = identity | {
+        "case_title": case.title, "data_mode": case.data_mode,
+        "observation_time": stamp(case.observation_time), "seed": run.seed,
+        "methodology_id": validation["methodology_id"], "validation": validation,
+        "decision": decision, "quality": run.quality,
+        "preflight": view.document("summary.json").get("preflight")
+        if view.has("summary.json") else None,
+        "ranking": run.summary.get("ranking"), "forward": run.summary.get("forward"),
+        "forecast": run.summary.get("forecast"),
+    }
+    context = {"summary": summary, "case": case, "slick": slick, "inputs": inputs,
+               "candidates": candidates, "software": software, "identity": identity}
+    return view, context, original_slick
+
+
 def publish_evidence(engine: Engine, store: LocalArtifactStore, run_id: uuid.UUID) -> None:
     with Session(engine) as session:
-        view = Published(session, store, run_id, require_success=False)
+        view, context, original_slick = report_context(session, store, run_id)
         run = view.run
-        case = session.get(Case, run.case_id)
-        slick = session.get(Slick, run.slick_id)
-        slick_asset = session.get(Asset, slick.asset_id)
-        snapshot = run.input_snapshot
-        wanted = [slick_asset.id, uuid.UUID(snapshot["forcing_asset_id"])]
-        wanted += [uuid.UUID(a["id"]) for a in snapshot.get("ais_assets", [])]
-        assets = session.scalars(select(Asset).where(Asset.id.in_(wanted))).all()
-        inputs = sorted(
-            ({"kind": a.kind, "sha256": a.sha256, "data_mode": a.data_mode,
-              "provider": a.provider, "product_id": a.product_id, "license": a.license}
-             for a in assets), key=lambda item: (item["kind"], item["sha256"]))
-        original_slick = store.read(slick_asset.storage_key)
-        if hashlib.sha256(original_slick).hexdigest() != slick_asset.sha256:
-            raise RuntimeError("the stored slick no longer matches its checksum")
-
-        identity = {"case_id": str(case.id), "run_id": str(run.id)}
-        validation = view.validation()
-        decision = view.decision()
-        candidates = view.candidates(10_000, 0)["items"]
-        software = {
-            "code_commit": run.code_commit,
-            "uncommitted_changes": None if run.code_commit is None
-            else run.code_commit.endswith("-dirty"),
-            "python": platform.python_version(),
-            "dependencies": (run.dependency_versions or {})
-            | {name: version(name) for name in ("atlas-backend", "matplotlib", "reportlab")},
-        }
-        summary = identity | {
-            "case_title": case.title, "data_mode": case.data_mode,
-            "observation_time": stamp(case.observation_time), "seed": run.seed,
-            "methodology_id": validation["methodology_id"], "validation": validation,
-            "decision": decision, "quality": run.quality,
-            "preflight": view.document("summary.json").get("preflight")
-            if view.has("summary.json") else None,
-            "ranking": run.summary.get("ranking"), "forward": run.summary.get("forward"),
-            "forecast": run.summary.get("forecast"),
-        }
-        report = build_report(view, {
-            "summary": summary, "case": case, "slick": slick, "inputs": inputs,
-            "candidates": candidates, "software": software,
-        })
+        summary, inputs, candidates = context["summary"], context["inputs"], context["candidates"]
+        software, identity = context["software"], context["identity"]
+        validation = summary["validation"]
+        report = build_report(view, context)
 
         files = {RENAMED.get(name, name): view.read(name) for name in view.files}
         files |= {

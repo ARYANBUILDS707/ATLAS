@@ -21,13 +21,13 @@ export function Section({ title, children, aside, testid, defaultOpen = true, st
         <button type="button" aria-expanded={open} aria-controls={id}
           onClick={() => setOpen(!open)}
           className="group flex min-w-0 items-center gap-2 text-left">
-          <span aria-hidden className={`text-[10px] text-muted transition-transform ${open ? "rotate-90" : ""}`}>▶</span>
+          <span aria-hidden className={`text-[11px] text-muted transition-transform ${open ? "rotate-90" : ""}`}>▶</span>
           {step !== undefined && (
-            <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cyan-700/60 bg-cyan-950/40 text-[10px] font-semibold text-cyan-300">
+            <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cyan-700/60 bg-cyan-950/40 text-[11px] font-semibold text-cyan-300">
               {step}
             </span>
           )}
-          <h2 className="truncate text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 group-hover:text-white">
+          <h2 className="truncate text-[13px] font-semibold tracking-normal text-slate-200 group-hover:text-white">
             {title}
           </h2>
         </button>
@@ -87,7 +87,7 @@ export function Badge({ children, tone = "neutral", testid }: {
   return (
     <span
       data-testid={testid}
-      className={`inline-block rounded-full border px-2 py-0.5 text-[10.5px] font-medium ${TONES[tone]}`}
+      className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium ${TONES[tone]}`}
     >
       {children}
     </span>

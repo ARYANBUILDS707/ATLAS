@@ -1,3 +1,4 @@
+import { decisionText } from "@/lib/cases";
 import { Badge, Facts, Section, type Tone } from "@/components/ui";
 import type { ApiError, DecisionDetail, Sensitivity, Validation } from "@/lib/api";
 import { DECISION_TITLES, REASONS, utc, words } from "@/lib/format";
@@ -30,14 +31,15 @@ export function ValidationBlock({ validation, detailed }: {
   );
 }
 
-export function DecisionPanel({ detail, sensitivity, refused }: {
+export function DecisionPanel({ detail, sensitivity, refused, counts }: {
   detail: DecisionDetail | null;
   sensitivity: Sensitivity | null;
   refused: ApiError | null;
+  counts?: { assessed: number; tested: number } | null;
 }) {
   if (refused) {
     return (
-      <Section title="Scientific decision" testid="decision-panel"
+      <Section title="Result" testid="decision-panel"
         aside={<Badge tone="bad" testid="decision-state">Blocked</Badge>}>
         <p className="text-xs">
           Refused before execution: {REASONS.INVALID_FORCING} No run was created.
@@ -50,7 +52,7 @@ export function DecisionPanel({ detail, sensitivity, refused }: {
   }
   if (!detail?.decision) {
     return (
-      <Section title="Scientific decision" testid="decision-panel">
+      <Section title="Result" testid="decision-panel">
         <p className="text-xs text-muted">No decision: select a completed run.</p>
       </Section>
     );
@@ -58,12 +60,28 @@ export function DecisionPanel({ detail, sensitivity, refused }: {
   const { decision } = detail;
   return (
     <>
-      <Section title="Scientific decision" testid="decision-panel"
+      <Section title="Result" testid="decision-panel"
         aside={<span className="text-[11px] text-muted">{utc(detail.decided_at)}</span>}>
         <p data-testid="decision-state" data-state={decision.state} className="text-base font-semibold">
           <Badge tone={TONE[decision.state]}>{decision.state}</Badge>{" "}
           {DECISION_TITLES[decision.state]}
         </p>
+        <p data-testid="decision-plain" className="mt-1 text-sm text-slate-200">{decisionText(decision.state)}.</p>
+        {counts && (
+          <div data-testid="decision-summary" className="mt-2 rounded-md border border-line bg-ink/40 p-2 text-xs text-slate-300">
+            <p className="mb-1 font-semibold text-slate-200">What ATLAS did</p>
+            <p>
+              Traced the slick back in time to possible origin areas, checked {counts.assessed} vessels
+              with recorded positions, and simulated {counts.tested} of them as possible sources.
+            </p>
+            <p className="mt-1 text-muted">
+              {decision.state === "UNKNOWN_SOURCE" && "None of them matched well enough to be singled out. This is a valid result: the source may be a vessel without AIS, another vessel, or not a vessel at all."}
+              {decision.state === "AMBIGUOUS" && "Several vessels match about equally well, so none can be singled out."}
+              {decision.state === "SUPPORTED_LEADS" && "One vessel matched better than the others. It is an unverified lead for expert follow-up, not proof."}
+              {decision.state === "BLOCKED" && "The investigation could not test vessels because supporting data were incomplete."}
+            </p>
+          </div>
+        )}
         {decision.state === "SUPPORTED_LEADS" && (
           <div data-testid="experimental" className="mt-2 rounded border border-amber-700 bg-amber-950/40 px-2 py-1.5 text-xs font-medium text-amber-200">
             <p className="font-semibold">{detail.presentation.lead_label}</p>
@@ -89,14 +107,16 @@ export function DecisionPanel({ detail, sensitivity, refused }: {
           ]} />
         </div>
       </Section>
-      <Section title="Methodology validation">
+      <Section title={`Method validation: ${detail.validation.scientific_validation}`} defaultOpen={false}
+        testid="validation-section"
+        hint="This method has not passed its own validation tests. Expand for the failed criteria and known limitations.">
         <ValidationBlock validation={detail.validation} detailed />
       </Section>
       {!!sensitivity?.final?.sensitivity.length && (
-        <Section title="Sensitivity (tested candidates)" testid="sensitivity">
+        <Section title="How stable is the result (sensitivity)" testid="sensitivity">
           <table className="w-full text-[11px]">
             <thead className="text-left text-muted">
-              <tr><th className="pr-2 font-normal">Tolerance</th><th className="pr-2 font-normal">R0 / F</th><th className="font-normal">Order by R</th></tr>
+              <tr><th className="pr-2 font-normal">Tolerance</th><th className="pr-2 font-normal" title="Weights of track match (R0) and source test (F)">Weights track / source</th><th className="font-normal" title="Order by overall compatibility R">Order by overall score</th></tr>
             </thead>
             <tbody>
               {sensitivity.final.sensitivity.map((row, i) => (

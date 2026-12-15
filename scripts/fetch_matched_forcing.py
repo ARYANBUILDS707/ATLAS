@@ -69,6 +69,14 @@ CASES = {
                  "minimum_latitude": 26.0, "maximum_latitude": 29.5,
                  "start_datetime": FL_START, "end_datetime": FL_END},
     ),
+    # High Island 536 screening case (D126): S1A 2023-07-12 00:18 UTC, NOAA IncidentNews 10632.
+    "hi20230712": (
+        ERA5 | {"year": ["2023"], "month": ["07"], "day": ["10", "11", "12"],
+                "area": [29.5, -96.0, 26.5, -93.0]},
+        CMEMS | {"minimum_longitude": -96.0, "maximum_longitude": -93.0,
+                 "minimum_latitude": 26.5, "maximum_latitude": 29.5,
+                 "start_datetime": "2023-07-10T00:00:00", "end_datetime": "2023-07-12T23:00:00"},
+    ),
 }
 
 

@@ -89,6 +89,30 @@ def test_report_is_a_pdf_that_states_validation_and_limits(finished):
     assert len(report.content) > 100_000  # text plus the plots
 
 
+def test_presentation_report_is_separate_labelled_and_leaves_the_evidence_verified(finished):
+    client, ids, run_id, folder = finished
+    assert get(finished, "presentation-report/info").json() == {"available": False}
+    assert get(finished, "presentation-report").status_code == 404
+    before = get(finished, "integrity").json()
+    case_id = client.get(f"/api/v1/runs/{run_id}").json()["case_id"]
+    folder_run = Path(folder) / "cases" / case_id / "runs" / run_id
+    pdf = get(finished, "report").content  # any PDF bytes: only the storage contract is tested
+    (folder_run / "presentation_report.pdf").write_bytes(pdf)
+    (folder_run / "presentation_report.json").write_text(json.dumps({
+        "sha256": hashlib.sha256(pdf).hexdigest(), "generated_at": "2026-01-01T00:00:00Z",
+        "label": "Regenerated presentation report"}))
+    info = get(finished, "presentation-report/info").json()
+    assert info["available"] and info["bytes"] == len(pdf) and "Regenerated" in info["label"]
+    download = get(finished, "presentation-report")
+    assert download.content == pdf and download.headers["content-type"] == "application/pdf"
+    assert get(finished, "report").content == pdf  # the run's own report is unchanged
+    assert get(finished, "integrity").json() == before  # still VERIFIED, same files
+    (folder_run / "presentation_report.pdf").write_bytes(pdf + b" ")  # tampering is refused
+    assert get(finished, "presentation-report").status_code == 409
+    (folder_run / "presentation_report.pdf").unlink()
+    (folder_run / "presentation_report.json").unlink()
+
+
 def test_manifest_and_integrity_endpoints(finished):
     manifest = get(finished, "manifest").content
     body = get(finished, "integrity").json()

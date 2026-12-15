@@ -20,10 +20,10 @@ const LABELS = {
 
 function Indicator({ id, name, state }: { id: keyof typeof LABELS; name: string; state: CheckState }) {
   return (
-    <li className="flex items-center gap-2" data-testid={`status-${id}`} data-state={state}>
+    <li className="flex items-center" data-testid={`status-${id}`} data-state={state}
+      title={`${name}: ${LABELS[id][state]}`}>
       <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${APPEARANCE[state]}`} />
-      <span className="text-slate-400">{name}</span>
-      <span>{LABELS[id][state]}</span>
+      <span className="sr-only">{name} {LABELS[id][state]}</span>
     </li>
   );
 }
@@ -54,22 +54,19 @@ export function SystemStatusBar() {
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
+  const trouble = status.backend === "error" || status.database === "error";
   return (
-    <div className="flex flex-wrap items-center gap-3 text-xs" role="status">
-      <ul className="flex flex-wrap gap-3">
+    <div className="flex items-center gap-2 text-xs" role="status" aria-label="System status">
+      <ul className="flex items-center gap-1.5 rounded-full bg-white/8 px-2 py-1.5">
         <Indicator id="backend" name="Backend" state={status.backend} />
         <Indicator id="database" name="Database" state={status.database} />
       </ul>
-      <button
-        type="button"
-        onClick={retry}
-        className="rounded border border-slate-600 px-2 py-0.5 hover:bg-slate-800"
-      >
-        Check now
-      </button>
-      <span className="text-slate-500">
-        {status.checkedAt ? `Checked ${status.checkedAt.toISOString().slice(11, 19)} UTC` : ""}
-      </span>
+      {trouble && (
+        <button type="button" onClick={retry}
+          className="rounded-md border border-red-300/50 bg-red-500/15 px-2 py-1 font-medium text-red-100 hover:bg-red-500/25">
+          {status.backend === "error" ? "Service unreachable" : "Database not ready"} · Retry
+        </button>
+      )}
     </div>
   );
 }

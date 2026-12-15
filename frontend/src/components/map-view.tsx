@@ -180,18 +180,18 @@ const STYLE: StyleSpecification = {
 
 const TOGGLES: { name: string; label: string; layers: string[]; swatch: string }[] = [
   { name: "slick", label: "Observed slick", layers: ["slick-fill", "slick-line"], swatch: COLORS.slick },
-  { name: "candidates", label: "SAR candidates (unreviewed)", layers: ["candidates", "candidates-fill"], swatch: "#c98500" },
-  { name: "overlay", label: "SAR detection pixels", layers: [], swatch: "#e63c28" },
-  { name: "sar", label: "SAR image (display only)", layers: [], swatch: "#9ca3af" },
+  { name: "candidates", label: "Detected possible slicks (unreviewed)", layers: ["candidates", "candidates-fill"], swatch: "#c98500" },
+  { name: "overlay", label: "Detected pixels", layers: [], swatch: "#e63c28" },
+  { name: "sar", label: "Satellite radar image (display only)", layers: [], swatch: "#9ca3af" },
   { name: "annotation", label: "Manual annotation", layers: ["annotation-fill", "annotation-line", "annotation-vertex"], swatch: "#22d3ee" },
-  { name: "density", label: "Origin density", layers: ["density"], swatch: "#3987e5" },
-  { name: "region50", label: "50% mass region", layers: ["region50"], swatch: "#f1f5f9" },
-  { name: "region90", label: "90% mass region (dashed)", layers: ["region90"], swatch: "#94a3b8" },
-  { name: "tracks", label: "Interpolated paths", layers: ["tracks"], swatch: "#64748b" },
-  { name: "reports", label: "AIS reports", layers: ["reports"], swatch: "#64748b" },
-  { name: "positions", label: "Positions now (ring = interpolated)", layers: ["positions"], swatch: "#cbd5e1" },
-  { name: "footprint", label: "Forward footprint", layers: ["footprint-fill", "footprint-line"], swatch: COLORS.simulated },
-  { name: "forecast", label: "Forward drift (simulation)", layers: ["forecast-fill", "forecast-line"], swatch: "#c98500" },
+  { name: "density", label: "Possible origin (density)", layers: ["density"], swatch: "#3987e5" },
+  { name: "region50", label: "Possible origin area (50%)", layers: ["region50"], swatch: "#f1f5f9" },
+  { name: "region90", label: "Wider origin area (90%, dashed)", layers: ["region90"], swatch: "#94a3b8" },
+  { name: "tracks", label: "Vessel tracks", layers: ["tracks"], swatch: "#64748b" },
+  { name: "reports", label: "Vessel position reports", layers: ["reports"], swatch: "#64748b" },
+  { name: "positions", label: "Vessel positions at selected time (ring = interpolated)", layers: ["positions"], swatch: "#cbd5e1" },
+  { name: "footprint", label: "Simulated slick from tested source", layers: ["footprint-fill", "footprint-line"], swatch: COLORS.simulated },
+  { name: "forecast", label: "Possible future movement (simulation)", layers: ["forecast-fill", "forecast-line"], swatch: "#c98500" },
 ];
 
 function extent(data: (FeatureCollection | undefined)[]): [number, number, number, number] | null {
@@ -213,14 +213,21 @@ function extent(data: (FeatureCollection | undefined)[]): [number, number, numbe
   return box;
 }
 
-export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }: {
+export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing, defaultBasemap, focus, compact }: {
   data: LayerData;
   fitKey: string;
   onPickVessel?: (vesselId: string) => void;
   onPickCandidate?: (rank: number) => void;
   drawing?: Drawing;
+  // Operator pages: a light basemap unless the environment fixes one (offline tests).
+  defaultBasemap?: Basemap;
+  // Zoom to a feature: [minLon, minLat, maxLon, maxLat] with a key that changes per request.
+  focus?: { key: string; box: [number, number, number, number] } | null;
+  // Operator pages: the layer list starts closed.
+  compact?: boolean;
 }) {
-  const [basemap, setBasemap] = useState<Basemap>(DEFAULT_BASEMAP);
+  const [basemap, setBasemap] = useState<Basemap>(
+    process.env.NEXT_PUBLIC_ATLAS_BASEMAP ? DEFAULT_BASEMAP : defaultBasemap ?? DEFAULT_BASEMAP);
   const [tilesFailed, setTilesFailed] = useState(false);
   const [cursor, setCursor] = useState<[number, number] | null>(null);
   const pickCandidate = useRef(onPickCandidate);
@@ -232,7 +239,11 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
   const [state, setState] = useState<"loading" | "ready" | "error">("loading");
   const [hidden, setHidden] = useState<string[]>([]);
   const [hover, setHover] = useState<string | null>(null);
-  const [legend, setLegend] = useState(true);
+  // null = automatic: open on tall screens, closed on short ones (CSS), so it never covers the map
+  // on a laptop; the first click makes it explicit.
+  const [legend, setLegend] = useState<boolean | null>(compact ? false : null);
+  const toggleLegend = () =>
+    setLegend((now) => !(now ?? window.matchMedia("(min-height: 850px)").matches));
   const fitted = useRef("");
   const pick = useRef(onPickVessel);
   const draw = useRef(drawing);
@@ -393,14 +404,32 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
     instance.setPaintProperty("sar-image", "raster-opacity", sar.opacity);
   }, [sar, sarKey, sarHidden, state]);
 
+  // Operator maps on a tiled basemap: no graticule lines over the street map.
+  useEffect(() => {
+    if (state !== "ready" || !map.current || !compact) return;
+    const show = basemap === "neutral" ? "visible" : "none";
+    for (const id of ["fine", "graticule"]) map.current.setLayoutProperty(id, "visibility", show);
+  }, [state, compact, basemap]);
+
+  const focused = useRef("");
+  useEffect(() => {
+    if (state !== "ready" || !focus || !map.current || focused.current === focus.key) return;
+    map.current.fitBounds(focus.box, { padding: 120, maxZoom: 13, duration: 400 });
+    focused.current = focus.key;
+  }, [focus, state]);
+
   useEffect(() => {
     if (state !== "ready" || fitted.current === fitKey) return;
+    if (focus) {  // an explicit zoom request wins over the automatic fit
+      fitted.current = fitKey;
+      return;
+    }
     const box = extent([data.slick, data.domain, data.candidates, overlayArea, sarArea]);
     if (box && map.current) {
       map.current.fitBounds(box, { padding: 80, maxZoom: 9, duration: 0 });
       fitted.current = fitKey;
     }
-  }, [fitKey, data, state, overlayArea, sarArea]);
+  }, [fitKey, data, state, overlayArea, sarArea, focus]);
 
   useEffect(() => {
     if (state !== "ready" || !map.current) return;
@@ -420,7 +449,7 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
 
   return (
     <div
-      className="relative min-h-[380px] flex-1"
+      className={`relative flex-1 ${compact ? "min-h-[240px]" : "min-h-[380px]"}`}
       data-testid="map"
       data-state={state}
       data-density-cells={data.density?.features.length ?? 0}
@@ -438,9 +467,23 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
           {state === "loading" ? "Loading map…" : "The map could not be displayed."}
         </p>
       )}
-      <div className="absolute left-3 top-3 max-w-[250px] rounded-lg border border-line bg-panel/90 p-2 text-[11px] shadow-lg shadow-black/40 backdrop-blur">
+      {compact && (
+        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-white/95 p-1.5 text-xs shadow-sm" data-testid="map-toolbar">
+          <button type="button" onClick={fit}
+            className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-100">Zoom to area</button>
+          <span aria-hidden className="h-5 w-px bg-slate-200" />
+          <select aria-label="Basemap" value={basemap} onChange={(e) => setBasemap(e.target.value as Basemap)}
+            className="rounded-md border border-slate-200 bg-white px-1.5 py-1 text-xs text-slate-700">
+            {(Object.keys(BASEMAPS) as Basemap[]).map((key) => (
+              <option key={key} value={key}>{BASEMAPS[key].label.replace(/ \(.*\)/, "")}</option>
+            ))}
+          </select>
+          {tilesFailed && basemap !== "neutral" && <span role="status" className="text-amber-700">Map tiles unavailable</span>}
+        </div>
+      )}
+      {!compact && <div className="absolute left-3 top-3 max-w-[250px] rounded-lg border border-line bg-panel/90 p-2 text-[11px] shadow-lg shadow-black/40 backdrop-blur">
         <div className="flex items-center gap-2">
-          <Button onClick={() => setLegend(!legend)} aria-expanded={legend}>Layers</Button>
+          <Button onClick={toggleLegend} aria-expanded={legend ?? undefined}>Layers</Button>
           <Button onClick={fit}>Fit to case</Button>
         </div>
         <label className="mt-2 block text-muted">
@@ -455,8 +498,8 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
         {tilesFailed && basemap !== "neutral" && (
           <p role="status" className="mt-1 text-amber-300">Basemap tiles unavailable: neutral grid shown.</p>
         )}
-        {legend && (
-          <ul className="mt-1.5 space-y-0.5">
+        {legend !== false && (
+          <ul className={`mt-1.5 space-y-0.5 ${legend === null ? "[@media(max-height:849px)]:hidden" : ""}`}>
             {TOGGLES.filter((t) =>
               (t.name !== "forecast" || !!data.forecast) &&
               (t.name !== "candidates" || !!data.candidates?.features.length) &&
@@ -484,14 +527,14 @@ export function MapView({ data, fitKey, onPickVessel, onPickCandidate, drawing }
             </li>
           </ul>
         )}
-      </div>
+      </div>}
       {cursor && (
-        <p data-testid="cursor-coordinates" className="pointer-events-none absolute bottom-8 left-3 rounded border border-line bg-panel/90 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+        <p data-testid="cursor-coordinates" className={`pointer-events-none absolute bottom-8 left-3 rounded border px-2 py-0.5 font-mono text-[11px] ${compact ? "border-slate-200 bg-white/90 text-slate-600" : "border-line bg-panel/90 text-slate-300"}`}>
           {Math.abs(cursor[1]).toFixed(4)}°{cursor[1] >= 0 ? "N" : "S"} · {Math.abs(cursor[0]).toFixed(4)}°{cursor[0] >= 0 ? "E" : "W"}
         </p>
       )}
       {hover && (
-        <p className="pointer-events-none absolute bottom-3 right-3 rounded border border-line bg-panel px-2 py-1 font-mono text-xs">
+        <p className={`pointer-events-none absolute bottom-3 right-3 rounded border px-2 py-1 font-mono text-xs ${compact ? "border-slate-200 bg-white text-slate-700" : "border-line bg-panel"}`}>
           {hover}
         </p>
       )}

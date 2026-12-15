@@ -1,0 +1,187 @@
+{
+ "arch": "tinyunet",
+ "variant": "tinyunet_gulf",
+ "checkpoint_sha256": "682f85cf4fb5de233d6ca43baef2ee03c3850d6143def019ffcb3dc87864f0a5",
+ "meta": {
+  "method_family": "atlas-sar/v2",
+  "arch": "tinyunet",
+  "variant": "tinyunet_gulf",
+  "in_channels": 3,
+  "mean_db": -18.981914520263672,
+  "std_db": 4.16783332824707,
+  "contrast_std_db": 2.933591604232788,
+  "contrast_window_m": 3000.0,
+  "clip_db": [
+   -40.0,
+   5.0
+  ],
+  "pixel_m": 20.0,
+  "threshold": 0.9,
+  "training": {
+   "data": "Garcia-INPE/oilspill-detection-dataset@1b9a62c (CC BY 4.0)",
+   "tiles": {
+    "train": 108,
+    "val": 43
+   },
+   "seed": 0,
+   "epochs_run": 15,
+   "best_val_iou": 0.6513,
+   "gulf_windows": 23,
+   "sampled_oil_fraction": 0.0495,
+   "pos_weight": 10.0,
+   "optimizer": "AdamW lr 0.001",
+   "batch": 4,
+   "steps_per_epoch": 60,
+   "crop": 256,
+   "augmentation": "rot90, flip (Garcia), gain +-4 dB on absolute dB, synthetic straight no-data edge p=0.3",
+   "device": "mps",
+   "encoder_weights": "none"
+  },
+  "threshold_rule": "max Garcia-val IoU over 0.50-0.99, CPU"
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 1.4284,
+   "val_best_iou": 0.339,
+   "at_threshold": 0.9,
+   "elapsed_s": 41.7
+  },
+  {
+   "epoch": 2,
+   "loss": 1.2642,
+   "val_best_iou": 0.2941,
+   "at_threshold": 0.9,
+   "elapsed_s": 82.9
+  },
+  {
+   "epoch": 3,
+   "loss": 1.2043,
+   "val_best_iou": 0.6141,
+   "at_threshold": 0.75,
+   "elapsed_s": 127.4
+  },
+  {
+   "epoch": 4,
+   "loss": 1.2095,
+   "val_best_iou": 0.1754,
+   "at_threshold": 0.9,
+   "elapsed_s": 175.0
+  },
+  {
+   "epoch": 5,
+   "loss": 1.0329,
+   "val_best_iou": 0.6086,
+   "at_threshold": 0.9,
+   "elapsed_s": 220.0
+  },
+  {
+   "epoch": 6,
+   "loss": 1.0199,
+   "val_best_iou": 0.6298,
+   "at_threshold": 0.8,
+   "elapsed_s": 262.0
+  },
+  {
+   "epoch": 7,
+   "loss": 0.9073,
+   "val_best_iou": 0.6322,
+   "at_threshold": 0.7,
+   "elapsed_s": 306.1
+  },
+  {
+   "epoch": 8,
+   "loss": 0.9635,
+   "val_best_iou": 0.6204,
+   "at_threshold": 0.9,
+   "elapsed_s": 349.6
+  },
+  {
+   "epoch": 9,
+   "loss": 0.8939,
+   "val_best_iou": 0.6202,
+   "at_threshold": 0.85,
+   "elapsed_s": 398.1
+  },
+  {
+   "epoch": 10,
+   "loss": 0.9135,
+   "val_best_iou": 0.6513,
+   "at_threshold": 0.9,
+   "elapsed_s": 443.4
+  },
+  {
+   "epoch": 11,
+   "loss": 0.8083,
+   "val_best_iou": 0.6437,
+   "at_threshold": 0.75,
+   "elapsed_s": 485.7
+  },
+  {
+   "epoch": 12,
+   "loss": 1.019,
+   "val_best_iou": 0.3717,
+   "at_threshold": 0.9,
+   "elapsed_s": 519.5
+  },
+  {
+   "epoch": 13,
+   "loss": 0.8603,
+   "val_best_iou": 0.6263,
+   "at_threshold": 0.8,
+   "elapsed_s": 551.8
+  },
+  {
+   "epoch": 14,
+   "loss": 0.7659,
+   "val_best_iou": 0.6242,
+   "at_threshold": 0.85,
+   "elapsed_s": 585.2
+  },
+  {
+   "epoch": 15,
+   "loss": 0.8588,
+   "val_best_iou": 0.6265,
+   "at_threshold": 0.75,
+   "elapsed_s": 617.4
+  }
+ ],
+ "val_threshold_sweep": {
+  "0.2": 0.2287,
+  "0.25": 0.2715,
+  "0.3": 0.3118,
+  "0.35": 0.3451,
+  "0.4": 0.3713,
+  "0.45": 0.3943,
+  "0.5": 0.4166,
+  "0.55": 0.4395,
+  "0.6": 0.4636,
+  "0.65": 0.4908,
+  "0.7": 0.5256,
+  "0.75": 0.5694,
+  "0.8": 0.6131,
+  "0.85": 0.646,
+  "0.9": 0.6513
+ },
+ "val_counts_at_threshold": {
+  "tp": 408847,
+  "fp": 79878,
+  "fn": 138999
+ },
+ "train_seconds": 677.1,
+ "val_threshold_sweep_wide": {
+  "0.5": 0.4166,
+  "0.55": 0.4395,
+  "0.6": 0.4636,
+  "0.65": 0.4908,
+  "0.7": 0.5256,
+  "0.75": 0.5694,
+  "0.8": 0.6131,
+  "0.85": 0.646,
+  "0.9": 0.6513,
+  "0.95": 0.5837,
+  "0.97": 0.5094,
+  "0.98": 0.4483,
+  "0.99": 0.3486
+ }
+}

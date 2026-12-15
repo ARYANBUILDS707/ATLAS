@@ -1,0 +1,12 @@
+{
+ "registered": "2026-12-15, before any physics-detector score",
+ "status_of_data": "Every set is previously inspected: development or retrospective comparison only. Nothing here is fresh validation.",
+ "selection_data": "Garcia train tiles (oil IoU, derived no-data tiles, no NESZ) and the 12 GulfOilSAR validation windows (noise-retained VV with NESZ; look-alike pixels marked oil)",
+ "grid": {"seed_db": [3.0, 4.0], "line_db": [null, 2.0, 3.0]},
+ "fixed": {"scales_m": [1000, 3000], "seed_z": 2.0, "grow_db": 1.5, "line_m": 1500},
+ "acceptance_for_selection": "all candidates (tiers are evaluated afterwards as a trade-off, not selected on)",
+ "score": "Garcia-train oil IoU minus GulfOilSAR-validation look-alike false-positive fraction",
+ "tie_break": "line filter off, then higher seed_db",
+ "useful_trade_off_rule": "integrate as optional only if, on the retrospective sets, some tier acceptance gives look-alike false-positive fraction at most half of classical x1 (VV validity) while keeping Garcia oil recall at least 80% of classical x1's",
+ "retrospective_sets": ["garcia_val", "garcia_test", "nga_heldout", "gulf_test"]
+}

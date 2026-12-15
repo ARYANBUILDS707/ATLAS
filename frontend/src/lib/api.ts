@@ -124,6 +124,7 @@ export interface Run {
   slick_id: string;
   created_at: string;
   job: Job;
+  config?: { transport?: { horizon_hours?: number } } & Record<string, unknown>;
   config_hash: string;
   input_hash: string;
   input_snapshot: Record<string, unknown>;
@@ -212,6 +213,26 @@ export interface Candidate {
   } | null;
 }
 
+export interface VesselBehaviour {
+  vessel_id: string;
+  method_id: string;
+  reports: number;
+  first_report: string | null;
+  last_report: string | null;
+  max_report_gap_minutes: number | null;
+  gaps_over_30_minutes: number;
+  interpolated_sample_fraction: number | null;
+  derived_speed_knots: { median: number; max: number } | null;
+  stationary_fraction: number | null;
+  speed_changes_over_3_knots: number;
+  course_changes_over_30_degrees: number;
+  closest_approach_to_origin_area: { time: string; distance_m: number; status: string } | null;
+  hours_before_observation_at_closest_approach: number | null;
+  samples_inside_origin_area: number;
+  vessel_type: string;
+  semantics: string;
+}
+
 export interface CandidateDetail extends Candidate {
   fit_series: [string, number | null][];
   samples: { time: string; status: string; fit: number | null }[];
@@ -288,7 +309,7 @@ export interface SarCandidate {
   mean_probability?: number | null;
 }
 
-export type DetectorKind = "classical" | "pretrained" | "classical_x1";
+export type DetectorKind = "classical" | "pretrained" | "classical_x1" | "physics";
 
 export interface DetectorInfo {
   kind: DetectorKind;
@@ -486,11 +507,16 @@ export const api = {
     send<{ items: Candidate[]; total: number }>(`/runs/${runId}/candidates?limit=200`),
   candidate: (runId: string, id: string) =>
     send<CandidateDetail>(`/runs/${runId}/candidates/${id}`),
+  behaviour: (runId: string, id: string) =>
+    send<VesselBehaviour>(`/runs/${runId}/candidates/${id}/behaviour`),
   forward: (runId: string) => send<Forward>(`/runs/${runId}/forward`),
   decision: (runId: string) => send<DecisionDetail>(`/runs/${runId}/decision`),
   sensitivity: (runId: string) => send<Sensitivity>(`/runs/${runId}/sensitivity`),
   forecast: (runId: string) => send<Forecast>(`/runs/${runId}/forecast`),
   integrity: (runId: string) => send<Integrity>(`/runs/${runId}/integrity`),
+  presentationInfo: (runId: string) =>
+    send<{ available: boolean; sha256?: string; generated_at?: string; label?: string; bytes?: number }>(`/runs/${runId}/presentation-report/info`),
+  presentationUrl: (runId: string) => `${API_BASE_URL}/runs/${runId}/presentation-report`,
   evidenceUrl: (runId: string, what: "report" | "package" | "manifest") =>
     `${API_BASE_URL}/runs/${runId}/${what}`,
   artifactUrl: (runId: string, name: string) =>

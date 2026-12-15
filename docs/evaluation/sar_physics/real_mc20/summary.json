@@ -1,0 +1,204 @@
+{
+ "scene": "mc20",
+ "data_mode": "real, unlabelled",
+ "documented_location": [
+  -88.97,
+  28.94
+ ],
+ "wind_ms_era5": 3.45,
+ "suitability": {
+  "method_id": "atlas-sar-suitability/1",
+  "scene_class": "LIMITED",
+  "block_m": 2000.0,
+  "fractions": {
+   "INSUFFICIENT": 0.4673,
+   "LIMITED": 0.5234,
+   "SUITABLE": 0.0093
+  },
+  "sensitivity": {
+   "-1 dB": {
+    "INSUFFICIENT": 0.3364,
+    "LIMITED": 0.5888,
+    "SUITABLE": 0.0748
+   },
+   "+1 dB": {
+    "INSUFFICIENT": 0.6355,
+    "LIMITED": 0.3645,
+    "SUITABLE": 0.0
+   }
+  },
+  "reliable_fraction": 0.7534,
+  "margin_db_percentiles": [
+   0.16,
+   3.37,
+   4.66
+  ],
+  "wind_ms": 3.45,
+  "wind_context": [
+   "MODERATE_WIND: within the range usually favourable for slick imaging"
+  ],
+  "incidence_deg": [
+   42.27,
+   42.78,
+   43.28
+  ],
+  "statement": "Heuristic suitability from the background damping margin above the annotated noise floor; not a probability of detection."
+ },
+ "candidates": 9,
+ "candidate_quality": [
+  {
+   "rank": 1,
+   "area_km2": 1.47,
+   "reliable_fraction": 0.266,
+   "noise_floor_fraction": 0.144,
+   "reliable_contrast_db": 1.7,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 2.24,
+   "texture_ratio": 0.903,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 6721
+  },
+  {
+   "rank": 2,
+   "area_km2": 0.772,
+   "reliable_fraction": 0.361,
+   "noise_floor_fraction": 0.098,
+   "reliable_contrast_db": 1.78,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 1.82,
+   "texture_ratio": 1.067,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 6497
+  },
+  {
+   "rank": 3,
+   "area_km2": 0.67,
+   "reliable_fraction": 0.408,
+   "noise_floor_fraction": 0.088,
+   "reliable_contrast_db": 1.95,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 1.48,
+   "texture_ratio": 1.03,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 4538
+  },
+  {
+   "rank": 4,
+   "area_km2": 0.484,
+   "reliable_fraction": 0.333,
+   "noise_floor_fraction": 0.117,
+   "reliable_contrast_db": 1.8,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 1.45,
+   "texture_ratio": 1.029,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 4662
+  },
+  {
+   "rank": 5,
+   "area_km2": 0.383,
+   "reliable_fraction": 0.671,
+   "noise_floor_fraction": 0.02,
+   "reliable_contrast_db": 1.8,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 1.04,
+   "texture_ratio": 0.869,
+   "tier": "WEAK",
+   "reasons": [
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 10734
+  },
+  {
+   "rank": 6,
+   "area_km2": 0.372,
+   "reliable_fraction": 0.465,
+   "noise_floor_fraction": 0.055,
+   "reliable_contrast_db": 1.66,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 3.75,
+   "texture_ratio": 0.86,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 2683
+  },
+  {
+   "rank": 7,
+   "area_km2": 0.34,
+   "reliable_fraction": 0.383,
+   "noise_floor_fraction": 0.076,
+   "reliable_contrast_db": 1.72,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 1.01,
+   "texture_ratio": 0.878,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 3814
+  },
+  {
+   "rank": 8,
+   "area_km2": 0.297,
+   "reliable_fraction": 0.334,
+   "noise_floor_fraction": 0.132,
+   "reliable_contrast_db": 1.78,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 2.74,
+   "texture_ratio": 1.078,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "MOSTLY_NOISE_LIMITED",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 390
+  },
+  {
+   "rank": 9,
+   "area_km2": 0.253,
+   "reliable_fraction": 0.732,
+   "noise_floor_fraction": 0.013,
+   "reliable_contrast_db": 1.87,
+   "footprint_edge_fraction": 0.98,
+   "elongation": 1.75,
+   "texture_ratio": 0.957,
+   "tier": "UNSUPPORTED",
+   "reasons": [
+    "FOOTPRINT_EDGE",
+    "LOW_RELIABLE_CONTRAST"
+   ],
+   "wind_context": [],
+   "distance_to_documented_location_m": 12825
+  }
+ ],
+ "flagged_km2": 5.042,
+ "runtime_s": 1.901
+}

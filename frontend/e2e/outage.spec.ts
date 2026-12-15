@@ -14,7 +14,7 @@ test.afterAll(() => {
 
 test("database indicator fails during an outage and recovers", async ({ page }) => {
   const database = page.getByTestId("status-database");
-  await page.goto("/");
+  await page.goto("/investigations");
   await expect(database).toHaveAttribute("data-state", "ok");
 
   compose("stop", "db");

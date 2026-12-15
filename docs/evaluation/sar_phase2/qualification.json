@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-15",
+ "base_commit": "92480c05b8accfcf11a91867ad213c0e3ce307d1",
+ "method": "metadata and source read as text via GitHub, Hugging Face, Crossref and Zenodo APIs; no upstream code executed; no weights downloaded",
+ "candidates": {
+  "oilsegsarformer": {
+   "repo": "https://github.com/su-17-97/oilseg-open",
+   "revision": "152f23e0fddff7037596e020290890d54ce1161f",
+   "weights": {"path": "onnx_models/oilsegsarformer.onnx", "storage": "git-lfs", "size": 116194907, "sha256": "dd8a823b3e968e4311da31c6dec5e00a87ae76194ae0caf28bcdcc859b12c51a", "lfs_download_offered": true},
+   "licence": null,
+   "paper": {"doi": "10.1016/j.marpolbul.2026.120467", "licence": "Elsevier subscription and TDM terms (Crossref)", "full_text_read": false},
+   "input": {"representation": "8-bit RGB image", "size": [384, 384], "layout": "NCHW", "scaling": "x/255 then ImageNet mean [0.485,0.456,0.406] std [0.229,0.224,0.225]", "resize": "bilinear"},
+   "classes": ["background", "low_wind", "oil_spill", "rain_cell", "sea_ice"],
+   "author_metrics": {"mIoU": 0.7343, "oil_IoU": 0.6615, "images": 546},
+   "decision": "blocked: no licence; no defined mapping from sigma0 dB"
+  },
+  "neeraksh": {
+   "repo": "https://huggingface.co/goyalharshit18/Neeraksh-oil-detection",
+   "revision": "c6b72efeec7db43c024f3977f2bcab9e907e166b",
+   "weights": {"path": "best_joint_unet_resnet34.pth", "size": 293503883, "sha256": "93a7fec817d79ef638d7315157784168d3b1a8c4818cb454b1de9fafe39ee877"},
+   "licence": null,
+   "input": {"representation": "VV/VH sigma0 dB clipped to [-30, 0], scaled to [0, 1]"},
+   "training_data": "2,569 oil, no-oil and look-alike scenes; source not named (Trujillo-Acatitla Parts I-II total 2,570)",
+   "author_metrics": {"val_IoU": 0.6942, "val_Dice": 0.8195},
+   "decision": "blocked: no licence"
+  },
+  "deeplabv3_jinhonav": {
+   "repo": "https://github.com/jinhonav/SAR_Oil_Spill_Segmentation_Deeplearning",
+   "licence": "MIT (code)",
+   "weights": null,
+   "decision": "blocked: no published weights; training out of scope"
+  },
+  "segformer_b0": {
+   "repo": "https://github.com/KrishnanDhalavai/SAR-Oil-Spill-Detection-Segmentation-SegFormer-B0",
+   "weights": {"path": "checkpoints/best_dice.pth", "size": 44800459},
+   "licence": null,
+   "input": {"representation": "1-channel 8-bit, percentile 2-98 (p_low 14, p_high 235)", "size": [256, 256]},
+   "author_metrics": {"test_Dice": 0.8992, "test_IoU": 0.8169, "samples": 462},
+   "decision": "blocked: no licence; 8-bit input"
+  }
+ },
+ "benchmark_part3": {
+  "record": "https://zenodo.org/records/13761290",
+  "licence": "CC-BY-4.0",
+  "file": "02_Test_images_and_ground_truth.7z",
+  "size": 9859650011,
+  "md5": "5dce64cd7ff9d80189d13504bd3bcbf5",
+  "structure": {"solid": true, "blocks": 1, "method": "LZMA", "unpacked_bytes": 17000181900, "files": 900},
+  "stream_order_gb": {"Images/Oil": 0.0, "Images/No oil": 5.04, "Images/Lookalike": 10.07, "Mask/Lookalike": 15.11, "Mask/Oil": 15.74, "Mask/No oil": 16.37},
+  "measured_download_bytes_per_s": 526883,
+  "independence": {"tidetrace": "not independent (trained on Parts I-III)", "classical": "independent", "classical_x1": "independent (thresholds chosen on NGA-Spill)"},
+  "downloaded": false
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "dataset": "nga_heldout",
+ "samples": 60,
+ "variant": {
+  "scales_m": [
+   1000.0,
+   3000.0
+  ],
+  "seed_db": 4.0,
+  "seed_z": 2.0,
+  "grow_db": 1.5,
+  "line_m": 1500.0,
+  "line_db": null,
+  "edge_m": 500.0
+ },
+ "scored_support": "VV-valid labelled pixels (common to all detectors)",
+ "metrics": {
+  "classical_vv": {
+   "iou": 0.3297,
+   "precision": 0.9346,
+   "recall": 0.3375,
+   "dice": 0.4959
+  },
+  "classical_x1_vv": {
+   "iou": 0.5533,
+   "precision": 0.8493,
+   "recall": 0.6136,
+   "dice": 0.7124
+  },
+  "physics|all": {
+   "iou": 0.63,
+   "precision": 0.835,
+   "recall": 0.7196,
+   "dice": 0.773
+  },
+  "physics|not_unsupported": {
+   "iou": 0.5694,
+   "precision": 0.8405,
+   "recall": 0.6385,
+   "dice": 0.7257
+  },
+  "physics|supported_only": {
+   "iou": 0.5694,
+   "precision": 0.8405,
+   "recall": 0.6385,
+   "dice": 0.7257
+  },
+  "physics_abstain|all": {
+   "iou": 0.63,
+   "precision": 0.835,
+   "recall": 0.7196,
+   "dice": 0.773
+  },
+  "physics_abstain|not_unsupported": {
+   "iou": 0.5694,
+   "precision": 0.8405,
+   "recall": 0.6385,
+   "dice": 0.7257
+  },
+  "physics_abstain|supported_only": {
+   "iou": 0.5694,
+   "precision": 0.8405,
+   "recall": 0.6385,
+   "dice": 0.7257
+  }
+ },
+ "pixel_counts_tp_fp_fn": {
+  "classical_vv": [
+   454614,
+   31831,
+   892300
+  ],
+  "classical_x1_vv": [
+   826449,
+   146667,
+   520465
+  ],
+  "physics|all": [
+   969298,
+   191566,
+   377616
+  ],
+  "physics|not_unsupported": [
+   859948,
+   163244,
+   486966
+  ],
+  "physics|supported_only": [
+   859948,
+   163244,
+   486966
+  ],
+  "physics_abstain|all": [
+   969298,
+   191566,
+   377616
+  ],
+  "physics_abstain|not_unsupported": [
+   859948,
+   163244,
+   486966
+  ],
+  "physics_abstain|supported_only": [
+   859948,
+   163244,
+   486966
+  ]
+ },
+ "lookalike_fp_fraction": {
+  "classical_vv": null,
+  "classical_x1_vv": null,
+  "physics|all": null,
+  "physics|not_unsupported": null,
+  "physics|supported_only": null,
+  "physics_abstain|all": null,
+  "physics_abstain|not_unsupported": null,
+  "physics_abstain|supported_only": null
+ },
+ "lookalike_pixels": 0,
+ "missed_oil_objects_ge_0_25km2": {
+  "classical_vv": "23/52",
+  "classical_x1_vv": "11/52",
+  "physics|all": "3/52",
+  "physics|not_unsupported": "18/52",
+  "physics|supported_only": "18/52",
+  "physics_abstain|all": "3/52",
+  "physics_abstain|not_unsupported": "18/52",
+  "physics_abstain|supported_only": "18/52"
+ },
+ "physics_candidate_tiers": {
+  "SUPPORTED": 43,
+  "UNSUPPORTED": 18
+ },
+ "physics_rejection_rate": {
+  "not_unsupported": 0.2951,
+  "supported_only": 0.2951
+ },
+ "suitability_classes": {
+  "NOT_ASSESSED": 60
+ },
+ "abstention_rate": 0.0,
+ "reliable_pixel_coverage_mean": null,
+ "median_seconds": {
+  "classical_vv": 0.053,
+  "classical_x1_vv": 0.135,
+  "physics": 0.087
+ }
+}

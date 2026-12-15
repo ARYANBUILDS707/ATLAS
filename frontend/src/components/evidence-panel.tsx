@@ -18,15 +18,15 @@ function Export({ run }: { run: Run }) {
       <div className="grid grid-cols-3 gap-2">
         <a className={link} href={api.evidenceUrl(run.id, "report")} aria-label="Report (PDF)">
           <span className="font-medium text-slate-100">Report (PDF)</span>
-          <span className="text-[10.5px] text-muted">Findings, limitations, provenance</span>
+          <span className="text-[11px] text-muted">Findings, limitations, provenance</span>
         </a>
         <a className={link} href={api.evidenceUrl(run.id, "package")} aria-label="Evidence package">
           <span className="font-medium text-slate-100">Evidence package</span>
-          <span className="text-[10.5px] text-muted">ZIP of every input and artifact</span>
+          <span className="text-[11px] text-muted">ZIP of every input and artifact</span>
         </a>
         <a className={link} href={api.evidenceUrl(run.id, "manifest")} aria-label="Manifest">
           <span className="font-medium text-slate-100">Manifest</span>
-          <span className="text-[10.5px] text-muted">SHA-256 of each file</span>
+          <span className="text-[11px] text-muted">SHA-256 of each file</span>
         </a>
       </div>
       <div>
@@ -58,11 +58,11 @@ export function EvidencePanel({ assets, run }: { assets: Asset[]; run: Run | nul
   return (
     <>
       {run ? (
-        <Section title="Report and export" step={9} testid="export">
+        <Section title="Investigation report and evidence" step={9} testid="export">
           <Export run={run} />
         </Section>
       ) : (
-        <Section title="Report and export" step={9}>
+        <Section title="Investigation report and evidence" step={9}>
           <EmptyState title="No completed investigation selected">
             Reports and evidence packages are produced for each completed run.
           </EmptyState>

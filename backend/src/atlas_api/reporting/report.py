@@ -199,11 +199,24 @@ def _footprint_map(observed: dict | None, simulated: dict | None, latitude: floa
     return figure
 
 
+_PLAIN = {
+    "SUPPORTED_LEADS": "A vessel stands out, as an UNVERIFIED lead for expert review.",
+    "AMBIGUOUS": "Multiple vessels have similar evidence; none can be singled out.",
+    "UNKNOWN_SOURCE": "No vessel can be reliably distinguished as the source.",
+    "BLOCKED": "Supporting data was incomplete, so no vessel was tested.",
+}
+# Readable score names; the equations stay in the appendix and in the methodology.
+_SCORE = {"L": "Origin fit at peak (L)", "S": "Local support (S)",
+          "R0": "Preliminary compatibility (R0)", "F": "Forward match, median IoU (F)",
+          "R": "Final compatibility (R)"}
+
+
 def build_report(view, context: dict) -> bytes:
     summary, case, slick = context["summary"], context["case"], context["slick"]
     inputs, candidates = context["inputs"], context["candidates"]
     software, validation = context["software"], summary["validation"]
     decision = summary["decision"]["decision"]
+    regenerated = context.get("regenerated")
     doc = _Doc()
 
     doc.text("ATLAS maritime spill source investigation", "title")
@@ -213,8 +226,37 @@ def build_report(view, context: dict) -> bytes:
              f"{', '.join(validation['failed_criteria']) or 'methodology not assessed'}. "
              f"Data mode: {case.data_mode.upper()}. Research prototype output: not a validated "
              "attribution, not a legal finding.", "warn")
+    if regenerated:
+        doc.text(regenerated, "small")
 
-    doc.heading("Decision")
+    # 1. Executive summary: plain language, no score names
+    metrics = slick.metrics or {}
+    tested = [c for c in candidates if c["final_score"] is not None]
+    shortlisted = [c for c in candidates if (c["selection"] or "").upper() == "SHORTLISTED"]
+    transport = view.run.config.get("transport", {})
+    slices = view.slices() if view.has("origin_slices.nc") else []
+    doc.heading("Executive summary")
+    state = decision["state"] if decision else None
+    doc.text(_PLAIN.get(state, "No decision was recorded."), "body")
+    doc.facts([
+        ("What was observed", f"{case.data_mode} observation at {summary['observation_time']} UTC, "
+                              f"area {_value(metrics.get('area_km2'))} km², review status "
+                              f"{slick.review_status}"),
+        ("How far back the origin was traced", f"{transport.get('horizon_hours')} h"),
+        ("Vessels assessed", len(candidates)),
+        ("Vessels simulated as possible sources", len(tested) or len(shortlisted)),
+        ("Simulation particles", (transport.get("members", 0) * transport.get("particles_per_member", 0))
+         or "see configuration"),
+        ("Particles still in the domain at the end",
+         _value(slices[0]["surviving_fraction"]) if slices else "not recorded"),
+        ("Possible future movement", view.forecast()["status"].lower().replace("_", " ")),
+    ])
+    doc.text("Meaning: a ranking of evidence compatibility, not a probability of responsibility. "
+             "An unknown or non-vessel source is always possible. The method has failed its own "
+             "validation tests, so every lead needs independent investigation.", "small")
+
+    # 2. Main findings
+    doc.heading("Main findings")
     if decision is None:
         doc.text("No decision was recorded.")
     else:
@@ -231,9 +273,6 @@ def build_report(view, context: dict) -> bytes:
                ("Eligibility instability", detail["eligibility_instability"]),
                ("Plausible vessels not tested", ", ".join(detail["plausible_untested"]) or "none"),
                ("Unknown or non-vessel source", "always possible")])
-
-    doc.heading("Observation")
-    metrics = slick.metrics or {}
     doc.facts([
         ("Case title", case.title),
         ("Observation time (UTC)", summary["observation_time"]),
@@ -245,32 +284,15 @@ def build_report(view, context: dict) -> bytes:
                                 f"{metrics.get('centroid_lon', 0):.4f}"),
         ("Axis ratio", metrics.get("axis_ratio")),
         ("Orientation (° from north)", metrics.get("orientation_deg")),
-        ("Lookback horizon (h)", view.run.config["transport"]["horizon_hours"]),
-    ])
-    doc.heading("Inputs and provenance")
-    doc.table([["Kind", "Mode", "Provider", "Product", "Licence", "SHA-256 (start)"],
-               *[[i["kind"], i["data_mode"], i["provider"] or "not stated",
-                  i["product_id"] or "not stated", i["license"] or "not stated", i["sha256"][:12]]
-                 for i in inputs]], [0.16, 0.1, 0.17, 0.2, 0.22, 0.15])
-
-    preflight = summary.get("preflight") or {}
-    doc.heading("Environmental coverage")
-    doc.facts([
-        ("Preflight", "passed" if preflight.get("passed") else "not recorded"),
-        ("Native cadence (h)", None if "native_cadence_s" not in preflight
-         else preflight["native_cadence_s"] / 3600),
-        ("Maximum current (m/s)", preflight.get("max_current_ms")),
-        ("Maximum wind (m/s)", preflight.get("max_wind_ms")),
-        ("Domain buffer (km)", None if "buffer_m" not in preflight
-         else preflight["buffer_m"] / 1000),
+        ("Lookback horizon (h)", transport.get("horizon_hours")),
     ])
 
-    slices = view.slices() if view.has("origin_slices.nc") else []
+    # 3. Origin and drift maps
     tracks = view.document("tracks.geojson")["features"] if view.has("tracks.geojson") else []
     leader = candidates[0] if candidates else None
     geometry = view.slick_geometry()
     if slices:
-        doc.heading("Historical origin reconstruction")
+        doc.heading("Possible origin (historical reconstruction)")
         doc.text("Model-conditional origin plausibility from the ensemble backtrack. The regions "
                  "hold 50% and 90% of ensemble mass; they are not probability or confidence "
                  "regions and say nothing about slick age.")
@@ -295,29 +317,21 @@ def build_report(view, context: dict) -> bytes:
             rows.append([item["time"], item["quality"], item["surviving_fraction"], area.get(0.5),
                          area.get(0.9)])
         doc.table(rows, [0.3, 0.14, 0.16, 0.2, 0.2])
+    _forecast(doc, view.forecast(), geometry, shapely.geometry.shape(geometry).centroid.y)
 
-    doc.heading("Candidate vessels")
-    doc.text("Scores are compatibility indices, not probabilities of responsibility. "
-             "R0 = 0.75 L + 0.25 S; R = 0.6 R0 + 0.4 F. 'unavailable' is not zero.", "small")
-    doc.table([["Vessel", "L", "S", "R0", "F", "R", "Peak time", "Selection", "Excluded because"],
-               *[[c["vessel_id"], c["peak_fit"], c["support_fit"], c["preliminary_score"],
-                  c["forward_median_iou"], c["final_score"], (c["peak_time"] or "")[11:16] or None,
-                  (c["selection"] or "excluded").lower().replace("_", " "),
-                  ", ".join(c["exclusions"]).lower().replace("_", " ") or "-"]
-                 for c in candidates]],
-              [0.14, 0.055, 0.055, 0.055, 0.115, 0.115, 0.115, 0.13, 0.22])
-
-    doc.heading("AIS evidence and coverage")
-    doc.table([["Vessel", "Local coverage", "Global coverage", "Usable bins", "Total bins"],
-               *[[c["vessel_id"], c["local_coverage"], c["global_coverage"], c["eligible_bins"],
-                  c["total_bins"]] for c in candidates]], [0.3, 0.2, 0.2, 0.15, 0.15])
-    doc.heading("AIS anomalies (context only, never scored)")
-    doc.table([["Vessel", "Type", "Start", "End", "Value"],
-               *[[c["vessel_id"], a["type"], a["start"], a["end"], a["value"]]
-                 for c in candidates for a in c["anomalies"]]], [0.2, 0.2, 0.23, 0.23, 0.14])
-
+    # 4. Shortlisted vessel evidence
+    doc.heading("Shortlisted vessel evidence")
+    doc.text("Vessels whose recorded tracks met the possible origin areas strongly enough to be "
+             "simulated as sources. Scores are compatibility indices, not probabilities of "
+             "responsibility; 'unavailable' is not zero. All vessels are listed in Appendix A.",
+             "small")
+    focus = shortlisted or tested
+    doc.table([["Vessel", _SCORE["R0"], _SCORE["F"], _SCORE["R"], "Peak time"],
+               *[[c["vessel_id"], c["preliminary_score"], c["forward_median_iou"],
+                  c["final_score"], (c["peak_time"] or "")[11:16] or None] for c in focus]],
+              [0.2, 0.22, 0.22, 0.2, 0.16])
     forward = view.forward()
-    doc.heading("Forward consistency")
+    doc.heading("Testing possible sources (forward consistency)")
     if not forward["available"]:
         doc.text(f"Not run: {forward['reason']}.")
     else:
@@ -338,18 +352,8 @@ def build_report(view, context: dict) -> bytes:
                        f"Best hypothesis of {leader['vessel_id']}: simulated and observed "
                        "footprints on the 1 km evaluation grid.")
 
-    sensitivity = view.sensitivity()
-    doc.heading("Sensitivity")
-    final = sensitivity.get("final") or {}
-    doc.table([["Spatial tolerance", "Weight R0 / F", "Order by R"],
-               *[[row["tolerance"].removeprefix("tolerance_"), f"{row['weight_r0']} / {row['weight_f']}",
-                  " > ".join(row["order"]) or "none eligible"]
-                 for row in final.get("sensitivity", [])]], [0.2, 0.15, 0.65])
-
-    geometry = view.slick_geometry()
-    _forecast(doc, view.forecast(), geometry, shapely.geometry.shape(geometry).centroid.y)
-
-    doc.heading("Limitations and methodology validation")
+    # 5. Scientific limitations
+    doc.heading("Scientific limitations and methodology validation")
     doc.table([["Code", "Statement"],
                *[[item["code"], item["statement"]] for item in validation["limitations"]],
                ["MODEL", "Results are conditional on the surface transport model and its stated "
@@ -359,6 +363,30 @@ def build_report(view, context: dict) -> bytes:
     doc.text(f"Methodology ID: {validation['methodology_id'] or 'not recorded'}. Status read when "
              "this report was generated.", "small")
 
+    # 6. Inputs, coverage, sensitivity, reproducibility
+    doc.heading("Inputs and provenance")
+    doc.table([["Kind", "Mode", "Provider", "Product", "Licence", "SHA-256 (start)"],
+               *[[i["kind"], i["data_mode"], i["provider"] or "not stated",
+                  i["product_id"] or "not stated", i["license"] or "not stated", i["sha256"][:12]]
+                 for i in inputs]], [0.16, 0.1, 0.17, 0.2, 0.22, 0.15])
+    preflight = summary.get("preflight") or {}
+    doc.heading("Environmental coverage")
+    doc.facts([
+        ("Preflight", "passed" if preflight.get("passed") else "not recorded"),
+        ("Native cadence (h)", None if "native_cadence_s" not in preflight
+         else preflight["native_cadence_s"] / 3600),
+        ("Maximum current (m/s)", preflight.get("max_current_ms")),
+        ("Maximum wind (m/s)", preflight.get("max_wind_ms")),
+        ("Domain buffer (km)", None if "buffer_m" not in preflight
+         else preflight["buffer_m"] / 1000),
+    ])
+    sensitivity = view.sensitivity()
+    doc.heading("Sensitivity")
+    final = sensitivity.get("final") or {}
+    doc.table([["Spatial tolerance", "Weight R0 / F", "Order by R"],
+               *[[row["tolerance"].removeprefix("tolerance_"), f"{row['weight_r0']} / {row['weight_f']}",
+                  " > ".join(row["order"]) or "none eligible"]
+                 for row in final.get("sensitivity", [])]], [0.2, 0.15, 0.65])
     doc.heading("Reproducibility")
     commit = software["code_commit"] or "unknown"
     if software["uncommitted_changes"]:
@@ -371,6 +399,26 @@ def build_report(view, context: dict) -> bytes:
                                        sorted(software["dependencies"].items())
                                        if k != "python"))])
     doc.text("The package manifest lists every file with its SHA-256.", "small")
+
+    # Appendix: complete tables, unchanged content
+    doc.heading("Appendix A. All assessed vessels")
+    doc.text("R0 = 0.75 L + 0.25 S; R = 0.6 R0 + 0.4 F. " + "; ".join(
+        f"{k}: {v}" for k, v in _SCORE.items()) + ". 'unavailable' is not zero.", "small")
+    doc.table([["Vessel", "L", "S", "R0", "F", "R", "Peak time", "Selection", "Excluded because"],
+               *[[c["vessel_id"], c["peak_fit"], c["support_fit"], c["preliminary_score"],
+                  c["forward_median_iou"], c["final_score"], (c["peak_time"] or "")[11:16] or None,
+                  (c["selection"] or "excluded").lower().replace("_", " "),
+                  ", ".join(c["exclusions"]).lower().replace("_", " ") or "-"]
+                 for c in candidates]],
+              [0.14, 0.055, 0.055, 0.055, 0.115, 0.115, 0.115, 0.13, 0.22])
+    doc.heading("Appendix B. AIS evidence and coverage")
+    doc.table([["Vessel", "Local coverage", "Global coverage", "Usable bins", "Total bins"],
+               *[[c["vessel_id"], c["local_coverage"], c["global_coverage"], c["eligible_bins"],
+                  c["total_bins"]] for c in candidates]], [0.3, 0.2, 0.2, 0.15, 0.15])
+    doc.heading("Appendix C. AIS anomalies (context only, never scored)")
+    doc.table([["Vessel", "Type", "Start", "End", "Value"],
+               *[[c["vessel_id"], a["type"], a["start"], a["end"], a["value"]]
+                 for c in candidates for a in c["anomalies"]]], [0.2, 0.2, 0.23, 0.23, 0.14])
 
     def footer(canvas, document):
         canvas.setFont("DejaVu", 6.5)
@@ -388,7 +436,7 @@ def build_report(view, context: dict) -> bytes:
 
 
 def _forecast(doc: _Doc, forecast: dict, slick: dict, latitude: float) -> None:
-    doc.heading("Forward drift of the observed slick")
+    doc.heading("Possible future movement (forward drift of the observed slick)")
     doc.text(forecast["semantics"])
     if forecast["status"] != "AVAILABLE":
         doc.text(f"Forward drift: {forecast['status']}. The historical investigation above does "

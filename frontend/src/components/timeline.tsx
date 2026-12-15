@@ -102,12 +102,15 @@ export function Timeline({ slices, time, onChange }: {
         value={index}
         onChange={(event) => onChange(times[Number(event.target.value)])}
       />
-      <Series
-        label="Particle survival by time (observation at right)"
-        points={slices.map((s) => ({ time: s.time, value: s.surviving_fraction }))}
-        marker={current.time}
-        onPick={onChange}
-      />
+      {/* On short screens the chart is hidden so the map, timeline and future movement all fit. */}
+      <div className="[@media(max-height:820px)]:hidden">
+        <Series
+          label="Particle survival by time (observation at right)"
+          points={slices.map((s) => ({ time: s.time, value: s.surviving_fraction }))}
+          marker={current.time}
+          onPick={onChange}
+        />
+      </div>
     </div>
   );
 }

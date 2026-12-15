@@ -28,6 +28,7 @@ from sqlalchemy.orm import Session
 from atlas_api.errors import NotFound, Rejected
 from atlas_api.jobs import JobState
 from atlas_api.models import Candidate, Job, Run, Slick
+from atlas_api.models import Case as CaseRow
 from atlas_api.schemas.records import CandidateEvidence, JobResponse
 from atlas_api.schemas.runs import ArtifactInfo, RunItem, RunList, RunResponse
 from atlas_api.storage import LocalArtifactStore, run_artifact_key
@@ -152,6 +153,25 @@ class Published:
     def document(self, name: str) -> dict:
         return json.loads(self.read(name))
 
+    # A regenerated presentation report (D128) is stored beside the run, never among its recorded
+    # artifacts, so the run's manifest, evidence package and integrity check do not change.
+    PRESENTATION = ("presentation_report.pdf", "presentation_report.json")
+
+    def presentation(self) -> dict | None:
+        pdf, meta = (run_artifact_key(self.run.case_id, self.run.id, n) for n in self.PRESENTATION)
+        if not (self.store.exists(pdf) and self.store.exists(meta)):
+            return None
+        info = json.loads(self.store.read(meta))
+        content = self.store.read(pdf)
+        if hashlib.sha256(content).hexdigest() != info["sha256"]:
+            raise Rejected(409, "conflict", "the stored presentation report does not match its checksum")
+        return info | {"bytes": len(content)}
+
+    def presentation_pdf(self) -> bytes:
+        if self.presentation() is None:
+            raise NotFound("presentation report")
+        return self.store.read(run_artifact_key(self.run.case_id, self.run.id, self.PRESENTATION[0]))
+
     def slick_geometry(self) -> dict:
         return mapping(to_shape(self.session.get(Slick, self.run.slick_id).geometry))
 
@@ -249,6 +269,27 @@ class Published:
                         if v["vessel_id"] == row.vessel_id), [])
         return {**_candidate(row), "fit_series": row.fit_series,
                 "forward_metrics": row.forward_metrics, "samples": samples}
+
+    def behaviour(self, candidate_id: uuid.UUID) -> dict:
+        """AIS behaviour context for one vessel (D127). Context only; ranking unchanged."""
+        from atlas_science.vessel_behaviour import behaviour
+
+        row = self.session.get(Candidate, candidate_id)
+        if row is None or row.run_id != self.run.id:
+            raise NotFound("candidate")
+        tracks = self.document("tracks.geojson")["features"] if self.has("tracks.geojson") else []
+        observed = next((f for f in tracks if f["properties"]["vessel_id"] == row.vessel_id
+                         and f["properties"]["kind"] == "observed"), None)
+        samples = next((v["samples"] for v in self.document("ais_evidence.json")["vessels"]
+                        if v["vessel_id"] == row.vessel_id), [])
+        regions = {f["properties"]["time"]: f["geometry"]
+                   for f in self.document("contours.geojson")["features"]
+                   if f["properties"]["level"] == 0.5}
+        case = self.session.get(CaseRow, self.run.case_id)
+        return {"vessel_id": row.vessel_id, **behaviour(
+            observed["properties"]["times"] if observed else [],
+            observed["geometry"]["coordinates"] if observed else [],
+            samples, regions, stamp(case.observation_time))}
 
     # Forward drift of the observed slick (M3.3); never mixed with the origin surfaces
 

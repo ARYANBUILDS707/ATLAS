@@ -228,6 +228,15 @@ class Read(BaseModel):
     descriptions: tuple[str, ...]
     median_db: dict[str, float] | None = None
     warnings: tuple[str, ...] = ()
+    validity: str = "intersection"
+    valid_cross: np.ndarray | None = None  # VH validity when read per channel
+
+
+# Validity handling (D126). "intersection" is the evaluated behaviour: one mask, VV and VH both
+# valid. "per_channel": `valid` is VV validity (VV-only detectors), VH keeps its own mask in
+# `valid_cross` and is NaN elsewhere; dual-channel users take valid & valid_cross.
+Validity = Literal["intersection", "per_channel"]
+VALIDITY_SUFFIX = "+vv-validity-1"
 
 
 def _band(data, index: int, valid: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -237,7 +246,8 @@ def _band(data, index: int, valid: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 def read(content: bytes, units: Units, water: Water,
-         polarizations: Polarizations | None = None) -> Read:
+         polarizations: Polarizations | None = None,
+         validity: Validity = "intersection") -> Read:
     """Check band identities, water mask, units and no-data; return dB arrays."""
     scene = inspect(content)
     declared = None
@@ -272,9 +282,12 @@ def read(content: bytes, units: Units, water: Water,
         if declared and "vv" not in declared:
             raise SarError("missing_polarization", "the VV band is required")
         co, valid = _band(data, co_index, valid)
-        cross = None
+        cross, valid_cross = None, None
         if declared and "vh" in declared:
-            cross, valid = _band(data, declared["vh"], valid)
+            if validity == "per_channel":
+                cross, valid_cross = _band(data, declared["vh"], np.ones_like(valid))
+            else:
+                cross, valid = _band(data, declared["vh"], valid)
         if water_band:
             mask = data.read(water_band)
             if not np.isin(mask, (0, 1)).all():
@@ -284,20 +297,29 @@ def read(content: bytes, units: Units, water: Water,
 
     co_db, valid = _decibels(np.where(valid, co, 0.0), valid, units)
     cross_db = None
-    if cross is not None:
+    if cross is not None and validity == "per_channel":
+        valid_cross = valid_cross & valid
+        if valid_cross.any():
+            cross_db, valid_cross = _decibels(np.where(valid_cross, cross, 0.0), valid_cross, units)
+            cross_db = np.where(valid_cross, cross_db, np.nan)
+        else:
+            cross_db = np.full(co_db.shape, np.nan)
+    elif cross is not None:
         cross_db, valid = _decibels(np.where(valid, cross, 0.0), valid, units)
         if not valid.any():
             raise SarError("no_valid_pixels", "the scene has no valid water pixel")
+    common = valid & valid_cross if valid_cross is not None else valid
     medians, warnings = None, ()
     if declared and valid.any():
         medians = {"vv": float(np.median(co_db[valid]))}
-        if cross_db is not None:
-            medians["vh"] = float(np.median(cross_db[valid]))
+        if cross_db is not None and common.any():
+            medians["vh"] = float(np.median(cross_db[common]))
             if medians["vh"] >= medians["vv"]:
                 warnings = ("VH_NOT_DARKER_THAN_VV: the VH median is not below VV over water; "
                             "check the band order",)
     return Read(scene=scene, co_db=co_db, cross_db=cross_db, valid=valid, affine=affine,
                 crs=crs, polarizations=declared, descriptions=descriptions, median_db=medians,
+                validity=validity, valid_cross=valid_cross,
                 warnings=warnings)
 
 
@@ -362,14 +384,16 @@ def candidates(data: Read, region_mask: np.ndarray, contrast: np.ndarray, config
 
 
 def extract(content: bytes, units: Units, water: Water, config: SarConfig | None = None,
-            polarizations: Polarizations | None = None) -> tuple[Detection, np.ndarray]:
+            polarizations: Polarizations | None = None, validity: Validity = "intersection"
+            ) -> tuple[Detection, np.ndarray]:
     """Classical detector: (candidates, uint8 mask: candidate rank, 0 elsewhere). Deterministic.
 
     Uses one band: band 1 in the legacy layout, otherwise the declared VV band.
     """
     config = config or SarConfig()
-    data = read(content, units, water, polarizations)
+    data = read(content, units, water, polarizations, validity)
     contrast = contrast_db(data.scene, data.co_db, data.valid, config)
+    method_id = METHOD_ID if validity == "intersection" else METHOD_ID + VALIDITY_SUFFIX
 
     dark = data.valid & (contrast >= config.contrast_db)
     cross = ndimage.generate_binary_structure(2, 1)
@@ -382,16 +406,17 @@ def extract(content: bytes, units: Units, water: Water, config: SarConfig | None
 
     found, rejected, output, below = candidates(data, dark, contrast, config)
     detection = Detection(
-        method_id=METHOD_ID, config=config, units=units, water=water, crs=data.scene.crs,
+        method_id=method_id, config=config, units=units, water=water, crs=data.scene.crs,
         width=data.scene.width, height=data.scene.height,
         pixel_area_m2=data.scene.pixel_width_m * data.scene.pixel_height_m,
         valid_fraction=float(data.valid.mean()), candidates=tuple(found),
         rejected=tuple(rejected), components_below_min_area=below,
         polarizations=data.polarizations, band_descriptions=data.descriptions,
         median_db=data.median_db, warnings=data.warnings,
-        detector=DetectorInfo(evaluation_status=CLASSICAL_EVALUATION_STATUS,
+        detector=DetectorInfo(method_id=method_id, evaluation_status=CLASSICAL_EVALUATION_STATUS,
                               inference=config.model_dump() | {"band": "VV" if
-                                                              data.polarizations else "band 1"}),
+                                                              data.polarizations else "band 1"}
+                              | ({"validity": validity} if validity != "intersection" else {})),
     )
     return detection, output
 

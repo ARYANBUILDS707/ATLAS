@@ -1,13 +1,45 @@
+import { useEffect, useState } from "react";
+
 import { Series } from "@/components/charts";
 import { Badge, Facts, Section } from "@/components/ui";
-import type { Candidate, CandidateDetail, Hypothesis } from "@/lib/api";
+import { api, type Candidate, type CandidateDetail, type Hypothesis, type VesselBehaviour } from "@/lib/api";
 import { clock, percent, score, utc, words } from "@/lib/format";
 
 export function hypothesisKey(h: Hypothesis) {
   return `${h.hypothesis.bin_order}-${h.hypothesis.shape}`;
 }
 
-export function CandidatesPanel({ candidates, selected, detail, hypotheses, shownHypothesis, time, onSelect, onHypothesis, onTime }: {
+/** Plain-language context from the vessel's recorded AIS track (D127). Not discharge evidence. */
+function VesselContext({ runId, candidateId }: { runId: string; candidateId: string }) {
+  const [b, setB] = useState<{ id: string; value: VesselBehaviour | null } | null>(null);
+  useEffect(() => {
+    let live = true;
+    api.behaviour(runId, candidateId).then((value) => live && setB({ id: candidateId, value }))
+      .catch(() => live && setB({ id: candidateId, value: null }));
+    return () => { live = false; };
+  }, [runId, candidateId]);
+  if (!b || b.id !== candidateId) return <p className="text-xs text-muted">Loading vessel context…</p>;
+  const v = b.value;
+  if (!v) return <p className="text-xs text-muted">Vessel context is not available for this run.</p>;
+  const ca = v.closest_approach_to_origin_area;
+  return (
+    <div data-testid="vessel-context" className="mt-2 rounded-md border border-line bg-ink/40 p-2">
+      <h3 className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-300">Why this vessel was considered</h3>
+      <Facts rows={[
+        ["Closest to the possible origin area", ca ? `${ca.distance_m === 0 ? "inside it" : `${(ca.distance_m / 1000).toFixed(2)} km away`} at ${utc(ca.time)} (${ca.status.toLowerCase()} position)` : "never near a mapped origin area"],
+        ["Timing", v.hours_before_observation_at_closest_approach !== null ? `${v.hours_before_observation_at_closest_approach} h before the satellite observation` : "–"],
+        ["Recorded positions", `${v.reports} reports; longest gap ${v.max_report_gap_minutes ?? "–"} min; ${v.gaps_over_30_minutes} gaps over 30 min`],
+        ["Track filled by interpolation", v.interpolated_sample_fraction !== null ? `${Math.round(v.interpolated_sample_fraction * 100)}% of scored times` : "–"],
+        ["Movement (derived from positions)", v.derived_speed_knots ? `median ${v.derived_speed_knots.median} kn, max ${v.derived_speed_knots.max} kn; ${v.speed_changes_over_3_knots} speed and ${v.course_changes_over_30_degrees} course changes` : "–"],
+        ["Vessel type", v.vessel_type],
+      ]} />
+      <p className="mt-1 text-[11px] text-muted">{v.semantics}</p>
+    </div>
+  );
+}
+
+export function CandidatesPanel({ runId, candidates, selected, detail, hypotheses, shownHypothesis, time, onSelect, onHypothesis, onTime }: {
+  runId?: string | null;
   candidates: Candidate[] | null;
   selected: Candidate | null;
   detail: CandidateDetail | null;
@@ -20,7 +52,7 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
 }) {
   if (!candidates) {
     return (
-      <Section title="Candidate evidence" testid="candidates-panel">
+      <Section title="Vessel evidence" testid="candidates-panel">
         <p className="text-xs text-muted">No candidates: select a completed run.</p>
       </Section>
     );
@@ -29,7 +61,7 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
   const interpolated = detail?.samples.filter((s) => s.status === "INTERPOLATED").length;
   return (
     <>
-      <Section title={`Candidates (${candidates.length})`} testid="candidates-panel">
+      <Section title={`Vessels checked (${candidates.length})`} testid="candidates-panel">
         {!candidates.length && (
           <p className="text-xs text-muted">No recorded vessel had a report in the search domain.</p>
         )}
@@ -37,9 +69,12 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
           <table className="w-full text-[11px] tabular-nums">
             <thead className="sticky top-0 bg-panel text-left text-muted">
               <tr>
-                <th className="font-normal">Vessel</th><th className="font-normal">R0</th>
-                <th className="font-normal">F</th><th className="font-normal">R</th>
-                <th className="font-normal">Peak</th><th className="font-normal">Status</th>
+                <th className="font-normal">Vessel</th>
+                <th className="font-normal" title="Preliminary compatibility R0 = 0.75 L + 0.25 S">Track match</th>
+                <th className="font-normal" title="Forward match F: median IoU of simulated and observed slick">Source test</th>
+                <th className="font-normal" title="Final compatibility R = 0.6 R0 + 0.4 F (tested vessels only)">Overall</th>
+                <th className="font-normal" title="Time of best compatibility">Closest fit</th>
+                <th className="font-normal">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -62,19 +97,21 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
             </tbody>
           </table>
         </div>
-        <p className="mt-1 text-[10px] text-muted">
-          Compatibility indices, not probabilities. — means unavailable, not zero. R is shown for tested vessels only.
+        <p className="mt-1 text-[11px] text-muted">
+          Evidence compatibility scores (0 to 1), not probabilities of responsibility. &ldquo;Track match&rdquo; is how
+          well the vessel&apos;s track meets the possible origin area; &ldquo;Source test&rdquo; is how well a simulated
+          release from the vessel reproduces the slick; &ldquo;Overall&rdquo; combines both for tested vessels.
+          — means unavailable, not zero. Hover a heading for its equation.
         </p>
       </Section>
 
       {selected && (
         <Section title={`Vessel ${selected.vessel_id}`} testid="candidate-detail">
+          {runId && <VesselContext runId={runId} candidateId={selected.id} />}
           <Facts rows={[
-            ["L (peak fit)", score(selected.peak_fit)],
-            ["S (local support)", `${score(selected.support_fit)}${selected.isolated ? " · isolated" : ""}`],
-            ["R0 = 0.75 L + 0.25 S", score(selected.preliminary_score)],
-            ["F (median IoU)", score(selected.forward_median_iou)],
-            ["R = 0.6 R0 + 0.4 F", score(selected.final_score)],
+            ["Track match", score(selected.preliminary_score)],
+            ["Source test (simulated release vs slick)", score(selected.forward_median_iou)],
+            ["Overall compatibility", score(selected.final_score)],
             ["Peak compatible time", utc(selected.peak_time)],
             ["Local AIS coverage", percent(selected.local_coverage)],
             ["Global AIS coverage", percent(selected.global_coverage)],
@@ -82,6 +119,16 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
             ["Usable origin bins", `${selected.eligible_bins ?? "—"} of ${selected.total_bins ?? "—"}`],
             ["Excluded because", selected.exclusions.map(words).join(", ") || "not excluded"],
           ]} />
+          <details data-testid="score-equations" className="mt-1 text-[11px]">
+            <summary className="cursor-pointer text-muted">Technical score details</summary>
+            <Facts rows={[
+              ["L (peak fit)", score(selected.peak_fit)],
+              ["S (local support)", `${score(selected.support_fit)}${selected.isolated ? " · isolated" : ""}`],
+              ["R0 = 0.75 L + 0.25 S", score(selected.preliminary_score)],
+              ["F (median IoU)", score(selected.forward_median_iou)],
+              ["R = 0.6 R0 + 0.4 F", score(selected.final_score)],
+            ]} />
+          </details>
           <p className="mt-2 text-[11px] text-muted">Anomalies (context only, never scored)</p>
           <ul className="max-h-24 overflow-auto text-[11px]">
             {selected.anomalies.map((a, i) => (
@@ -101,7 +148,7 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
       )}
 
       {selected && (
-        <Section title="Forward hypotheses" testid="forward-panel">
+        <Section title="Test possible sources (forward simulation)" testid="forward-panel">
           {!hypotheses.length && (
             <p className="text-xs text-muted">This vessel was not forward tested.</p>
           )}
@@ -142,7 +189,7 @@ export function CandidatesPanel({ candidates, selected, detail, hypotheses, show
                   ))}
                 </tbody>
               </table>
-              <p className="mt-1 text-[10px] text-muted">
+              <p className="mt-1 text-[11px] text-muted">
                 ★ best hypothesis. Forward consistency reuses the backtracking model: it is not
                 independent verification.
               </p>

@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.orm import Session
 
 from atlas_api.db import get_session
-from atlas_api.schemas.cases import CaseCreate, CaseList, CaseResponse
+from atlas_api.schemas.cases import CaseCreate, CaseList, CaseRename, CaseResponse
 from atlas_api.schemas.common import ApiError
 from atlas_api.services.cases import CaseService
 
@@ -42,3 +42,9 @@ def list_cases(
 @router.get("/{case_id}", response_model=CaseResponse, responses={404: {"model": ApiError}})
 def get_case(case_id: uuid.UUID, cases: Service) -> CaseResponse:
     return cases.get(case_id)
+
+
+@router.patch("/{case_id}", response_model=CaseResponse, responses={404: {"model": ApiError}})
+def rename_case(case_id: uuid.UUID, data: CaseRename, cases: Service) -> CaseResponse:
+    """Correct a case title; recorded in the audit log. No scientific field can change."""
+    return cases.rename(case_id, data)

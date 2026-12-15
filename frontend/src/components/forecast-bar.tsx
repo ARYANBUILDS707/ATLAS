@@ -11,7 +11,7 @@ export function ForecastBar({ forecast, hours, onChange }: {
 
   return (
     <div data-testid="forecast" className="flex flex-wrap items-center gap-3 border-t border-line bg-panel px-4 py-1.5 text-xs">
-      <span className="font-medium">Forward drift</span>
+      <span className="font-medium" title="Forward drift of the observed slick: a model simulation, not a forecast">Possible future movement</span>
       {forecast.status === "AVAILABLE" ? (
         <>
           <input type="range" aria-label="Forward drift hours" min={0} max={forecast.hours ?? 0} step={1}

@@ -1,0 +1,66 @@
+{
+ "scene": "fl20240816",
+ "data_mode": "real, unlabelled",
+ "documented_location": [
+  -80.0203,
+  27.7592
+ ],
+ "wind_ms_era5": 4.6,
+ "suitability": {
+  "method_id": "atlas-sar-suitability/1",
+  "scene_class": "SUITABLE",
+  "block_m": 2000.0,
+  "fractions": {
+   "INSUFFICIENT": 0.0,
+   "LIMITED": 0.4784,
+   "SUITABLE": 0.5216
+  },
+  "sensitivity": {
+   "-1 dB": {
+    "INSUFFICIENT": 0.0,
+    "LIMITED": 0.181,
+    "SUITABLE": 0.819
+   },
+   "+1 dB": {
+    "INSUFFICIENT": 0.0603,
+    "LIMITED": 0.8147,
+    "SUITABLE": 0.125
+   }
+  },
+  "reliable_fraction": 0.9677,
+  "margin_db_percentiles": [
+   4.17,
+   6.04,
+   7.09
+  ],
+  "wind_ms": 4.6,
+  "wind_context": [
+   "MODERATE_WIND: within the range usually favourable for slick imaging"
+  ],
+  "incidence_deg": [
+   44.52,
+   45.19,
+   45.86
+  ],
+  "statement": "Heuristic suitability from the background damping margin above the annotated noise floor; not a probability of detection."
+ },
+ "candidates": 1,
+ "candidate_quality": [
+  {
+   "rank": 1,
+   "area_km2": 0.298,
+   "reliable_fraction": 0.856,
+   "noise_floor_fraction": 0.003,
+   "reliable_contrast_db": 2.18,
+   "footprint_edge_fraction": 0.0,
+   "elongation": 3.59,
+   "texture_ratio": 0.435,
+   "tier": "SUPPORTED",
+   "reasons": [],
+   "wind_context": [],
+   "distance_to_documented_location_m": 227
+  }
+ ],
+ "flagged_km2": 0.298,
+ "runtime_s": 3.868
+}

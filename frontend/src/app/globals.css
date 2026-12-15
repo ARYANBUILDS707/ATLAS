@@ -6,7 +6,17 @@
   --color-panel-2: #0f1b30;
   --color-line: #1b2a44;
   --color-muted: #8496b4;
-  --font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Typography tokens. Inter (interface, body) and Manrope (wordmark, headings) are bundled locally
+   (src/fonts, SIL OFL); system fonts are the fallback. No font service is contacted at runtime. */
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-manrope), "Manrope", var(--font-inter), system-ui, sans-serif;
+  --text-caption: 0.75rem;
+  --text-body: 0.875rem;
+  --text-lead: 1rem;
+  --text-title: 1.5rem;
 }
 
 :root {
@@ -14,7 +24,18 @@
 }
 
 body {
-  font-feature-settings: "tnum" 1, "cv11" 1;
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11" 1, "ss03" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headings use Manrope; numbers in tables, times and metrics use tabular figures. */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.012em;
+}
+table, output, time, .tabular, [data-numeric] {
+  font-variant-numeric: tabular-nums;
 }
 
 button:focus-visible,

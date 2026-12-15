@@ -154,6 +154,10 @@ def test_a_complete_investigation_through_the_api_and_a_real_worker(client, engi
     first = candidates["items"][0]
     detail = client.get(f"{base}/candidates/{first['id']}").json()
     assert detail["fit_series"] and detail["samples"]
+    context = client.get(f"{base}/candidates/{first['id']}/behaviour").json()  # D127
+    assert context["vessel_id"] == first["vessel_id"] and context["reports"] > 0
+    assert context["method_id"] == "atlas-vessel-context/1"
+    assert "Not evidence of a discharge" in context["semantics"]
     for item in candidates["items"]:  # untested stays null, never zero
         if item["selection"] != "SHORTLISTED":
             assert item["forward_median_iou"] is None and item["final_score"] is None

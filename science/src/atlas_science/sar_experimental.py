@@ -39,6 +39,7 @@ from atlas_science.sar import (
     DetectorInfo,
     Polarizations,
     Read,
+    VALIDITY_SUFFIX,
     SarConfig,
     Units,
     Water,
@@ -273,10 +274,11 @@ def _speckle(db: np.ndarray, valid: np.ndarray, kind: str) -> np.ndarray:
 
 
 def extract(content: bytes, units: Units, water: Water, polarizations: Polarizations | None = None,
-            variant: ClassicalVariant | None = None, config: SarConfig | None = None
-            ) -> tuple[Detection, np.ndarray]:
+            variant: ClassicalVariant | None = None, config: SarConfig | None = None,
+            validity: str = "intersection") -> tuple[Detection, np.ndarray]:
     variant, config = variant or ClassicalVariant(), config or SarConfig()
-    data = read(content, units, water, polarizations)
+    data = read(content, units, water, polarizations, validity)
+    method_id = variant.method_id + ("" if validity == "intersection" else VALIDITY_SUFFIX)
     db = range_detrend(data.co_db, data.valid) if variant.range_detrend else data.co_db
     smooth = _speckle(db, data.valid, variant.speckle)
     scene = data.scene
@@ -303,16 +305,17 @@ def extract(content: bytes, units: Units, water: Water, polarizations: Polarizat
     diag = diagnostics(data, mask, found, distance, variant.border_px)
     found, mask, diag, suppressed = _suppress(found, mask, diag, variant.suppress_border_fraction)
     detector = DetectorInfo(
-        kind="classical", method_id=variant.method_id,
+        kind="classical", method_id=method_id,
         evaluation_status=(CLASSICAL_X1_EVALUATION_STATUS if variant == ClassicalVariant()
                            else EXPERIMENTAL_STATUS),
         experimental=True,
         inference=config.model_dump() | {"variant": variant.model_dump(), "band": "VV",
+                                         "validity": validity,
                                          "candidate_diagnostics": diag,
                                          "suppressed_border_candidates": suppressed})
     semantics = ("EXPERIMENTAL multi-scale dark-region variant. Candidate dark regions for "
                  "analyst review, not confirmed oil; look-alikes are not classified.")
-    return (_detection(data, variant.method_id, config, units, water, found, rejected, below,
+    return (_detection(data, method_id, config, units, water, found, rejected, below,
                        detector, semantics), mask)
 
 

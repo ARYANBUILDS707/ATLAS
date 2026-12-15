@@ -1,0 +1,2195 @@
+{
+ "dataset": "nga_heldout",
+ "samples": 60,
+ "groups": 28,
+ "labelled_area_km2": 1591.35,
+ "pixel_totals": {
+  "classical": {
+   "tp": 454614,
+   "fp": 31831,
+   "fn": 892300,
+   "tn": 14534755
+  },
+  "classical_x1": {
+   "tp": 826449,
+   "fp": 146667,
+   "fn": 520465,
+   "tn": 14419919
+  },
+  "tidetrace": {
+   "tp": 302725,
+   "fp": 4,
+   "fn": 1044189,
+   "tn": 14566582
+  },
+  "v2_unet_effb0": {
+   "tp": 718171,
+   "fp": 47177,
+   "fn": 628743,
+   "tn": 14519409
+  }
+ },
+ "metrics": {
+  "classical": {
+   "iou": 0.3297,
+   "precision": 0.9346,
+   "recall": 0.3375,
+   "dice": 0.4959
+  },
+  "classical_x1": {
+   "iou": 0.5533,
+   "precision": 0.8493,
+   "recall": 0.6136,
+   "dice": 0.7124
+  },
+  "tidetrace": {
+   "iou": 0.2248,
+   "precision": 1.0,
+   "recall": 0.2248,
+   "dice": 0.367
+  },
+  "v2_unet_effb0": {
+   "iou": 0.5152,
+   "precision": 0.9384,
+   "recall": 0.5332,
+   "dice": 0.68
+  }
+ },
+ "iou_95ci_tiles": {
+  "classical": [
+   0.1965,
+   0.4977,
+   60
+  ],
+  "classical_x1": [
+   0.4165,
+   0.7067,
+   60
+  ],
+  "tidetrace": [
+   0.153,
+   0.2719,
+   60
+  ],
+  "v2_unet_effb0": [
+   0.3812,
+   0.6614,
+   60
+  ]
+ },
+ "iou_95ci_groups": {
+  "classical": [
+   0.1738,
+   0.5242,
+   28
+  ],
+  "classical_x1": [
+   0.4041,
+   0.7283,
+   28
+  ],
+  "tidetrace": [
+   0.1486,
+   0.2837,
+   28
+  ],
+  "v2_unet_effb0": [
+   0.3748,
+   0.6698,
+   28
+  ]
+ },
+ "false_alarms": {
+  "classical": {
+   "fp_pixels": 31831,
+   "fp_fraction_of_labelled_non_oil": 0.00219,
+   "fp_pixels_within_32px_of_tile_edge": 9903,
+   "lookalike_polygons_hit": "0/0",
+   "lookalike_fp_km2": 0.0,
+   "lookalike_fp_fraction": 0.0,
+   "missed_oil_scenes": "34/60",
+   "candidates": 35
+  },
+  "classical_x1": {
+   "fp_pixels": 146667,
+   "fp_fraction_of_labelled_non_oil": 0.01007,
+   "fp_pixels_within_32px_of_tile_edge": 48157,
+   "lookalike_polygons_hit": "0/0",
+   "lookalike_fp_km2": 0.0,
+   "lookalike_fp_fraction": 0.0,
+   "missed_oil_scenes": "24/60",
+   "candidates": 51
+  },
+  "tidetrace": {
+   "fp_pixels": 4,
+   "fp_fraction_of_labelled_non_oil": 0.0,
+   "fp_pixels_within_32px_of_tile_edge": 0,
+   "lookalike_polygons_hit": "0/0",
+   "lookalike_fp_km2": 0.0,
+   "lookalike_fp_fraction": 0.0,
+   "missed_oil_scenes": "45/60",
+   "candidates": 24
+  },
+  "v2_unet_effb0": {
+   "fp_pixels": 47177,
+   "fp_fraction_of_labelled_non_oil": 0.00324,
+   "fp_pixels_within_32px_of_tile_edge": 7855,
+   "lookalike_polygons_hit": "0/0",
+   "lookalike_fp_km2": 0.0,
+   "lookalike_fp_fraction": 0.0,
+   "missed_oil_scenes": "26/60",
+   "candidates": 58
+  }
+ },
+ "median_seconds": {
+  "classical": 0.06,
+  "classical_x1": 0.144,
+  "tidetrace": 3.521,
+  "v2_unet_effb0": 0.862
+ },
+ "ineligible_samples": [],
+ "lookalike_pixels": 0,
+ "not_run": {},
+ "per_sample": [
+  {
+   "id": "2016_04_23/images/1320_2016_04_23.tif",
+   "group": "2016_04_23",
+   "oil_pixels": 36617,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 18696,
+    "fp": 0,
+    "fn": 17921,
+    "tn": 228608,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 32309,
+    "fp": 338,
+    "fn": 4308,
+    "tn": 228270,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 36617,
+    "tn": 228608,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 25107,
+    "fp": 5,
+    "fn": 11510,
+    "tn": 228603,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_04_11/images/950_2016_04_11.tif",
+   "group": "2016_04_11",
+   "oil_pixels": 25541,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 18351,
+    "fp": 5,
+    "fn": 7190,
+    "tn": 239679,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 22389,
+    "fp": 487,
+    "fn": 3152,
+    "tn": 239197,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 6070,
+    "fp": 0,
+    "fn": 19471,
+    "tn": 239684,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 23785,
+    "fp": 647,
+    "fn": 1756,
+    "tn": 239037,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_01/images/1431_2016_11_01.tif",
+   "group": "2016_11_01",
+   "oil_pixels": 18191,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 3023,
+    "fp": 0,
+    "fn": 15168,
+    "tn": 247034,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 5614,
+    "fp": 68,
+    "fn": 12577,
+    "tn": 246966,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 18191,
+    "tn": 247034,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 4080,
+    "fp": 12,
+    "fn": 14111,
+    "tn": 247022,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2015_09_20/images/1333_2015_09_20.tif",
+   "group": "2015_09_20",
+   "oil_pixels": 108313,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 57539,
+    "fp": 0,
+    "fn": 50774,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 86432,
+    "fp": 0,
+    "fn": 21881,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 41110,
+    "fp": 0,
+    "fn": 67203,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 83164,
+    "fp": 0,
+    "fn": 25149,
+    "tn": 156912,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_30/images/1775_2016_11_30.tif",
+   "group": "2016_11_30",
+   "oil_pixels": 22058,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 4123,
+    "fp": 0,
+    "fn": 17935,
+    "tn": 243167,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 18281,
+    "fp": 937,
+    "fn": 3777,
+    "tn": 242230,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 22058,
+    "tn": 243167,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 16818,
+    "fp": 694,
+    "fn": 5240,
+    "tn": 242473,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_09_26/images/1234_2016_09_26.tif",
+   "group": "2016_09_26",
+   "oil_pixels": 954,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_12_19/images/1724_2016_12_19.tif",
+   "group": "2016_12_19",
+   "oil_pixels": 24769,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 11834,
+    "fp": 1,
+    "fn": 12935,
+    "tn": 240455,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 18089,
+    "fp": 113,
+    "fn": 6680,
+    "tn": 240343,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 2740,
+    "fp": 0,
+    "fn": 22029,
+    "tn": 240456,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 18458,
+    "fp": 546,
+    "fn": 6311,
+    "tn": 239910,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2016_11_06/images/2812_2016_11_06.tif",
+   "group": "2016_11_06",
+   "oil_pixels": 373,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_11_13/images/1431_2016_11_13.tif",
+   "group": "2016_11_13",
+   "oil_pixels": 178368,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 178368,
+    "tn": 86857,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 87631,
+    "fp": 0,
+    "fn": 90737,
+    "tn": 86857,
+    "candidates": 5
+   },
+   "tidetrace": {
+    "tp": 47155,
+    "fp": 0,
+    "fn": 131213,
+    "tn": 86857,
+    "candidates": 2
+   },
+   "v2_unet_effb0": {
+    "tp": 60224,
+    "fp": 0,
+    "fn": 118144,
+    "tn": 86857,
+    "candidates": 8
+   }
+  },
+  {
+   "id": "2016_10_08/images/678_2016_10_08.tif",
+   "group": "2016_10_08",
+   "oil_pixels": 3421,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_10_02/images/1243_2015_10_02.tif",
+   "group": "2015_10_02",
+   "oil_pixels": 1711,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_08_09/images/1996_2016_08_09.tif",
+   "group": "2016_08_09",
+   "oil_pixels": 20,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_12_19/images/1431_2016_12_19.tif",
+   "group": "2016_12_19",
+   "oil_pixels": 2764,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_11_13/images/1633_2016_11_13.tif",
+   "group": "2016_11_13",
+   "oil_pixels": 9195,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9195,
+    "tn": 256030,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 3402,
+    "fp": 7,
+    "fn": 5793,
+    "tn": 256023,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9195,
+    "tn": 256030,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 3931,
+    "fp": 77,
+    "fn": 5264,
+    "tn": 255953,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2015_11_19/images/677_2015_11_19.tif",
+   "group": "2015_11_19",
+   "oil_pixels": 5767,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_10_08/images/1139_2016_10_08.tif",
+   "group": "2016_10_08",
+   "oil_pixels": 25677,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 15610,
+    "fp": 0,
+    "fn": 10067,
+    "tn": 239548,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 18472,
+    "fp": 371,
+    "fn": 7205,
+    "tn": 239177,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25677,
+    "tn": 239548,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 18950,
+    "fp": 314,
+    "fn": 6727,
+    "tn": 239234,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_18/images/2606_2016_11_18.tif",
+   "group": "2016_11_18",
+   "oil_pixels": 2296,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_12_30/images/1457_2015_12_30.tif",
+   "group": "2015_12_30",
+   "oil_pixels": 2670,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_04_16/images/3035_2016_04_16.tif",
+   "group": "2016_04_16",
+   "oil_pixels": 6375,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 5185,
+    "fp": 16,
+    "fn": 1190,
+    "tn": 258834,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 6075,
+    "fp": 453,
+    "fn": 300,
+    "tn": 258397,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6375,
+    "tn": 258850,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 5812,
+    "fp": 600,
+    "fn": 563,
+    "tn": 258250,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_25/images/955_2016_11_25.tif",
+   "group": "2016_11_25",
+   "oil_pixels": 310,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_03_11/images/2652_2016_03_11.tif",
+   "group": "2016_03_11",
+   "oil_pixels": 2574,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_08_15/images/1234_2015_08_15.tif",
+   "group": "2015_08_15",
+   "oil_pixels": 1844,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_01_11/images/1478_2016_01_11.tif",
+   "group": "2016_01_11",
+   "oil_pixels": 25324,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 25034,
+    "fp": 31776,
+    "fn": 290,
+    "tn": 208125,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 25324,
+    "fp": 132635,
+    "fn": 0,
+    "tn": 107266,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25324,
+    "tn": 239901,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 23942,
+    "fp": 35726,
+    "fn": 1382,
+    "tn": 204175,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2016_11_13/images/245_2016_11_13.tif",
+   "group": "2016_11_13",
+   "oil_pixels": 28322,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 6604,
+    "fp": 0,
+    "fn": 21718,
+    "tn": 236903,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 15399,
+    "fp": 57,
+    "fn": 12923,
+    "tn": 236846,
+    "candidates": 3
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28322,
+    "tn": 236903,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 16509,
+    "fp": 11,
+    "fn": 11813,
+    "tn": 236892,
+    "candidates": 4
+   }
+  },
+  {
+   "id": "2015_10_26/images/1431_2015_10_26.tif",
+   "group": "2015_10_26",
+   "oil_pixels": 10087,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 4319,
+    "fp": 0,
+    "fn": 5768,
+    "tn": 255138,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 8039,
+    "fp": 186,
+    "fn": 2048,
+    "tn": 254952,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 10087,
+    "tn": 255138,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 7988,
+    "fp": 328,
+    "fn": 2099,
+    "tn": 254810,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_02_11/images/946_2016_02_11.tif",
+   "group": "2016_02_11",
+   "oil_pixels": 17299,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 13389,
+    "fp": 2,
+    "fn": 3910,
+    "tn": 247924,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 15157,
+    "fp": 58,
+    "fn": 2142,
+    "tn": 247868,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 6355,
+    "fp": 0,
+    "fn": 10944,
+    "tn": 247926,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 12198,
+    "fp": 2,
+    "fn": 5101,
+    "tn": 247924,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_18/images/2276_2016_11_18.tif",
+   "group": "2016_11_18",
+   "oil_pixels": 6253,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 2527,
+    "fp": 0,
+    "fn": 3726,
+    "tn": 258972,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 4065,
+    "fp": 176,
+    "fn": 2188,
+    "tn": 258796,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6253,
+    "tn": 258972,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6253,
+    "tn": 258972,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_10_08/images/201_2016_10_08.tif",
+   "group": "2016_10_08",
+   "oil_pixels": 167,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_11_17/images/3515_2015_11_17.tif",
+   "group": "2015_11_17",
+   "oil_pixels": 8453,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 3624,
+    "fp": 0,
+    "fn": 4829,
+    "tn": 256772,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 6654,
+    "fp": 58,
+    "fn": 1799,
+    "tn": 256714,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8453,
+    "tn": 256772,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 7064,
+    "fp": 92,
+    "fn": 1389,
+    "tn": 256680,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_13/images/205_2016_11_13.tif",
+   "group": "2016_11_13",
+   "oil_pixels": 11552,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 11552,
+    "tn": 253673,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 4299,
+    "fp": 0,
+    "fn": 7253,
+    "tn": 253673,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 11552,
+    "tn": 253673,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 4172,
+    "fp": 0,
+    "fn": 7380,
+    "tn": 253673,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_12_31/images/1328_2016_12_31.tif",
+   "group": "2016_12_31",
+   "oil_pixels": 35,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_01_23/images/3032_2016_01_23.tif",
+   "group": "2016_01_23",
+   "oil_pixels": 53111,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 37866,
+    "fp": 0,
+    "fn": 15245,
+    "tn": 212114,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 46077,
+    "fp": 386,
+    "fn": 7034,
+    "tn": 211728,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 25981,
+    "fp": 0,
+    "fn": 27130,
+    "tn": 212114,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 39428,
+    "fp": 0,
+    "fn": 13683,
+    "tn": 212114,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_25/images/1739_2016_11_25.tif",
+   "group": "2016_11_25",
+   "oil_pixels": 36715,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 21825,
+    "fp": 0,
+    "fn": 14890,
+    "tn": 228510,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 26850,
+    "fp": 14,
+    "fn": 9865,
+    "tn": 228496,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 7598,
+    "fp": 0,
+    "fn": 29117,
+    "tn": 228510,
+    "candidates": 2
+   },
+   "v2_unet_effb0": {
+    "tp": 27556,
+    "fp": 48,
+    "fn": 9159,
+    "tn": 228462,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_25/images/531_2016_11_25.tif",
+   "group": "2016_11_25",
+   "oil_pixels": 19,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_11_01/images/1225_2016_11_01.tif",
+   "group": "2016_11_01",
+   "oil_pixels": 21719,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 4954,
+    "fp": 0,
+    "fn": 16765,
+    "tn": 243506,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 10659,
+    "fp": 121,
+    "fn": 11060,
+    "tn": 243385,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 21719,
+    "tn": 243506,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 15780,
+    "fp": 476,
+    "fn": 5939,
+    "tn": 243030,
+    "candidates": 3
+   }
+  },
+  {
+   "id": "2015_11_17/images/3514_2015_11_17.tif",
+   "group": "2015_11_17",
+   "oil_pixels": 15302,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 3860,
+    "fp": 0,
+    "fn": 11442,
+    "tn": 249923,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 8575,
+    "fp": 58,
+    "fn": 6727,
+    "tn": 249865,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 15302,
+    "tn": 249923,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 9094,
+    "fp": 110,
+    "fn": 6208,
+    "tn": 249813,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_18/images/2614_2016_11_18.tif",
+   "group": "2016_11_18",
+   "oil_pixels": 2972,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_10_02/images/1342_2015_10_02.tif",
+   "group": "2015_10_02",
+   "oil_pixels": 5362,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5362,
+    "tn": 259863,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 2843,
+    "fp": 83,
+    "fn": 2519,
+    "tn": 259780,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5362,
+    "tn": 259863,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 2811,
+    "fp": 435,
+    "fn": 2551,
+    "tn": 259428,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_30/images/2963_2016_11_30.tif",
+   "group": "2016_11_30",
+   "oil_pixels": 511,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_04_11/images/468_2016_04_11.tif",
+   "group": "2016_04_11",
+   "oil_pixels": 6552,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_02_11/images/1145_2016_02_11.tif",
+   "group": "2016_02_11",
+   "oil_pixels": 11102,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 9042,
+    "fp": 6,
+    "fn": 2060,
+    "tn": 254117,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 10364,
+    "fp": 193,
+    "fn": 738,
+    "tn": 253930,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 7798,
+    "fp": 0,
+    "fn": 3304,
+    "tn": 254123,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 10777,
+    "fp": 911,
+    "fn": 325,
+    "tn": 253212,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_12_19/images/1235_2016_12_19.tif",
+   "group": "2016_12_19",
+   "oil_pixels": 2944,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2015_06_04/images/1430_2015_06_04.tif",
+   "group": "2015_06_04",
+   "oil_pixels": 3187,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3187,
+    "tn": 262038,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 2877,
+    "fp": 531,
+    "fn": 310,
+    "tn": 261507,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3187,
+    "tn": 262038,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 2809,
+    "fp": 671,
+    "fn": 378,
+    "tn": 261367,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_11_18/images/2812_2016_11_18.tif",
+   "group": "2016_11_18",
+   "oil_pixels": 25882,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 8932,
+    "fp": 7,
+    "fn": 16950,
+    "tn": 239336,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 20910,
+    "fp": 656,
+    "fn": 4972,
+    "tn": 238687,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25882,
+    "tn": 239343,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 13673,
+    "fp": 211,
+    "fn": 12209,
+    "tn": 239132,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2015_09_20/images/1432_2015_09_20.tif",
+   "group": "2015_09_20",
+   "oil_pixels": 12834,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 10661,
+    "fp": 0,
+    "fn": 2173,
+    "tn": 252391,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 11813,
+    "fp": 140,
+    "fn": 1021,
+    "tn": 252251,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 4411,
+    "fp": 0,
+    "fn": 8423,
+    "tn": 252391,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 11460,
+    "fp": 202,
+    "fn": 1374,
+    "tn": 252189,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_12_12/images/2278_2016_12_12.tif",
+   "group": "2016_12_12",
+   "oil_pixels": 2567,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_01_23/images/2892_2016_01_23.tif",
+   "group": "2016_01_23",
+   "oil_pixels": 72737,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 52893,
+    "fp": 3,
+    "fn": 19844,
+    "tn": 192485,
+    "candidates": 1
+   },
+   "classical_x1": {
+    "tp": 61495,
+    "fp": 171,
+    "fn": 11242,
+    "tn": 192317,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 14718,
+    "fp": 0,
+    "fn": 58019,
+    "tn": 192488,
+    "candidates": 3
+   },
+   "v2_unet_effb0": {
+    "tp": 58098,
+    "fp": 62,
+    "fn": 14639,
+    "tn": 192426,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2015_10_02/images/1142_2015_10_02.tif",
+   "group": "2015_10_02",
+   "oil_pixels": 9589,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9589,
+    "tn": 255636,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 9227,
+    "fp": 5090,
+    "fn": 362,
+    "tn": 250546,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9589,
+    "tn": 255636,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 8196,
+    "fp": 1684,
+    "fn": 1393,
+    "tn": 253952,
+    "candidates": 1
+   }
+  },
+  {
+   "id": "2016_01_23/images/2780_2016_01_23.tif",
+   "group": "2016_01_23",
+   "oil_pixels": 82831,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 31791,
+    "fp": 0,
+    "fn": 51040,
+    "tn": 182394,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 64186,
+    "fp": 3,
+    "fn": 18645,
+    "tn": 182391,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 22394,
+    "fp": 0,
+    "fn": 60437,
+    "tn": 182394,
+    "candidates": 1
+   },
+   "v2_unet_effb0": {
+    "tp": 47936,
+    "fp": 52,
+    "fn": 34895,
+    "tn": 182342,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2016_11_30/images/3162_2016_11_30.tif",
+   "group": "2016_11_30",
+   "oil_pixels": 2499,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 2197,
+    "fp": 905,
+    "fn": 302,
+    "tn": 261821,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_11_18/images/2873_2016_11_18.tif",
+   "group": "2016_11_18",
+   "oil_pixels": 71919,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 39901,
+    "fp": 15,
+    "fn": 32018,
+    "tn": 193291,
+    "candidates": 3
+   },
+   "classical_x1": {
+    "tp": 52598,
+    "fp": 196,
+    "fn": 19321,
+    "tn": 193110,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 26752,
+    "fp": 4,
+    "fn": 45167,
+    "tn": 193302,
+    "candidates": 2
+   },
+   "v2_unet_effb0": {
+    "tp": 46623,
+    "fp": 89,
+    "fn": 25296,
+    "tn": 193217,
+    "candidates": 3
+   }
+  },
+  {
+   "id": "2016_12_19/images/1827_2016_12_19.tif",
+   "group": "2016_12_19",
+   "oil_pixels": 228614,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 228614,
+    "tn": 36611,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 53318,
+    "fp": 0,
+    "fn": 175296,
+    "tn": 36611,
+    "candidates": 3
+   },
+   "tidetrace": {
+    "tp": 57865,
+    "fp": 0,
+    "fn": 170749,
+    "tn": 36611,
+    "candidates": 3
+   },
+   "v2_unet_effb0": {
+    "tp": 29392,
+    "fp": 0,
+    "fn": 199222,
+    "tn": 36611,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2016_11_13/images/601_2016_11_13.tif",
+   "group": "2016_11_13",
+   "oil_pixels": 345,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_09_02/images/1532_2016_09_02.tif",
+   "group": "2016_09_02",
+   "oil_pixels": 18862,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 12065,
+    "fp": 0,
+    "fn": 6797,
+    "tn": 246363,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 14835,
+    "fp": 174,
+    "fn": 4027,
+    "tn": 246189,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 8050,
+    "fp": 0,
+    "fn": 10812,
+    "tn": 246363,
+    "candidates": 2
+   },
+   "v2_unet_effb0": {
+    "tp": 15352,
+    "fp": 1076,
+    "fn": 3510,
+    "tn": 245287,
+    "candidates": 3
+   }
+  },
+  {
+   "id": "2016_04_23/images/1236_2016_04_23.tif",
+   "group": "2016_04_23",
+   "oil_pixels": 17102,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17102,
+    "tn": 248123,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 7392,
+    "fp": 87,
+    "fn": 9710,
+    "tn": 248036,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17102,
+    "tn": 248123,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 9160,
+    "fp": 1712,
+    "fn": 7942,
+    "tn": 246411,
+    "candidates": 3
+   }
+  },
+  {
+   "id": "2016_02_11/images/1136_2016_02_11.tif",
+   "group": "2016_02_11",
+   "oil_pixels": 42845,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 30966,
+    "fp": 0,
+    "fn": 11879,
+    "tn": 222380,
+    "candidates": 2
+   },
+   "classical_x1": {
+    "tp": 40009,
+    "fp": 1769,
+    "fn": 2836,
+    "tn": 220611,
+    "candidates": 2
+   },
+   "tidetrace": {
+    "tp": 23728,
+    "fp": 0,
+    "fn": 19117,
+    "tn": 222380,
+    "candidates": 2
+   },
+   "v2_unet_effb0": {
+    "tp": 34553,
+    "fp": 255,
+    "fn": 8292,
+    "tn": 222125,
+    "candidates": 2
+   }
+  },
+  {
+   "id": "2016_12_12/images/2684_2016_12_12.tif",
+   "group": "2016_12_12",
+   "oil_pixels": 1614,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_11_01/images/1716_2016_11_01.tif",
+   "group": "2016_11_01",
+   "oil_pixels": 4601,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_12_19/images/946_2016_12_19.tif",
+   "group": "2016_12_19",
+   "oil_pixels": 818,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   }
+  },
+  {
+   "id": "2016_04_23/images/1334_2016_04_23.tif",
+   "group": "2016_04_23",
+   "oil_pixels": 4459,
+   "labelled_pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4459,
+    "tn": 260766,
+    "candidates": 0
+   },
+   "classical_x1": {
+    "tp": 2593,
+    "fp": 146,
+    "fn": 1866,
+    "tn": 260620,
+    "candidates": 1
+   },
+   "tidetrace": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4459,
+    "tn": 260766,
+    "candidates": 0
+   },
+   "v2_unet_effb0": {
+    "tp": 3271,
+    "fp": 129,
+    "fn": 1188,
+    "tn": 260637,
+    "candidates": 1
+   }
+  }
+ ]
+}

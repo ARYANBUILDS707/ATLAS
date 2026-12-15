@@ -619,3 +619,59 @@ Details: `docs/FINAL_HANDOVER.md`, `docs/FINAL_SPRINT_PROGRESS.md`, D118-D122.
 | Attribution x1 study | See FINAL_HANDOVER |
 | Hardening: offline and truth-denied run, DB outage, kill and restart, static integrity checks | PASS (`docs/evaluation/hardening.json`, `static_checks.json`) |
 | Frontend redesign: basemaps, workflow steps, collapsible panels, detector cards, candidate table | Implemented; browser results in FINAL_HANDOVER |
+
+## SAR phase 2, task 1 (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- Model qualification: **no candidate qualified** (D123). OilSegSARFormer, Neeraksh and SegFormer-B0: no licence; DeepLabV3: no weights. Nothing downloaded, run or integrated; detectors and defaults unchanged.
+- Trujillo-Acatitla Part III: one solid 9.86 GB 7z stream, about 5 h to download; training data for TideTrace. NOT DOWNLOADED, awaiting approval.
+- Evidence: `research/SAR_MODEL_QUALIFICATION.md`, `docs/evaluation/sar_phase2/`. No code changed; regression tests NOT RUN.
+
+## SAR detection v2 (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- Trained TinyUNet and EfficientNet-B0 U-Net (VV dB + local contrast) on Garcia-INPE; GulfOilSAR look-alike windows as hard negatives (D124).
+- Selected EfficientNet-B0 U-Net on validation; **integration gate FAIL** (IoU +0.044 over classical x1, needed 0.05; look-alike false alarms 33.5% vs 4.1%). Not integrated; detectors and defaults unchanged.
+- Held-out once: Garcia test IoU 0.695 (classical x1 0.679); GulfOilSAR test look-alike FP 40.6% (classical x1 29.8%); NGA held-out (not fresh) 0.515 (classical x1 0.553).
+- Real scenes: no detector finds the Florida streak; v2 MC20 output is out of distribution (noise-removal holes).
+- Tests: science 436 passed (8 new), backend 370 passed, fixtures intact. Ruff NOT RUN (not installed).
+- Evidence: `research/SAR_DETECTION_V2.md`, `docs/evaluation/sar_v2/`.
+
+## SAR preprocessing audit (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- Verified: holes come from writing noise-floor power as NaN; the reader intersects VV and VH validity; low-wind scenes are noise-floor limited (MC20 VV 6% floor, 22% SNR < 0 dB). Noise-LUT interpolation ruled out (0.000 dB on 14 windows).
+- On development data, the earlier low look-alike rate of classical x1 was a hole artefact (4.6% on B, 31.4% on noise-retained input). SNAP-style clipping raises look-alike false alarms for every detector. No default changed (D125).
+- Tests: science 443 passed (7 new); backend NOT RUN this round (no backend change); fixtures intact.
+- Evidence: `research/SAR_PREPROCESSING_AUDIT.md`, `docs/evaluation/sar_preprocessing/`.
+
+## Physics-aware SAR detection (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- VV validity per channel (approved), versioned; evaluated defaults unchanged; noise-retained equivalence verified on MC20 and Florida (D126).
+- New: observation suitability and `atlas-sar/physics-1` with quality tiers; optional API detector `physics`. Retrospective: Garcia test IoU 0.68 (x1 0.68), NGA 0.63 (x1 0.55), GulfOilSAR test look-alike FP 9.9-17.8% (x1 47.1%). Tier effect on genuine oil NOT MEASURED.
+- Real cases: High Island 2023-07-12 prepared as a REAL case (SAR, forcing, detections) without AIS (budget); Huntington Beach and Main Pass screened out; MC20 and Florida kept as difficult cases.
+- Tests: science 451 passed, backend 371 passed, tsc and lint clean; Playwright NOT RUN this round.
+- Detection work stops here; next: source attribution.
+
+## Final autonomous sprint (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- Frontend: Overview, Investigations, Reports; plain-language labels; case types; vessel context panel; detection evidence labels; decision sentence (D127).
+- Science/API: `vessel_behaviour.py` and `GET /runs/{id}/candidates/{cid}/behaviour`.
+- Blocked: no licensed third-party detector weights; published reference cases paywalled; High Island AIS (820 MB) awaits approval; experimental attribution and OpenDrift not attempted.
+- Tests: science 453, evaluation 42, backend 371 passed; Playwright 15 passed + 1 skipped (outage test, by design); tsc, lint and production build clean; fixtures intact; V3 checksum unchanged.
+
+## Product interface and High Island release (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- High Island real investigation complete (owner-accepted observation): run `c72cbe24`, UNKNOWN_SOURCE, 96 vessels assessed, 4 tested, evidence verified (18 files).
+- Operator mode (Overview, Detection, Investigation, Reports) and research mode (`/research`); audited case title correction; report executive summary and appendix; regenerated presentation report kept separate (D128).
+- Tests: science 453, evaluation 42, backend 372 passed; Playwright 16 passed + 1 skipped; tsc, lint, build clean.
+
+## Final UI polish and presentation release (2026-12-15, branch `feature/scientific-improvement`, uncommitted)
+
+- Typography (Inter, Manrope, bundled), one-row header, compact research-status chip with details, grouped Overview, staged Detection, readable Investigation and Reports, light map controls, responsive down to 390 px (D129).
+- Presentation report endpoints; High Island presentation report published beside the run; original evidence verified unchanged (18 files).
+- Tests: science 453, evaluation 42, backend 373, Playwright 16 passed + 1 skipped; build, typecheck, lint clean.
+
+## Final checkpoint and development freeze (2026-12-15, branch `feature/scientific-improvement`)
+
+- Interface-only fixes (D130): Overview selection sync, benchmark status wording, investigation map whitespace and playback visibility, accepted-observation wording on Detection.
+- High Island re-verified through the API: UNKNOWN_SOURCE, evidence VERIFIED (18 files, 0 problems). V3 PDF checksum `76b06ec32d087c35` and evaluation fixtures unchanged.
+- Tests: Playwright 16 passed + 1 skipped (outage test, by design); tsc and lint clean. Backend, science and evaluation suites were not re-run after this change (no code there changed; last run 373 / 453 / 42 passed).
+- Validation unchanged: Detection PARTIAL, Attribution FAILED, Scientific MVP NOT MET.

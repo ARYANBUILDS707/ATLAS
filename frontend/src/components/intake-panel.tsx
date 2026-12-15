@@ -21,7 +21,8 @@ const KINDS: { kind: UploadKind; label: string; accept: string; role: string; re
     role: "Externally delineated slick outline (optional: detection can supply one)", required: false },
 ];
 
-export function IntakePanel({ current, assets, onChanged }: {
+export function IntakePanel({ current, assets, onChanged, collapsed = false }: {
+  collapsed?: boolean;
   current: Case;
   assets: Asset[];
   onChanged: () => void;
@@ -66,7 +67,7 @@ export function IntakePanel({ current, assets, onChanged }: {
 
   return (
     <>
-      <Section title="Data inputs" step={2} testid="intake-panel"
+      <Section defaultOpen={!collapsed} title="Satellite, vessel and ocean data" step={2} testid="intake-panel"
         hint="Upload the satellite image and supporting datasets. Each file is hashed and stored with its provenance.">
         <div className="space-y-2">
           {current.data_mode === "mixed" && (
@@ -127,7 +128,8 @@ export function IntakePanel({ current, assets, onChanged }: {
   );
 }
 
-export function ObservationPanel({ current, slick, onChanged }: {
+export function ObservationPanel({ current, slick, onChanged, collapsed = false }: {
+  collapsed?: boolean;
   current: Case;
   slick: Slick | null;
   onChanged: () => void;
@@ -164,7 +166,7 @@ export function ObservationPanel({ current, slick, onChanged }: {
   return (
     <>
       {slick && (
-        <Section title="Review observation" step={4} testid="slick-panel"
+        <Section defaultOpen={!collapsed} title="Review observation" step={4} testid="slick-panel"
           aside={
             <Badge testid="review-status"
               tone={slick.review_status === "accepted" ? "good" : slick.review_status === "rejected" ? "bad" : "warn"}>

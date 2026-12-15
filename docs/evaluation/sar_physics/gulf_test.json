@@ -1,0 +1,151 @@
+{
+ "dataset": "gulf_test",
+ "samples": 12,
+ "variant": {
+  "scales_m": [
+   1000.0,
+   3000.0
+  ],
+  "seed_db": 4.0,
+  "seed_z": 2.0,
+  "grow_db": 1.5,
+  "line_m": 1500.0,
+  "line_db": null,
+  "edge_m": 500.0
+ },
+ "scored_support": "VV-valid labelled pixels (common to all detectors)",
+ "metrics": {
+  "classical_vv": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "classical_x1_vv": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics|all": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics|not_unsupported": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics|supported_only": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics_abstain|all": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics_abstain|not_unsupported": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  },
+  "physics_abstain|supported_only": {
+   "iou": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "dice": 0.0
+  }
+ },
+ "pixel_counts_tp_fp_fn": {
+  "classical_vv": [
+   0,
+   25808,
+   0
+  ],
+  "classical_x1_vv": [
+   0,
+   360778,
+   0
+  ],
+  "physics|all": [
+   0,
+   136024,
+   0
+  ],
+  "physics|not_unsupported": [
+   0,
+   75792,
+   0
+  ],
+  "physics|supported_only": [
+   0,
+   74633,
+   0
+  ],
+  "physics_abstain|all": [
+   0,
+   136024,
+   0
+  ],
+  "physics_abstain|not_unsupported": [
+   0,
+   75792,
+   0
+  ],
+  "physics_abstain|supported_only": [
+   0,
+   74633,
+   0
+  ]
+ },
+ "lookalike_fp_fraction": {
+  "classical_vv": 0.0337,
+  "classical_x1_vv": 0.4714,
+  "physics|all": 0.1777,
+  "physics|not_unsupported": 0.099,
+  "physics|supported_only": 0.0975,
+  "physics_abstain|all": 0.1777,
+  "physics_abstain|not_unsupported": 0.099,
+  "physics_abstain|supported_only": 0.0975
+ },
+ "lookalike_pixels": 765311,
+ "missed_oil_objects_ge_0_25km2": {
+  "classical_vv": "0/0",
+  "classical_x1_vv": "0/0",
+  "physics|all": "0/0",
+  "physics|not_unsupported": "0/0",
+  "physics|supported_only": "0/0",
+  "physics_abstain|all": "0/0",
+  "physics_abstain|not_unsupported": "0/0",
+  "physics_abstain|supported_only": "0/0"
+ },
+ "physics_candidate_tiers": {
+  "SUPPORTED": 21,
+  "UNSUPPORTED": 22,
+  "WEAK": 1
+ },
+ "physics_rejection_rate": {
+  "not_unsupported": 0.5,
+  "supported_only": 0.5227
+ },
+ "suitability_classes": {
+  "INSUFFICIENT": 5,
+  "LIMITED": 4,
+  "SUITABLE": 3
+ },
+ "abstention_rate": 0.4167,
+ "reliable_pixel_coverage_mean": 0.4528,
+ "median_seconds": {
+  "classical_vv": 0.248,
+  "classical_x1_vv": 0.706,
+  "physics": 0.511
+ }
+}

@@ -144,7 +144,12 @@ def real_case(client) -> tuple[str, str]:
 
 def test_detectors_are_listed_without_loading_the_model(client, settings):  # noqa: F811
     listed = {d["kind"]: d for d in client.get("/api/v1/detectors").json()}
-    assert set(listed) == {"classical", "pretrained", "classical_x1"}
+    assert set(listed) == {"classical", "pretrained", "classical_x1", "physics"}
+    physics = listed["physics"]
+    assert (physics["default"], physics["experimental"], physics["available"]) == (False, True, True)
+    assert physics["method_id"] == "atlas-sar/physics-1"
+    assert "RETROSPECTIVE" in physics["evaluation_status"]
+    assert any("not probabilities" in limit for limit in physics["limitations"])
     x1 = listed["classical_x1"]
     assert (x1["default"], x1["experimental"], x1["available"]) == (False, True, True)
     assert x1["method_id"] == "atlas-sar/dark-region-x1" and "held-out" in x1["evaluation_status"]
@@ -328,3 +333,24 @@ def test_experimental_multiscale_detector_is_named_and_never_the_default(client)
     assert "EXPERIMENTAL" in result["semantics"]
     assert result["detector"]["inference"]["candidate_diagnostics"]
     assert len(result["candidates"]) == 1
+
+
+def test_physics_detector_exposes_quality_and_suitability_and_is_not_the_default(client):
+    case = new_case(client)
+    asset = upload(client, case, raster()).json()
+    accepted = detect(client, case, asset["id"], detector="physics")
+    assert accepted.status_code == 202
+    body = finished(client, case, accepted.json()["detection_id"])
+    assert body["state"] == "SUCCEEDED", body
+    result = body["result"]
+    assert result["method_id"] == "atlas-sar/physics-1"
+    assert result["detector"]["experimental"] is True
+    inference = result["detector"]["inference"]
+    assert inference["validity"] == "per_channel (VV)" and inference["nesz"] is False
+    assert inference["observation_suitability"]["scene_class"] == "NOT_ASSESSED"
+    quality = inference["candidate_quality"]
+    assert len(quality) == len(result["candidates"])
+    assert all(q["tier"] in {"SUPPORTED", "WEAK", "UNSUPPORTED"} for q in quality)
+    assert all(q["reliable_fraction"] is None for q in quality)  # no NESZ: not assessed
+    default = finished(client, case, detect(client, case, asset["id"]).json()["detection_id"])
+    assert default["result"]["method_id"] == "atlas-sar/dark-region-1"

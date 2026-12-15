@@ -8,7 +8,8 @@ import { utc } from "@/lib/format";
 
 const BLANK = { title: "", data_mode: "synthetic" as DataMode, observation_time: "", horizon_hours: "12" };
 
-export function CasePanel({ cases, selected, onSelect, onCreated }: {
+export function CasePanel({ cases, selected, onSelect, onCreated, collapsed = false }: {
+  collapsed?: boolean;
   cases: Case[];
   selected: Case | null;
   onSelect: (id: string) => void;
@@ -59,7 +60,8 @@ export function CasePanel({ cases, selected, onSelect, onCreated }: {
 
   return (
     <Section
-      title="Case"
+      defaultOpen={!collapsed}
+      title="Investigation"
       step={1}
       testid="case-panel"
       aside={<Button onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "New case"}</Button>}

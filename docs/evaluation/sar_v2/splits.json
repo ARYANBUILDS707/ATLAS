@@ -1,0 +1,579 @@
+{
+ "frozen_at": "2026-12-15, before any training or threshold choice",
+ "garcia": {
+  "source": "Garcia-INPE/oilspill-detection-dataset@1b9a62c (CC BY 4.0)",
+  "rule": "upstream acquisition-grouped splits, unchanged; every tile of one acquisition is in one split",
+  "geography": "all tiles over Cantarell (Gulf of Mexico): temporal, not geographic, independence",
+  "train": {
+   "tiles": [
+    "IMG_01_TILE_001",
+    "IMG_01_TILE_002",
+    "IMG_02_TILE_001",
+    "IMG_02_TILE_002",
+    "IMG_02_TILE_003",
+    "IMG_02_TILE_004",
+    "IMG_02_TILE_005",
+    "IMG_02_TILE_006",
+    "IMG_02_TILE_007",
+    "IMG_02_TILE_008",
+    "IMG_02_TILE_009",
+    "IMG_04_TILE_001",
+    "IMG_04_TILE_002",
+    "IMG_04_TILE_003",
+    "IMG_04_TILE_004",
+    "IMG_04_TILE_005",
+    "IMG_04_TILE_006",
+    "IMG_04_TILE_007",
+    "IMG_04_TILE_008",
+    "IMG_04_TILE_009",
+    "IMG_04_TILE_010",
+    "IMG_04_TILE_011",
+    "IMG_04_TILE_012",
+    "IMG_04_TILE_013",
+    "IMG_05_TILE_001",
+    "IMG_05_TILE_002",
+    "IMG_05_TILE_003",
+    "IMG_05_TILE_004",
+    "IMG_05_TILE_005",
+    "IMG_05_TILE_006",
+    "IMG_06_TILE_001",
+    "IMG_06_TILE_002",
+    "IMG_06_TILE_003",
+    "IMG_08_TILE_001",
+    "IMG_08_TILE_002",
+    "IMG_09_TILE_001",
+    "IMG_09_TILE_002",
+    "IMG_09_TILE_003",
+    "IMG_09_TILE_004",
+    "IMG_09_TILE_005",
+    "IMG_09_TILE_006",
+    "IMG_09_TILE_007",
+    "IMG_09_TILE_008",
+    "IMG_09_TILE_009",
+    "IMG_09_TILE_010",
+    "IMG_09_TILE_011",
+    "IMG_09_TILE_012",
+    "IMG_09_TILE_013",
+    "IMG_09_TILE_014",
+    "IMG_09_TILE_015",
+    "IMG_09_TILE_016",
+    "IMG_09_TILE_017",
+    "IMG_10_TILE_001",
+    "IMG_10_TILE_002",
+    "IMG_10_TILE_003",
+    "IMG_10_TILE_004",
+    "IMG_10_TILE_005",
+    "IMG_10_TILE_006",
+    "IMG_11_TILE_001",
+    "IMG_11_TILE_002",
+    "IMG_14_TILE_001",
+    "IMG_14_TILE_002",
+    "IMG_14_TILE_003",
+    "IMG_16_TILE_001",
+    "IMG_16_TILE_002",
+    "IMG_18_TILE_001",
+    "IMG_18_TILE_002",
+    "IMG_18_TILE_003",
+    "IMG_18_TILE_004",
+    "IMG_18_TILE_005",
+    "IMG_21_TILE_001",
+    "IMG_21_TILE_002",
+    "IMG_21_TILE_003",
+    "IMG_21_TILE_004",
+    "IMG_21_TILE_005",
+    "IMG_21_TILE_006",
+    "IMG_21_TILE_007",
+    "IMG_21_TILE_008",
+    "IMG_21_TILE_009",
+    "IMG_21_TILE_010",
+    "IMG_21_TILE_011",
+    "IMG_21_TILE_012",
+    "IMG_21_TILE_013",
+    "IMG_21_TILE_014",
+    "IMG_21_TILE_015",
+    "IMG_21_TILE_016",
+    "IMG_21_TILE_017",
+    "IMG_21_TILE_018",
+    "IMG_22_TILE_001",
+    "IMG_22_TILE_002",
+    "IMG_22_TILE_003",
+    "IMG_22_TILE_004",
+    "IMG_22_TILE_005",
+    "IMG_22_TILE_006",
+    "IMG_23_TILE_001",
+    "IMG_23_TILE_002",
+    "IMG_23_TILE_003",
+    "IMG_23_TILE_004",
+    "IMG_23_TILE_005",
+    "IMG_23_TILE_006",
+    "IMG_23_TILE_007",
+    "IMG_23_TILE_008",
+    "IMG_23_TILE_009",
+    "IMG_23_TILE_010",
+    "IMG_23_TILE_011",
+    "IMG_25_TILE_001",
+    "IMG_25_TILE_002",
+    "IMG_25_TILE_003"
+   ],
+   "acquisitions": {
+    "IMG_01": "S1A_IW_GRDH_1SDV_20200117T001541_NR_Orb_Cal_TC.tif",
+    "IMG_02": "S1A_IW_GRDH_1SDV_20200210T001540_NR_Orb_Cal_TC.tif",
+    "IMG_04": "S1A_IW_GRDH_1SDV_20200609T001544_NR_Orb_Cal_TC.tif",
+    "IMG_05": "S1A_IW_GRDH_1SDV_20200621T001544_NR_Orb_Cal_TC.tif",
+    "IMG_06": "S1A_IW_GRDH_1SDV_20200715T001545_NR_Orb_Cal_TC.tif",
+    "IMG_08": "S1A_IW_GRDH_1SDV_20200808T001547_NR_Orb_Cal_TC.tif",
+    "IMG_09": "S1A_IW_GRDH_1SDV_20200820T001548_NR_Orb_Cal_TC.tif",
+    "IMG_10": "S1A_IW_GRDH_1SDV_20200901T001548_NR_Orb_Cal_TC.tif",
+    "IMG_11": "S1B_IW_GRDH_1SDV_20200320T120027_NR_Orb_Cal_TC.tif",
+    "IMG_14": "S1B_IW_GRDH_1SDV_20200612T120030_NR_Orb_Cal_TC.tif",
+    "IMG_16": "S1B_IW_GRDH_1SDV_20200706T120032_NR_Orb_Cal_TC.tif",
+    "IMG_18": "S1B_IW_GRDH_1SDV_20200718T120032_NR_Orb_Cal_TC.tif",
+    "IMG_21": "S1B_IW_GRDH_1SDV_20200802T001516_NR_Orb_Cal_TC.tif",
+    "IMG_22": "S1B_IW_GRDH_1SDV_20200811T120034_NR_Orb_Cal_TC.tif",
+    "IMG_23": "S1B_IW_GRDH_1SDV_20200823T120035_NR_Orb_Cal_TC.tif",
+    "IMG_25": "S1B_IW_GRDH_1SDV_20200904T120035_NR_Orb_Cal_TC.tif"
+   }
+  },
+  "val": {
+   "tiles": [
+    "IMG_12_TILE_001",
+    "IMG_12_TILE_002",
+    "IMG_12_TILE_003",
+    "IMG_12_TILE_004",
+    "IMG_12_TILE_005",
+    "IMG_12_TILE_006",
+    "IMG_12_TILE_007",
+    "IMG_12_TILE_008",
+    "IMG_12_TILE_009",
+    "IMG_12_TILE_010",
+    "IMG_12_TILE_011",
+    "IMG_12_TILE_012",
+    "IMG_12_TILE_013",
+    "IMG_12_TILE_014",
+    "IMG_13_TILE_001",
+    "IMG_13_TILE_002",
+    "IMG_13_TILE_003",
+    "IMG_13_TILE_004",
+    "IMG_13_TILE_005",
+    "IMG_13_TILE_006",
+    "IMG_13_TILE_007",
+    "IMG_13_TILE_008",
+    "IMG_13_TILE_009",
+    "IMG_15_TILE_001",
+    "IMG_19_TILE_001",
+    "IMG_19_TILE_002",
+    "IMG_19_TILE_003",
+    "IMG_19_TILE_004",
+    "IMG_19_TILE_005",
+    "IMG_19_TILE_006",
+    "IMG_19_TILE_007",
+    "IMG_19_TILE_008",
+    "IMG_19_TILE_009",
+    "IMG_19_TILE_010",
+    "IMG_19_TILE_011",
+    "IMG_19_TILE_012",
+    "IMG_19_TILE_013",
+    "IMG_19_TILE_014",
+    "IMG_19_TILE_015",
+    "IMG_19_TILE_016",
+    "IMG_19_TILE_017",
+    "IMG_19_TILE_018",
+    "IMG_19_TILE_019"
+   ],
+   "acquisitions": {
+    "IMG_12": "S1B_IW_GRDH_1SDV_20200425T120028_NR_Orb_Cal_TC.tif",
+    "IMG_13": "S1B_IW_GRDH_1SDV_20200519T120029_NR_Orb_Cal_TC.tif",
+    "IMG_15": "S1B_IW_GRDH_1SDV_20200624T120031_NR_Orb_Cal_TC.tif",
+    "IMG_19": "S1B_IW_GRDH_1SDV_20200721T001515_NR_Orb_Cal_TC.tif"
+   }
+  },
+  "test": {
+   "tiles": [
+    "IMG_07_TILE_001",
+    "IMG_07_TILE_002",
+    "IMG_07_TILE_003",
+    "IMG_07_TILE_004",
+    "IMG_07_TILE_005",
+    "IMG_07_TILE_006",
+    "IMG_17_TILE_001",
+    "IMG_17_TILE_002",
+    "IMG_17_TILE_003",
+    "IMG_17_TILE_004",
+    "IMG_17_TILE_005",
+    "IMG_17_TILE_006",
+    "IMG_17_TILE_007",
+    "IMG_20_TILE_001",
+    "IMG_20_TILE_002",
+    "IMG_20_TILE_003",
+    "IMG_20_TILE_004",
+    "IMG_20_TILE_005",
+    "IMG_20_TILE_006",
+    "IMG_26_TILE_001",
+    "IMG_26_TILE_002",
+    "IMG_26_TILE_003"
+   ],
+   "acquisitions": {
+    "IMG_07": "S1A_IW_GRDH_1SDV_20200727T001546_NR_Orb_Cal_TC.tif",
+    "IMG_17": "S1B_IW_GRDH_1SDV_20200709T001514_NR_Orb_Cal_TC.tif",
+    "IMG_20": "S1B_IW_GRDH_1SDV_20200730T120033_NR_Orb_Cal_TC.tif",
+    "IMG_26": "S1B_IW_GRDH_1SDV_20200907T001518_NR_Orb_Cal_TC.tif"
+   }
+  }
+ },
+ "gulf": {
+  "source": "GulfOilSAR training_2022 polygons (Zenodo 23261453, CC BY 4.0), Arabian/Persian Gulf",
+  "rule": "products drawn with seed 20261215 from 85 with look-alike polygons; one window per product centred on a random look-alike polygon; split by product",
+  "frozen_at": "before any window was fetched or any model trained on it",
+  "product_id_note": "GulfOilSAR ids carry a 4-character CRC suffix, removed for the Planetary Computer lookup",
+  "train": {
+   "windows": [
+    "20221128T021550_9779",
+    "20220621T024742_FE64",
+    "20220827T023929_5E1A",
+    "20220817T022359_36DD",
+    "20220508T145030_3F26",
+    "20220220T144211_79AE",
+    "20220423T142528_95C4",
+    "20221027T141635_9AD8",
+    "20220311T143312_ED36",
+    "20220520T021544_55F2",
+    "20220913T024747_A592",
+    "20220515T144214_BC0B",
+    "20220404T015907_BA39",
+    "20220217T141650_F651",
+    "20220524T141653_06EF",
+    "20220323T015932_515F",
+    "20220630T022356_0B72",
+    "20220208T144237_C250",
+    "20220307T023118_D9E6",
+    "20220603T143316_01A1",
+    "20220719T021548_716E",
+    "20220729T023125_124E",
+    "20221007T024747_7832",
+    "20220831T144245_2E37"
+   ]
+  },
+  "val": {
+   "windows": [
+    "20220423T142503_33F2",
+    "20221104T021551_3DA6",
+    "20220426T021542_7521",
+    "20221130T015940_F7FF",
+    "20221123T020728_3564",
+    "20220227T143312_A389",
+    "20220304T020743_6AC0",
+    "20220321T021541_F47D",
+    "20220430T141652_A1D8",
+    "20221030T144221_5097",
+    "20220707T021547_84E8",
+    "20220529T142505_16ED"
+   ]
+  },
+  "test": {
+   "windows": [
+    "20220515T020720_AF71",
+    "20220115T144212_4595",
+    "20220215T143312_E211",
+    "20220330T142502_3863",
+    "20220812T145037_4AE8",
+    "20220610T142506_D7FA",
+    "20220217T141715_9BBA",
+    "20220831T144220_B32E",
+    "20220928T140828_CFE6",
+    "20220307T023143_3F42",
+    "20221006T020728_9F88",
+    "20221201T023929_23D7"
+   ]
+  },
+  "plan": [
+   {
+    "name": "20221128T021550_9779",
+    "product": "S1A_IW_GRDH_1SDV_20221128T021550_20221128T021614_046088_058441_9779",
+    "lon": 56.5047,
+    "lat": 25.26902
+   },
+   {
+    "name": "20220621T024742_FE64",
+    "product": "S1A_IW_GRDH_1SDV_20220621T024742_20220621T024806_043755_05394B_FE64",
+    "lon": 48.29742,
+    "lat": 28.85774
+   },
+   {
+    "name": "20220827T023929_5E1A",
+    "product": "S1A_IW_GRDH_1SDV_20220827T023929_20220827T023954_044732_055748_5E1A",
+    "lon": 49.67177,
+    "lat": 28.21341
+   },
+   {
+    "name": "20220817T022359_36DD",
+    "product": "S1A_IW_GRDH_1SDV_20220817T022359_20220817T022424_044586_05525B_36DD",
+    "lon": 54.09857,
+    "lat": 25.44926
+   },
+   {
+    "name": "20220508T145030_3F26",
+    "product": "S1A_IW_GRDH_1SDV_20220508T145030_20220508T145055_043121_05264E_3F26",
+    "lon": 48.98293,
+    "lat": 28.88744
+   },
+   {
+    "name": "20220220T144211_79AE",
+    "product": "S1A_IW_GRDH_1SDV_20220220T144211_20220220T144236_041998_050092_79AE",
+    "lon": 50.63239,
+    "lat": 28.01907
+   },
+   {
+    "name": "20220423T142528_95C4",
+    "product": "S1A_IW_GRDH_1SDV_20220423T142528_20220423T142553_042902_051F1D_95C4",
+    "lon": 54.13336,
+    "lat": 26.71254
+   },
+   {
+    "name": "20221027T141635_9AD8",
+    "product": "S1A_IW_GRDH_1SDV_20221027T141635_20221027T141700_045629_0574B8_9AD8",
+    "lon": 57.0519,
+    "lat": 24.07135
+   },
+   {
+    "name": "20220311T143312_ED36",
+    "product": "S1A_IW_GRDH_1SDV_20220311T143312_20220311T143337_042275_0509F7_ED36",
+    "lon": 52.20915,
+    "lat": 24.53233
+   },
+   {
+    "name": "20220520T021544_55F2",
+    "product": "S1A_IW_GRDH_1SDV_20220520T021544_20220520T021607_043288_052B64_55F2",
+    "lon": 54.42404,
+    "lat": 25.66994
+   },
+   {
+    "name": "20220913T024747_A592",
+    "product": "S1A_IW_GRDH_1SDV_20220913T024747_20220913T024811_044980_055FA3_A592",
+    "lon": 48.30546,
+    "lat": 29.03601
+   },
+   {
+    "name": "20220515T144214_BC0B",
+    "product": "S1A_IW_GRDH_1SDV_20220515T144214_20220515T144239_043223_05298B_BC0B",
+    "lon": 49.7188,
+    "lat": 27.10508
+   },
+   {
+    "name": "20220404T015907_BA39",
+    "product": "S1A_IW_GRDH_1SDV_20220404T015907_20220404T015932_042617_051598_BA39",
+    "lon": 59.5776,
+    "lat": 25.19853
+   },
+   {
+    "name": "20220217T141650_F651",
+    "product": "S1A_IW_GRDH_1SDV_20220217T141650_20220217T141715_041954_04FEFA_F651",
+    "lon": 57.11142,
+    "lat": 26.29564
+   },
+   {
+    "name": "20220524T141653_06EF",
+    "product": "S1A_IW_GRDH_1SDV_20220524T141653_20220524T141718_043354_052D58_06EF",
+    "lon": 58.27824,
+    "lat": 25.42406
+   },
+   {
+    "name": "20220323T015932_515F",
+    "product": "S1A_IW_GRDH_1SDV_20220323T015932_20220323T015958_042442_050FA5_515F",
+    "lon": 59.95072,
+    "lat": 23.34378
+   },
+   {
+    "name": "20220630T022356_0B72",
+    "product": "S1A_IW_GRDH_1SDV_20220630T022356_20220630T022421_043886_053D31_0B72",
+    "lon": 53.1544,
+    "lat": 24.59717
+   },
+   {
+    "name": "20220208T144237_C250",
+    "product": "S1A_IW_GRDH_1SDV_20220208T144237_20220208T144302_041823_04FA7B_C250",
+    "lon": 49.17102,
+    "lat": 29.78362
+   },
+   {
+    "name": "20220307T023118_D9E6",
+    "product": "S1A_IW_GRDH_1SDV_20220307T023118_20220307T023143_042209_0507B9_D9E6",
+    "lon": 52.58293,
+    "lat": 27.48698
+   },
+   {
+    "name": "20220603T143316_01A1",
+    "product": "S1A_IW_GRDH_1SDV_20220603T143316_20220603T143341_043500_0531A2_01A1",
+    "lon": 52.90987,
+    "lat": 24.71141
+   },
+   {
+    "name": "20220719T021548_716E",
+    "product": "S1A_IW_GRDH_1SDV_20220719T021548_20220719T021611_044163_054579_716E",
+    "lon": 56.44591,
+    "lat": 25.12624
+   },
+   {
+    "name": "20220729T023125_124E",
+    "product": "S1A_IW_GRDH_1SDV_20220729T023125_20220729T023150_044309_0549C1_124E",
+    "lon": 52.39022,
+    "lat": 27.50403
+   },
+   {
+    "name": "20221007T024747_7832",
+    "product": "S1A_IW_GRDH_1SDV_20221007T024747_20221007T024811_045330_056B65_7832",
+    "lon": 48.99765,
+    "lat": 28.9531
+   },
+   {
+    "name": "20220831T144245_2E37",
+    "product": "S1A_IW_GRDH_1SDV_20220831T144245_20220831T144310_044798_055996_2E37",
+    "lon": 49.36669,
+    "lat": 29.17847
+   },
+   {
+    "name": "20220423T142503_33F2",
+    "product": "S1A_IW_GRDH_1SDV_20220423T142503_20220423T142528_042902_051F1D_33F2",
+    "lon": 55.83825,
+    "lat": 25.78308
+   },
+   {
+    "name": "20221104T021551_3DA6",
+    "product": "S1A_IW_GRDH_1SDV_20221104T021551_20221104T021614_045738_057867_3DA6",
+    "lon": 56.3657,
+    "lat": 25.43419
+   },
+   {
+    "name": "20220426T021542_7521",
+    "product": "S1A_IW_GRDH_1SDV_20220426T021542_20220426T021606_042938_05203B_7521",
+    "lon": 54.26583,
+    "lat": 25.20031
+   },
+   {
+    "name": "20221130T015940_F7FF",
+    "product": "S1A_IW_GRDH_1SDV_20221130T015940_20221130T020007_046117_05854A_F7FF",
+    "lon": 59.19246,
+    "lat": 23.80974
+   },
+   {
+    "name": "20221123T020728_3564",
+    "product": "S1A_IW_GRDH_1SDV_20221123T020728_20221123T020753_046015_0581CD_3564",
+    "lon": 57.11359,
+    "lat": 24.87393
+   },
+   {
+    "name": "20220227T143312_A389",
+    "product": "S1A_IW_GRDH_1SDV_20220227T143312_20220227T143337_042100_050408_A389",
+    "lon": 54.15734,
+    "lat": 24.93034
+   },
+   {
+    "name": "20220304T020743_6AC0",
+    "product": "S1A_IW_GRDH_1SDV_20220304T020743_20220304T020809_042165_050638_6AC0",
+    "lon": 57.39762,
+    "lat": 23.96851
+   },
+   {
+    "name": "20220321T021541_F47D",
+    "product": "S1A_IW_GRDH_1SDV_20220321T021541_20220321T021605_042413_050EA7_F47D",
+    "lon": 54.4812,
+    "lat": 25.31418
+   },
+   {
+    "name": "20220430T141652_A1D8",
+    "product": "S1A_IW_GRDH_1SDV_20220430T141652_20220430T141716_043004_052268_A1D8",
+    "lon": 56.56137,
+    "lat": 26.21714
+   },
+   {
+    "name": "20221030T144221_5097",
+    "product": "S1A_IW_GRDH_1SDV_20221030T144221_20221030T144246_045673_05764B_5097",
+    "lon": 49.62389,
+    "lat": 27.84981
+   },
+   {
+    "name": "20220707T021547_84E8",
+    "product": "S1A_IW_GRDH_1SDV_20220707T021547_20220707T021610_043988_054034_84E8",
+    "lon": 55.27765,
+    "lat": 25.32387
+   },
+   {
+    "name": "20220529T142505_16ED",
+    "product": "S1A_IW_GRDH_1SDV_20220529T142505_20220529T142530_043427_052F8A_16ED",
+    "lon": 55.10592,
+    "lat": 25.91312
+   },
+   {
+    "name": "20220515T020720_AF71",
+    "product": "S1A_IW_GRDH_1SDV_20220515T020720_20220515T020745_043215_052949_AF71",
+    "lon": 58.11389,
+    "lat": 25.48431
+   },
+   {
+    "name": "20220115T144212_4595",
+    "product": "S1A_IW_GRDH_1SDV_20220115T144212_20220115T144237_041473_04EE7E_4595",
+    "lon": 49.77454,
+    "lat": 28.58321
+   },
+   {
+    "name": "20220215T143312_E211",
+    "product": "S1A_IW_GRDH_1SDV_20220215T143312_20220215T143337_041925_04FE02_E211",
+    "lon": 53.70498,
+    "lat": 24.86248
+   },
+   {
+    "name": "20220330T142502_3863",
+    "product": "S1A_IW_GRDH_1SDV_20220330T142502_20220330T142527_042552_05136E_3863",
+    "lon": 55.25278,
+    "lat": 25.70781
+   },
+   {
+    "name": "20220812T145037_4AE8",
+    "product": "S1A_IW_GRDH_1SDV_20220812T145037_20220812T145102_044521_055021_4AE8",
+    "lon": 48.4498,
+    "lat": 28.75362
+   },
+   {
+    "name": "20220610T142506_D7FA",
+    "product": "S1A_IW_GRDH_1SDV_20220610T142506_20220610T142531_043602_0534B6_D7FA",
+    "lon": 54.7442,
+    "lat": 25.48615
+   },
+   {
+    "name": "20220217T141715_9BBA",
+    "product": "S1A_IW_GRDH_1SDV_20220217T141715_20220217T141740_041954_04FEFA_9BBA",
+    "lon": 56.38278,
+    "lat": 26.38623
+   },
+   {
+    "name": "20220831T144220_B32E",
+    "product": "S1A_IW_GRDH_1SDV_20220831T144220_20220831T144245_044798_055996_B32E",
+    "lon": 49.36006,
+    "lat": 28.08225
+   },
+   {
+    "name": "20220928T140828_CFE6",
+    "product": "S1A_IW_GRDH_1SDV_20220928T140828_20220928T140853_045206_056737_CFE6",
+    "lon": 58.91122,
+    "lat": 23.78649
+   },
+   {
+    "name": "20220307T023143_3F42",
+    "product": "S1A_IW_GRDH_1SDV_20220307T023143_20220307T023208_042209_0507B9_3F42",
+    "lon": 50.2938,
+    "lat": 26.48922
+   },
+   {
+    "name": "20221006T020728_9F88",
+    "product": "S1A_IW_GRDH_1SDV_20221006T020728_20221006T020753_045315_056AE6_9F88",
+    "lon": 58.43001,
+    "lat": 24.87357
+   },
+   {
+    "name": "20221201T023929_23D7",
+    "product": "S1A_IW_GRDH_1SDV_20221201T023929_20221201T023954_046132_0585C4_23D7",
+    "lon": 50.93919,
+    "lat": 28.02038
+   }
+  ]
+ }
+}

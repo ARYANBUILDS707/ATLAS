@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from atlas_api.errors import NotFound
 from atlas_api.models import AuditEvent, Case
 from atlas_api.repositories.cases import CaseRepository
-from atlas_api.schemas.cases import CaseCreate, CaseList, CaseResponse
+from atlas_api.schemas.cases import CaseCreate, CaseList, CaseRename, CaseResponse
 
 
 def _envelope(data: CaseCreate) -> WKTElement | None:
@@ -42,6 +42,19 @@ class CaseService:
                 )
             )
             self.session.add(AuditEvent(case_id=case.id, event_type="case_created"))
+            response = CaseResponse.from_model(case)
+        return response
+
+    def rename(self, case_id: uuid.UUID, data: CaseRename) -> CaseResponse:
+        """Change the title only, with an audit event holding the old and new titles."""
+        with self.session.begin():
+            case = self.cases.get(case_id)
+            if case is None:
+                raise NotFound("case")
+            old = case.title
+            case.title = data.title
+            self.session.add(AuditEvent(case_id=case.id, event_type="case_renamed",
+                                        details={"old_title": old, "new_title": data.title}))
             response = CaseResponse.from_model(case)
         return response
 

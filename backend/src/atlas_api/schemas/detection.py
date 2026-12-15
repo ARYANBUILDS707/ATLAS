@@ -22,7 +22,7 @@ class SarAssetDetail(Contract):
     created_at: UtcDatetime
 
 
-Detector = Literal["classical", "pretrained", "classical_x1"]
+Detector = Literal["classical", "pretrained", "classical_x1", "physics"]
 
 
 class DetectionCreate(Contract):

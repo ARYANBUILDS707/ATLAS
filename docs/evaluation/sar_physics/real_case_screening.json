@@ -1,0 +1,228 @@
+{
+ "registered": "2026-12-15, before any Sentinel-1 search, download or inference for these cases",
+ "limits": {
+  "candidate_scenes": 3,
+  "additional_download_mb": 500
+ },
+ "criteria": [
+  "C1 publicly documented oil observation with location and date (NOAA IncidentNews / NESDIS)",
+  "C2 Sentinel-1 IW GRD VV+VH on Planetary Computer covering the location within 12 h of the documented observation",
+  "C3 US waters on a date covered by MarineCadastre daily AIS",
+  "C4 ERA5 and CMEMS global coverage (always met in these regions)",
+  "C5 atlas-sar-suitability/1 scene class not INSUFFICIENT around the documented location",
+  "C6 a physics-1 candidate overlapping or adjacent (2 km) to the documented location with tier SUPPORTED or WEAK; the documented location is used only to check the candidate, never to draw one",
+  "C7 data within budget: one SAR window about 65-80 MB per scene; full investigation needs one daily AIS archive (about 410 MB)"
+ ],
+ "not_used": "Attribution results, vessel identities and expected outcomes play no part in selection.",
+ "screened": [
+  {
+   "id": "huntington_beach_2021",
+   "source": "https://incidentnews.noaa.gov/incident/10361",
+   "documented": "sheen reported 2021-10-01 18:13 PDT; 'Roughly 45 minutes later, a SENTINEL 1-A satellite image was obtained', basis of a NESDIS MPSR (0815 UTC 02-OCT); approx 33.638 N, 118.0867 W",
+   "nature": "pipeline (non-vessel source)"
+  },
+  {
+   "id": "main_pass_mpog_2023",
+   "source": "https://incidentnews.noaa.gov/incident/10692",
+   "documented": "leak reported 2023-11-16 09:10 CST; overflight 14:00 CST slick 3-4 miles wide; approx 29.2972 N, 88.7180 W",
+   "nature": "pipeline (non-vessel source)"
+  },
+  {
+   "id": "high_island_536_2023",
+   "source": "https://incidentnews.noaa.gov/incident/10632",
+   "documented": "three NESDIS MPSRs, mystery sheen, 2023-07-12; approx 28.0497 N, 94.438 W",
+   "nature": "unknown source"
+  }
+ ],
+ "results": [
+  {
+   "id": "huntington_beach_2021",
+   "C2": "PASS: S1A_IW_GRDH_1SDV_20211002T015821_20211002T015850_039934_04B9C9, 2021-10-02 01:58 UTC (the documented image, 45 min after the report)",
+   "C3": "PASS (MarineCadastre covers 2021)",
+   "C5": "PASS: scene SUITABLE; within 5 km LIMITED (median margin 5.3 dB)",
+   "C6": "FAIL: the candidate at the documented location is UNSUPPORTED (default variant reliable 42%, selected variant 36%; MOSTLY_NOISE_LIMITED); coastal window",
+   "decision": "not selected",
+   "screening_detail": {
+    "location_pixel": [
+     1088,
+     1766
+    ],
+    "location_inside_window": true,
+    "valid_fraction": 0.681,
+    "scene_suitability": "SUITABLE",
+    "scene_fractions": {
+     "INSUFFICIENT": 0.0211,
+     "LIMITED": 0.3684,
+     "SUITABLE": 0.6105
+    },
+    "within_5km_suitability": "LIMITED",
+    "within_5km_fractions": {
+     "INSUFFICIENT": 0.0,
+     "LIMITED": 0.8125,
+     "SUITABLE": 0.1875
+    },
+    "within_5km_margin_p10_50_90": [
+     4.22,
+     5.28,
+     6.42
+    ],
+    "within_5km_sensitivity": {
+     "-1 dB": {
+      "INSUFFICIENT": 0.0,
+      "LIMITED": 0.25,
+      "SUITABLE": 0.75
+     },
+     "+1 dB": {
+      "INSUFFICIENT": 0.125,
+      "LIMITED": 0.875,
+      "SUITABLE": 0.0
+     }
+    },
+    "candidates": 3,
+    "tiers": {
+     "UNSUPPORTED": 2,
+     "SUPPORTED": 1
+    },
+    "candidates_within_2km": [
+     {
+      "rank": 1,
+      "area_km2": 2.976,
+      "reliable_fraction": 0.417,
+      "noise_floor_fraction": 0.095,
+      "reliable_contrast_db": 2.49,
+      "footprint_edge_fraction": 0.058,
+      "elongation": 3.48,
+      "texture_ratio": 1.35,
+      "tier": "UNSUPPORTED",
+      "reasons": [
+       "MOSTLY_NOISE_LIMITED"
+      ],
+      "wind_context": [],
+      "min_distance_m": 0
+     }
+    ],
+    "selected_variant": {
+     "candidates": 2,
+     "tiers": {
+      "UNSUPPORTED": 2
+     },
+     "candidates_within_2km": [
+      {
+       "rank": 1,
+       "area_km2": 2.69,
+       "reliable_fraction": 0.359,
+       "noise_floor_fraction": 0.105,
+       "reliable_contrast_db": 2.55,
+       "footprint_edge_fraction": 0.063,
+       "elongation": 3.52,
+       "texture_ratio": 1.048,
+       "tier": "UNSUPPORTED",
+       "reasons": [
+        "MOSTLY_NOISE_LIMITED"
+       ],
+       "wind_context": [],
+       "min_distance_m": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "main_pass_mpog_2023",
+   "C2": "FAIL: no Sentinel-1 acquisition within 12 h (2023-11-15T21Z to 2023-11-17T08Z)",
+   "decision": "not selected"
+  },
+  {
+   "id": "high_island_536_2023",
+   "C2": "PASS: S1A_IW_GRDH_1SDV_20230712T001833_20230712T001858_049383_05F03B, 2023-07-12 00:18 UTC",
+   "C3": "PASS (MarineCadastre covers 2023)",
+   "C4": "PASS (ERA5 and CMEMS fetched, 0.9 MB)",
+   "C5": "PASS: scene SUITABLE (97% of blocks), within 5 km SUITABLE (median margin 7.3 dB); ERA5 wind 5.9 m/s (context)",
+   "C6": "PASS: SUPPORTED candidate 140 m from the documented location (1.16 km2, reliable 74%, reliable contrast 2.7 dB, no footprint-edge influence); default variant gave a SUPPORTED 8.5 km2 candidate 112 m away",
+   "C7": "PARTIAL: SAR and forcing within budget; AIS needs two daily archives (about 820 MB), over the remaining budget",
+   "decision": "selected for owner review; case prepared without AIS",
+   "case": "docs/evaluation/real_hi20230712/case.json",
+   "screening_detail": {
+    "location_pixel": [
+     1201,
+     1191
+    ],
+    "location_inside_window": true,
+    "valid_fraction": 0.743,
+    "scene_suitability": "SUITABLE",
+    "scene_fractions": {
+     "INSUFFICIENT": 0.0187,
+     "LIMITED": 0.0093,
+     "SUITABLE": 0.972
+    },
+    "within_5km_suitability": "SUITABLE",
+    "within_5km_fractions": {
+     "INSUFFICIENT": 0.0625,
+     "LIMITED": 0.0,
+     "SUITABLE": 0.9375
+    },
+    "within_5km_margin_p10_50_90": [
+     6.69,
+     7.31,
+     7.43
+    ],
+    "within_5km_sensitivity": {
+     "-1 dB": {
+      "INSUFFICIENT": 0.0625,
+      "LIMITED": 0.0,
+      "SUITABLE": 0.9375
+     },
+     "+1 dB": {
+      "INSUFFICIENT": 0.0625,
+      "LIMITED": 0.1875,
+      "SUITABLE": 0.75
+     }
+    },
+    "candidates": 1,
+    "tiers": {
+     "SUPPORTED": 1
+    },
+    "candidates_within_2km": [
+     {
+      "rank": 1,
+      "area_km2": 8.502,
+      "reliable_fraction": 0.515,
+      "noise_floor_fraction": 0.058,
+      "reliable_contrast_db": 2.28,
+      "footprint_edge_fraction": 0.0,
+      "elongation": 2.17,
+      "texture_ratio": 0.88,
+      "tier": "SUPPORTED",
+      "reasons": [],
+      "wind_context": [],
+      "min_distance_m": 112
+     }
+    ],
+    "selected_variant": {
+     "candidates": 2,
+     "tiers": {
+      "UNSUPPORTED": 1,
+      "SUPPORTED": 1
+     },
+     "candidates_within_2km": [
+      {
+       "rank": 2,
+       "area_km2": 1.163,
+       "reliable_fraction": 0.738,
+       "noise_floor_fraction": 0.024,
+       "reliable_contrast_db": 2.7,
+       "footprint_edge_fraction": 0.0,
+       "elongation": 2.25,
+       "texture_ratio": 1.004,
+       "tier": "SUPPORTED",
+       "reasons": [],
+       "wind_context": [],
+       "min_distance_m": 140
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "download_mb": "at most 238 MB measured at the network interface for both SAR scenes (including concurrent GulfOilSAR re-processing) plus 0.9 MB forcing"
+}

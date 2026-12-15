@@ -1,0 +1,217 @@
+{
+ "case_id": "373df3a1-b954-4ee3-89a1-1b470a2842f5",
+ "observation_time": "2023-07-12T00:18:45Z",
+ "data_mode": "real",
+ "documentation": "https://incidentnews.noaa.gov/incident/10632",
+ "sar_asset": "27391dba-1936-4236-b56f-253f0ca9aba6",
+ "sar_product": "S1A_IW_GRDH_1SDV_20230712T001833_20230712T001858_049383_05F03B",
+ "sar_sha256": "6ed7cf5f37025c65652247637b0a9126e21c4608a55f642c3c01db7757591326",
+ "forcing_asset": "673401c7-2933-436b-aa2e-7296c728b410",
+ "forcing_inputs": {
+  "era5_u10_v10.nc": {
+   "product": "ERA5 hourly single levels (10.24381/cds.adbb2d47), CC-BY 4.0",
+   "request": {
+    "product_type": [
+     "reanalysis"
+    ],
+    "variable": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind"
+    ],
+    "year": [
+     "2023"
+    ],
+    "month": [
+     "07"
+    ],
+    "day": [
+     "10",
+     "11",
+     "12"
+    ],
+    "time": [
+     "00:00",
+     "01:00",
+     "02:00",
+     "03:00",
+     "04:00",
+     "05:00",
+     "06:00",
+     "07:00",
+     "08:00",
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00",
+     "18:00",
+     "19:00",
+     "20:00",
+     "21:00",
+     "22:00",
+     "23:00"
+    ],
+    "area": [
+     29.5,
+     -96.0,
+     26.5,
+     -93.0
+    ],
+    "data_format": "netcdf",
+    "download_format": "unarchived"
+   },
+   "bytes": 90579,
+   "sha256": "676c93ae74558cf1d2f2b9486d09dbed57afec279d30a3e4c2fd2e3adc2f8e73",
+   "retrieved_at": "2026-12-15T11:29:11.610649+00:00",
+   "data_mode": "real"
+  },
+  "cmems_uo_vo.nc": {
+   "product": "Copernicus Marine GLOBAL_ANALYSISFORECAST_PHY_001_024",
+   "request": {
+    "dataset_id": "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m",
+    "dataset_version": "202406",
+    "variables": [
+     "uo",
+     "vo"
+    ],
+    "minimum_longitude": -96.0,
+    "maximum_longitude": -93.0,
+    "minimum_latitude": 26.5,
+    "maximum_latitude": 29.5,
+    "minimum_depth": 0.0,
+    "maximum_depth": 1.0,
+    "start_datetime": "2023-07-10T00:00:00",
+    "end_datetime": "2023-07-12T23:00:00"
+   },
+   "bytes": 814740,
+   "sha256": "fa74c02e652d4da74eb7316a64c9f9db4ea3fb024a6181d914687e604187651a",
+   "retrieved_at": "2026-12-15T11:29:42.099627+00:00",
+   "data_mode": "real"
+  }
+ },
+ "detections": {
+  "classical": {
+   "id": "97f99fa7bd543f5779f1ae5cfe836d30",
+   "state": "SUCCEEDED",
+   "method_id": "atlas-sar/dark-region-1",
+   "candidates": 1,
+   "error": null
+  },
+  "classical_x1": {
+   "id": "835d5f6131a3439bd8b7360768559383",
+   "state": "SUCCEEDED",
+   "method_id": "atlas-sar/dark-region-x1",
+   "candidates": 2,
+   "error": null
+  },
+  "physics": {
+   "id": "0305f193628fa9438e88350418b9a49e",
+   "state": "SUCCEEDED",
+   "method_id": "atlas-sar/physics-1",
+   "candidates": 2,
+   "error": null,
+   "tiers": [
+    "SUPPORTED",
+    "SUPPORTED"
+   ],
+   "suitability": "NOT_ASSESSED"
+  }
+ },
+ "ais": {
+  "provider": "NOAA MarineCadastre.gov AIS",
+  "licence": "MarineCadastre.gov AIS (BOEM and NOAA Office for Coastal Management); US Government work, public domain",
+  "sources": [
+   {
+    "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_07_11.zip",
+    "bytes": 383777328,
+    "sha256": "8b95516f32801fb387709957c746a89b48bf1841f3939bf0260fa97e830741fa",
+    "last_modified": "Wed, 15 Nov 2023 13:33:25 GMT",
+    "member": "AIS_2023_07_11.csv",
+    "member_bytes": 1046450764,
+    "rows": 9793980
+   },
+   {
+    "url": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_07_12.zip",
+    "bytes": 390194268,
+    "sha256": "c6c987a5295b0473224d2cb5525d2900781fb4ce7719ec8f78ff5acb1cc139c3",
+    "last_modified": "Wed, 15 Nov 2023 13:34:15 GMT",
+    "member": "AIS_2023_07_12.csv",
+    "member_bytes": 1064022750,
+    "rows": 9962704
+   }
+  ],
+  "box": {
+   "min_lon": -96.0,
+   "min_lat": 26.5,
+   "max_lon": -93.0,
+   "max_lat": 29.5
+  },
+  "window": [
+   null,
+   null
+  ],
+  "rows": 184216,
+  "filter": "MarineCadastre rows inside the box and time window, unchanged; normalized by scripts/normalize_provider_data.py"
+ },
+ "slick": {
+  "slick_id": "f4b6ffdf-b4c6-424c-8445-3cd83103f881",
+  "review_status": "accepted (by the owner, after preparation)",
+  "from": "physics detection 0305f193 candidate #2 (automatic; IoU 0.99 with the noise-aware SUPPORTED candidate)",
+  "note": "pending when prepared; accepted by the owner"
+ },
+ "api_note": "uploaded rasters carry no NESZ band, so the API physics run reports reliability as not assessed; the noise-aware screening is in docs/evaluation/sar_physics/real_hi20230712/",
+ "ais_assets": [
+  {
+   "id": "dd565468-5310-4a51-9e1e-3c8668868eac",
+   "sha256": "9c04b621d21fa62c9ac0ffc1bc3deaad634153c6911d42099c8eca7ec3c4746b",
+   "bytes": 17299260,
+   "rows": 184216
+  }
+ ],
+ "preflight": {
+  "slick_review_status": "pending",
+  "passed": true,
+  "config_hash": "408188566129775d9be5ef1b9bd750feef7df4949bbd9bdb824e11a4850ce023",
+  "window_start": "2023-07-11T12:18:45Z",
+  "window_end": "2023-07-12T00:18:45Z",
+  "max_current_ms": 0.9331103617405425,
+  "max_wind_ms": 9.83756567536879,
+  "drift_distance_m": 75637.88888258401,
+  "buffer_m": 89562.41866609931,
+  "required_domain": {
+   "min_lon": -95.34778771073302,
+   "min_lat": 27.228518456436568,
+   "max_lon": -93.50379292822616,
+   "max_lat": 28.86061585396727
+  },
+  "covered_domain": {
+   "min_lon": -96.0,
+   "min_lat": 26.5,
+   "max_lon": -93.0,
+   "max_lat": 29.5
+  }
+ },
+ "readiness": {
+  "observation_accepted": true,
+  "environmental_data": true,
+  "ais_reports": true,
+  "coverage_checked": true
+ },
+ "investigation": {
+  "run_id": "c72cbe24-2688-44cf-b7de-a1088c2bbebd",
+  "state": "SUCCEEDED",
+  "decision": "UNKNOWN_SOURCE",
+  "reason_codes": [
+   "INSUFFICIENT_EVIDENCE"
+  ],
+  "vessels_assessed": 96,
+  "forward_tested": 4,
+  "evidence_files_verified": 18,
+  "code_commit": "92480c05b8accfcf11a91867ad213c0e3ce307d1-dirty"
+ },
+ "case_title_corrected": "via PATCH /cases/{id} (audited: case_renamed)"
+}

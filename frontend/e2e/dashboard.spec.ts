@@ -13,7 +13,7 @@ const SHOTS = path.resolve(__dirname, "../../docs/screenshots");
 const file = (fixture: string, name: string) => path.join(FIXTURES, fixture, name);
 
 async function createCase(page: Page, fixture: string, title: string) {
-  await page.goto("/");
+  await page.goto("/investigations");
   await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
   await page.getByRole("button", { name: "New case" }).click();
   await page.getByLabel("Prefill from case.json (optional)").setInputFiles(file(fixture, "case.json"));
@@ -66,7 +66,10 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   // Decision, with the validation warning beside it.
   await expect(page.getByTestId("decision-state")).toHaveAttribute("data-state", "AMBIGUOUS");
   await expect(page.getByTestId("decision-panel")).toContainText("TOP_SCORES_WITHIN_MARGIN");
+  await expect(page.getByTestId("validation-section")).toContainText("Method validation: FAILED");
+  await page.getByTestId("validation-section").getByRole("button", { name: /Method validation/ }).click();
   await expect(page.getByTestId("validation").first()).toContainText("F03");
+  await expect(page.getByTestId("decision-summary")).toContainText("What ATLAS did");
   // The development forcing ends under 2 h after the observation: drift says so, the run stands.
   await expect(page.getByTestId("forecast")).toContainText("Unavailable: forcing covers");
 
@@ -92,7 +95,7 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await page.getByRole("button", { name: "Pause" }).click();
 
   // Candidate selection and forward hypotheses.
-  await page.getByRole("tab", { name: "Candidates" }).click();
+  await page.getByRole("tab", { name: "Vessels" }).click();
   const rows = page.getByTestId("candidate-row");
   await expect(rows).toHaveCount(10);
   await rows.nth(1).click();
@@ -109,10 +112,10 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await expect(excluded.locator("td").nth(3)).toHaveText("—");
 
   // A layer can be hidden.
-  await page.getByRole("checkbox", { name: "Origin density" }).uncheck();
-  await page.getByRole("checkbox", { name: "Origin density" }).check();
+  await page.getByRole("checkbox", { name: "Possible origin (density)" }).uncheck();
+  await page.getByRole("checkbox", { name: "Possible origin (density)" }).check();
 
-  await page.getByRole("tab", { name: "Evidence" }).click();
+  await page.getByRole("tab", { name: "Report" }).click();
   await expect(page.getByTestId("provenance")).toContainText("atlas-synthetic");
   await expect(page.getByTestId("artifacts")).toContainText("summary.json");
   await expect(page.getByTestId("run-record")).toContainText("atlas-v3/config-1.2/rules-c18");
@@ -131,16 +134,16 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   // Screenshots of the real results at the target desktop size.
   await page.setViewportSize({ width: 2560, height: 1440 });
   await page.getByRole("button", { name: "Fit to case" }).click();
-  await page.getByRole("tab", { name: "Decision" }).click();
+  await page.getByRole("tab", { name: "Result" }).click();
   await page.waitForTimeout(800); // map repaint
   await page.screenshot({ path: path.join(SHOTS, "dashboard-decision.png") });
-  await page.getByRole("tab", { name: "Candidates" }).click();
+  await page.getByRole("tab", { name: "Vessels" }).click();
   await rows.first().click();
   await expect(page.getByTestId("hypothesis-row").first()).toBeVisible();
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-candidates.png") });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.getByRole("tab", { name: "Evidence" }).click();
+  await page.getByRole("tab", { name: "Report" }).click();
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-evidence-1440x900.png") });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -243,7 +246,7 @@ test("shows forward drift only when the forcing covers it, apart from the origin
   await page.keyboard.press("End");
   await expect(bar).toContainText("+12 h · 01:40 UTC");
   await expect(page.getByTestId("timeline-time")).toHaveText(origin!);
-  await expect(page.getByRole("checkbox", { name: "Forward drift (simulation)" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Possible future movement (simulation)" })).toBeChecked();
   await page.screenshot({ path: path.join(SHOTS, "dashboard-forward-drift-1440x900.png") });
 });
 
@@ -256,7 +259,7 @@ const REAL_SCENE = path.resolve(
 async function realSarCase(page: Page, title: string, raster: string,
   recordPath = REAL.replace(/\.tif$/, ".json")) {
   const record = JSON.parse(readFileSync(recordPath, "utf8"));
-  await page.goto("/");
+  await page.goto("/investigations");
   await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
   await page.getByRole("button", { name: "New case" }).click();
   await page.getByLabel("Title").fill(title);
@@ -273,14 +276,16 @@ async function realSarCase(page: Page, title: string, raster: string,
   await expect(page.getByTestId("asset-sar_geotiff")).toContainText("1 stored");
 }
 
-async function runDetector(page: Page, detector: "classical" | "pretrained", seconds: number) {
+async function runDetector(page: Page, detector: "classical" | "pretrained" | "physics", seconds: number) {
   const panel = page.getByTestId("detection-panel");
-  await panel.getByRole("radio", { name: detector === "pretrained" ? /Pretrained AI model/ : /Classical/ }).check();
+  const radio = { pretrained: /Pretrained AI model/, physics: /Physics-aware/, classical: /Classical/ }[detector];
+  await panel.getByRole("radio", { name: radio }).check();
   await panel.getByLabel("VV band").selectOption("1");
   await panel.getByLabel("VH band").selectOption("2");
   await panel.getByRole("checkbox").check();
-  const button = detector === "pretrained" ? "Run pretrained model" : "Find dark regions";
-  await panel.getByRole("button", { name: button }).click();
+  const button = { pretrained: "Run pretrained model", physics: "Find dark regions (physics-aware)",
+    classical: "Find dark regions" }[detector];
+  await panel.getByRole("button", { name: button, exact: true }).click();
   await expect(page.getByTestId("detection-result")).toBeVisible({ timeout: seconds * 1000 });
 }
 
@@ -360,7 +365,7 @@ test("annotates the real SAR raster manually and leaves acceptance to the analys
   const panel = page.getByTestId("annotation-panel");
   const map = page.getByTestId("map");
   // Manual annotation is a secondary, collapsed fallback.
-  await panel.getByRole("button", { name: /Manual annotation/ }).click();
+  await panel.getByRole("button", { name: /Draw the slick manually/ }).click();
   await expect(panel).toContainText("not an AI detection");
   await expect(map).toHaveAttribute("data-sar-image", "shown");
   await panel.getByLabel("Display band").selectOption({ label: "VH" });
@@ -424,7 +429,7 @@ test("shows the full real scene in the annotation viewer", async ({ page }) => {
   test.skip(!existsSync(REAL_SCENE), "run scripts/fetch_sentinel1_grd_window.py first");
   await realSarCase(page, "Real Sentinel-1 MC20 in the annotation viewer", REAL_SCENE);
   const panel = page.getByTestId("annotation-panel");
-  await panel.getByRole("button", { name: /Manual annotation/ }).click();
+  await panel.getByRole("button", { name: /Draw the slick manually/ }).click();
   await panel.getByLabel("Speckle reduction").selectOption("3");
   await expect(page.getByTestId("map")).toHaveAttribute("data-sar-image", "shown");
   await page.getByRole("button", { name: "Fit to case" }).click();
@@ -440,7 +445,7 @@ const useBasemap = async (page: Page, name = "dark") => {
 };
 
 test("showcase: workflow screenshots on a geographical basemap", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/investigations");
   await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
   await useBasemap(page);
   await expect(page.getByTestId("workflow")).toBeVisible();
@@ -459,17 +464,99 @@ test("showcase: workflow screenshots on a geographical basemap", async ({ page }
   await page.getByRole("button", { name: "Fit to case" }).click();
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(SHOTS, "final-05-historical-origin-map.png") });
-  await page.getByRole("tab", { name: "Candidates" }).click();
+  await page.getByRole("tab", { name: "Vessels" }).click();
   await page.getByTestId("candidate-row").first().click();
+  await expect(page.getByTestId("vessel-context")).toContainText("Why this vessel was considered");
+  await expect(page.getByTestId("vessel-context")).toContainText("Not evidence of a discharge");
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(SHOTS, "final-06-candidate-results.png") });
-  await page.getByRole("tab", { name: "Evidence" }).click();
+  await page.getByRole("tab", { name: "Report" }).click();
   await page.getByRole("button", { name: "Check integrity" }).click();
   await expect(page.getByTestId("integrity")).toContainText("VERIFIED");
   await page.screenshot({ path: path.join(SHOTS, "final-07-evidence-export.png") });
   await page.getByTestId("validation-banner").click();
   await expect(page.getByTestId("validation-details")).toContainText("PARTIAL");
   await page.screenshot({ path: path.join(SHOTS, "final-09-validation-details.png") });
+
+  await page.goto("/");
+  await page.getByTestId("group-synthetic").click();
+  await expect(page.getByTestId("overview-cases")).toContainText("Showcase synthetic investigation");
+  await expect(page.getByTestId("status-backend")).toHaveAttribute("data-state", "ok");
+  await page.screenshot({ path: path.join(SHOTS, "final-00-overview.png") });
+  await page.goto("/reports");
+  await expect(page.getByTestId("reports-table")).toContainText("Download PDF");
+  await page.screenshot({ path: path.join(SHOTS, "final-08-reports.png") });
+});
+
+test("operator mode explains a completed investigation without technical scores", async ({ page }) => {
+  await createCase(page, SHORTLISTING, "Operator acceptance investigation");
+  await uploadInputs(page, SHORTLISTING);
+  await page.getByRole("button", { name: "Start investigation" }).click();
+  await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
+
+  await page.goto("/investigation");
+  await page.getByTestId("case-picker").selectOption({ label: "Operator acceptance investigation" });
+  await expect(page.getByTestId("readiness-panel")).toContainText("Investigation complete");
+  await expect(page.getByTestId("decision-plain")).toBeVisible();
+  await expect(page.getByTestId("decision-summary")).toContainText("What ATLAS did");
+  await expect(page.getByTestId("summary-tab")).toContainText("How certain is this?");
+  const jargon = page.getByText(/\b(R0|L \(peak fit\)|random seed|native cadence)\b/i);
+  await expect(jargon).toHaveCount(0);
+  await page.screenshot({ path: path.join(SHOTS, "operator-investigation-summary.png") });
+
+  await page.getByRole("tab", { name: "Possible origin" }).click();
+  await expect(page.getByTestId("origin-time")).toBeVisible();
+  // The playback controls stay on screen and work.
+  const play = page.getByRole("button", { name: "Play backwards" });
+  const viewport = page.viewportSize()!;
+  const box = (await play.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+  await play.click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await page.getByRole("button", { name: "Pause" }).click();
+  const slider = page.getByRole("slider", { name: "Time before the observation" });
+  await slider.fill("0");
+  await expect(page.getByTestId("origin-time")).not.toHaveText("at the observation");
+  await page.getByRole("tab", { name: "Vessel evidence" }).click();
+  await expect(page.getByTestId("vessel-story")).toContainText("Passing the possible origin at the right time is context");
+  await expect(page.getByTestId("vessels-tab")).toContainText("No vessel is labelled responsible");
+  await expect(jargon).toHaveCount(0);
+  await page.getByTestId("show-all-vessels").click();
+  await page.getByRole("tab", { name: "Possible movement" }).click();
+  // The development forcing ends soon after the observation: the page must say so, not extrapolate.
+  await expect(page.getByTestId("movement-tab")).toContainText(/does not extrapolate|not a validated operational forecast/);
+
+  await page.goto("/reports");
+  const row = page.getByTestId("report-row").filter({ hasText: "Operator acceptance investigation" });
+  await row.getByTestId("check-integrity").click();
+  await expect(row.getByTestId("integrity-result")).toContainText("Verified");
+  const [download] = await Promise.all([page.waitForEvent("download"), row.getByTestId("download-report").click()]);
+  expect(download.suggestedFilename()).toBe("report.pdf");
+  const pdf = readFileSync(await download.path());
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+  expect(pdf.length).toBeGreaterThan(100_000);
+  const [evidence] = await Promise.all([page.waitForEvent("download"), row.getByTestId("download-evidence").click()]);
+  expect(evidence.suggestedFilename()).toBe("evidence_package.zip");
+  await expect(row.getByTestId("presentation-report")).toHaveCount(0); // none was generated for this run
+  await page.goto("/");
+  await page.getByTestId("group-synthetic").click();
+  await expect(page.getByTestId("overview-cases")).toContainText("Operator acceptance investigation");
+  // Category, selected summary and list agree after every switch.
+  await expect(page.getByTestId("overview-selected")).toContainText("Synthetic demo");
+  const rows = page.getByTestId("overview-case");
+  await rows.filter({ hasText: "Operator acceptance investigation" }).click();
+  await expect(page.getByTestId("overview-selected")).toContainText("Operator acceptance investigation");
+  await expect(page.getByTestId("overview-decision")).toBeVisible();
+  for (const group of ["real_incident", "real_benchmark"] as const) {
+    await page.getByTestId(`group-${group}`).click();
+    const selected = page.getByTestId("overview-selected");
+    if (await rows.count()) {
+      await expect(selected).toContainText(group === "real_incident" ? "Real observation" : "Detection benchmark");
+      await expect(selected).not.toContainText("Synthetic");
+    }
+  }
+  // A detection-only benchmark has no vessel or ocean data, so it is never "Ready to investigate".
+  await expect(page.getByTestId("overview-cases")).not.toContainText("Ready to investigate");
 });
 
 test("showcase: automatic detection on the real Florida scene", async ({ page }) => {
@@ -478,7 +565,8 @@ test("showcase: automatic detection on the real Florida scene", async ({ page })
   await realSarCase(page, "Showcase REAL Sentinel-1 off Florida 2024-08-16", FL_SCENE,
     FL_SCENE.replace("sigma0_vv_vh_db.tif", "provenance.json"));
   await useBasemap(page);
-  await runDetector(page, "pretrained", 300);
+  await runDetector(page, "physics", 300);
+  await expect(page.getByTestId("observation-quality")).toBeVisible();
   await page.getByRole("button", { name: "Fit to case" }).click();
   await page.waitForTimeout(3000);
   await page.screenshot({ path: path.join(SHOTS, "final-02-satellite-detection-real.png") });

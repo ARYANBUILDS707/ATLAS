@@ -158,3 +158,19 @@ def test_database_outage_is_a_structured_503(closed_port):
         assert response.status_code == 503
         assert response.json()["error"]["code"] == "database_unavailable"
         assert settings.postgres_password.get_secret_value() not in response.text
+
+
+def test_title_correction_is_audited_and_changes_nothing_else(client, sql):
+    body = client.post(URL, json=VALID).json()
+    renamed = client.patch(f"{URL}/{body['id']}", json={"title": "Corrected title"})
+    assert renamed.status_code == 200, renamed.text
+    assert renamed.json() == {**body, "title": "Corrected title"}
+    events = sql("SELECT event_type, details FROM audit_events WHERE case_id = :id "
+                 "ORDER BY created_at", id=body["id"])
+    assert [e[0] for e in events] == ["case_created", "case_renamed"]
+    assert events[1][1] == {"old_title": body["title"], "new_title": "Corrected title"}
+    assert client.patch(f"{URL}/{body['id']}", json={"title": " "}).status_code == 422
+    assert client.patch(f"{URL}/{body['id']}",
+                        json={"title": "x", "horizon_hours": 1}).status_code == 422
+    assert client.patch(f"{URL}/00000000-0000-0000-0000-000000000000",
+                        json={"title": "x"}).status_code == 404

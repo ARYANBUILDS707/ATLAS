@@ -1,0 +1,9 @@
+{
+ "registered": "2026-12-15, before the final training runs and before any validation score of them",
+ "candidates": ["v2_tinyunet", "v2_tinyunet_gulf", "v2_unet_effb0", "v2_unet_effb0_gulf"],
+ "inputs": "garcia_val metrics and gulf_val look-alike false-positive fraction, from scripts/sar_v2/evaluate.py",
+ "score": "garcia_val oil IoU minus gulf_val fraction of labelled look-alike pixels marked oil",
+ "tie_break": "fewer parameters",
+ "integration_gate": "the selected model is integrated as an experimental detector only if, on garcia_val, its IoU exceeds classical_x1 by at least 0.05 and its gulf_val look-alike false-positive fraction is not higher than classical_x1's",
+ "held_out": "garcia_test, gulf_test and nga_heldout are scored once, after selection.json is written; NGA-Spill held-out was used in D118 and is NOT a fresh held-out set"
+}

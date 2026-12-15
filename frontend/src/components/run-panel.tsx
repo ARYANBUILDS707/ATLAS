@@ -18,7 +18,8 @@ const COUNTERS: Record<string, string> = {
   vessels: "vessels compared", shortlisted: "vessels forward tested", candidates: "candidates",
 };
 
-export function RunPanel({ current, assets, slick, methodology, runs, runId, onSelectRun, onRunsChanged, onRefused }: {
+export function RunPanel({ current, assets, slick, methodology, runs, runId, onSelectRun, onRunsChanged, onRefused, collapsed = false }: {
+  collapsed?: boolean;
   current: Case;
   assets: Asset[];
   slick: Slick | null;
@@ -115,9 +116,16 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
         Date.parse(shown.started_at)) / 1000
     : null;
 
+  // The backend admits a run only for an accepted observation; mirror that gate here (D127).
+  const missing = [
+    ...(slick?.review_status === "accepted" ? [] : ["an accepted observation"]),
+    ...(forcings.length > 0 ? [] : ["environmental data"]),
+    ...(assets.some((a) => a.kind === "ais_csv") ? [] : ["vessel (AIS) reports"]),
+  ];
+
   return (
     <>
-      <Section title="Coverage and investigation" step={5} testid="run-panel"
+      <Section defaultOpen={!collapsed} title="Check supporting data and investigate" step={5} testid="run-panel"
         hint="Check that the environmental data cover the whole drift domain, then start the backtracking investigation.">
         <div className="space-y-2">
           <ul aria-label="Readiness" data-testid="readiness" className="grid grid-cols-2 gap-1 text-[11px]">
@@ -157,17 +165,24 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
               <summary className="cursor-pointer text-muted">
                 Scientific configuration (fixed: {methodology.methodology_id})
               </summary>
-              <pre className="mt-1 max-h-40 overflow-auto text-[10px] text-slate-400">
+              <pre className="mt-1 max-h-40 overflow-auto text-[11px] text-slate-400">
                 {JSON.stringify(methodology.config, null, 1)}
               </pre>
             </details>
           )}
           <div className="flex flex-wrap gap-2">
             <Button onClick={() => void check()} disabled={busy || !slick || !forcing}>Check coverage</Button>
-            <Button primary onClick={() => void start()} disabled={busy || !slick || !forcing}>
+            <Button primary onClick={() => void start()} disabled={busy || missing.length > 0}
+              data-testid="start-investigation">
               Start investigation
             </Button>
           </div>
+          {missing.length > 0 && (
+            <p data-testid="start-blocked-reason" className="text-[11px] text-muted">
+              Start is available once these are ready: {missing.join(", ")}. Coverage is checked
+              again automatically when the investigation starts.
+            </p>
+          )}
           {preflight && (
             <div role="status" data-testid="preflight" className="rounded border border-line px-2 py-1 text-xs">
               <p className={preflight.passed ? "text-emerald-300" : "text-red-300"}>

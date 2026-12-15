@@ -140,7 +140,7 @@ export function AnnotationPanel({ current, assets, annotation, onAnnotation, onI
   const ready = annotation.closed && count >= 3;
 
   return (
-    <Section title="Manual annotation (fallback)" step={6} defaultOpen={false} testid="annotation-panel"
+    <Section title="Draw the slick manually (fallback)" step={6} defaultOpen={false} testid="annotation-panel"
       hint="Use only when automatic detection cannot delineate a visible slick. A drawn outline is recorded as manual, never as a detection, and still needs your acceptance.">
       <div className="space-y-2 text-xs">
         <p className="text-amber-300">

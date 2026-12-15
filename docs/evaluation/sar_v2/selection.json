@@ -1,0 +1,43 @@
+{
+ "frozen": "2026-12-15, from garcia_val.json and gulf_val.json only, before any held-out run",
+ "rule": "selection_rule.json",
+ "validation_scores": {
+  "v2_tinyunet": 0.3015,
+  "v2_unet_effb0": 0.405,
+  "v2_tinyunet_gulf": 0.3885,
+  "v2_unet_effb0_gulf": 0.2403,
+  "classical_x1_reference": 0.6689
+ },
+ "selected_v2": "v2_unet_effb0",
+ "integration_gate": {
+  "iou_margin_over_classical_x1": {
+   "required": 0.05,
+   "observed": 0.0441,
+   "pass": false
+  },
+  "lookalike_fp_fraction_not_above_classical_x1": {
+   "classical_x1": 0.0196,
+   "observed": 0.3276,
+   "pass": false
+  },
+  "result": "FAIL: not integrated into ATLAS; classical stays the default"
+ },
+ "evaluate_on_heldout": [
+  "classical",
+  "classical_x1",
+  "tidetrace",
+  "v2_unet_effb0"
+ ],
+ "correction_after_heldout": {
+  "found": "dual-polarization detectors were scored on look-alike pixels where their noise-removed VH was invalid (52-55% of look-alike pixels), understating their false alarms",
+  "fix": "evaluate.py --support=common scores only pixels where every band is valid; VV-only classical runs added as supplements; superseded files kept as *_SUPERSEDED_unequal_support.json",
+  "validation_scores_common_support": {
+   "v2_tinyunet": 0.294,
+   "v2_unet_effb0": 0.398,
+   "v2_tinyunet_gulf": 0.383,
+   "v2_unet_effb0_gulf": 0.203,
+   "classical_x1_reference": 0.648
+  },
+  "effect": "same selected model; gate still FAIL on both criteria; no model or threshold changed"
+ }
+}

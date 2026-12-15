@@ -1,0 +1,8 @@
+{
+ "frozen": "2026-12-15, from selection/garcia_train_*.json and selection/gulf_val_*.json only",
+ "scores": {"s3.0_lnull": 0.2473, "s3.0_l2.0": 0.0946, "s3.0_l3.0": 0.105, "s4.0_lnull": 0.3669, "s4.0_l2.0": 0.1496, "s4.0_l3.0": 0.218},
+ "classical_x1_vv_reference": {"garcia_train_iou": 0.6587, "gulf_val_lookalike_fp": 0.3136, "score": 0.3451},
+ "selected": {"seed_db": 4.0, "line_db": null},
+ "note": "The elongated-line filter lowered the score in every combination (it grows large regions); it is kept in the code but off.",
+ "screening_order_note": "The real-case screening was first run with the default variant (seed 3 dB, line 2 dB) before this selection; it is repeated with the selected variant and both are reported."
+}

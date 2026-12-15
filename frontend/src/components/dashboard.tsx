@@ -22,7 +22,7 @@ import {
   type SarCandidate, type Sensitivity, type Slice, type SliceInfo, type Slick,
 } from "@/lib/api";
 
-const TABS = ["Decision", "Candidates", "Evidence"] as const;
+const TABS = ["Result", "Vessels", "Report"] as const;
 type Tab = (typeof TABS)[number];
 
 interface Results {
@@ -71,7 +71,7 @@ export function Dashboard() {
   const [hypothesis, setHypothesis] = useState<string | null>(null);
   const [methodology, setMethodology] = useState<Methodology | null>(null);
   const [refused, setRefused] = useState<ApiError | null>(null);
-  const [tab, setTab] = useState<Tab>("Decision");
+  const [tab, setTab] = useState<Tab>("Result");
   const [error, setError] = useState<ApiError | null>(null);
   const [candidateRegions, setCandidateRegions] = useState<SarCandidate[]>([]);
   const [sarOverlay, setSarOverlay] = useState<LayerData["overlay"]>(undefined);
@@ -84,7 +84,12 @@ export function Dashboard() {
   const fail = useCallback((problem: unknown) => setError(problem as ApiError), []);
 
   useEffect(() => {
-    api.cases().then((r) => setCases(r.items)).catch(fail);
+    api.cases().then((r) => {
+      setCases(r.items);
+      // Opened from Overview or Reports: /investigations?case=<id>
+      const wanted = new URLSearchParams(window.location.search).get("case");
+      if (wanted && r.items.some((c) => c.id === wanted)) setCaseId(wanted);
+    }).catch(fail);
     api.methodology().then(setMethodology).catch(fail);
   }, [fail]);
 
@@ -249,16 +254,30 @@ export function Dashboard() {
 
   const has = (kind: string) => assets.some((a) => a.kind === kind);
   const steps = [
-    { label: "Case", done: !!current },
-    { label: "Upload data", done: has("ais_csv") && has("forcing_nc") && (has("sar_geotiff") || !!slick) },
-    { label: "Detect", done: !!sarOverlay || candidateRegions.length > 0 || !!slick },
+    { label: "Choose investigation", done: !!current },
+    { label: "Add data", done: has("ais_csv") && has("forcing_nc") && (has("sar_geotiff") || !!slick) },
+    { label: "Detect possible oil spills", done: !!sarOverlay || candidateRegions.length > 0 || !!slick },
     { label: "Inspect candidates", done: pickedCandidate !== null || !!slick },
     { label: "Review observation", done: slick?.review_status === "accepted" },
-    { label: "Validate coverage", done: runs.length > 0 || !!refused },
-    { label: "Investigate", done: runs.some((r) => r.job.state === "SUCCEEDED") },
+    { label: "Check supporting data", done: runs.length > 0 || !!refused },
+    { label: "Trace origin and test vessels", done: runs.some((r) => r.job.state === "SUCCEEDED") },
     { label: "Explore results", done: !!results },
-    { label: "Export evidence", done: !!results && tab === "Evidence" },
+    { label: "Export report", done: !!results && tab === "Report" },
   ];
+
+  const investigated = runs.some((r) => r.job.state === "SUCCEEDED");
+  const next = steps.find((st) => !st.done);
+  const NEXT_HINT: Record<string, string> = {
+    "Choose investigation": "Pick a saved investigation or create a new one.",
+    "Add data": "Upload the satellite image, vessel (AIS) reports and wind/current data.",
+    "Detect possible oil spills": "Run a detector on the satellite image.",
+    "Inspect candidates": "Select a detected region on the map or in the list.",
+    "Review observation": "Send a candidate to review, then accept or reject it. ATLAS never accepts on its own.",
+    "Check supporting data": "Check that wind and current data cover the drift area.",
+    "Trace origin and test vessels": "Start the investigation.",
+    "Explore results": "Open the result: possible origin, vessels checked and the decision.",
+    "Export report": "Open the Report tab to download the PDF and evidence package.",
+  };
 
   return (
     <div className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col">
@@ -271,6 +290,13 @@ export function Dashboard() {
             <button type="button" className="mt-1 text-xs underline" onClick={() => setError(null)}>Dismiss</button>
           </div>
         )}
+        {next && (
+          <div data-testid="next-step" className="m-3 rounded-md border border-cyan-700/70 bg-cyan-950/30 px-3 py-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-cyan-300">Next step</p>
+            <p className="text-sm text-slate-100">{next.label}</p>
+            <p className="text-xs text-slate-400">{NEXT_HINT[next.label]}</p>
+          </div>
+        )}
         <CasePanel cases={cases} selected={current} onSelect={selectCase}
           onCreated={(created) => {
             setCases((all) => [created, ...all]);
@@ -278,11 +304,11 @@ export function Dashboard() {
           }} />
         {current && (
           <>
-            <IntakePanel key={`i-${current.id}`} current={current} assets={assets} onChanged={reloadInputs} />
-            <DetectionPanel key={`d-${current.id}`} current={current} assets={assets}
+            <IntakePanel key={`i-${current.id}-${investigated}`} collapsed={investigated} current={current} assets={assets} onChanged={reloadInputs} />
+            <DetectionPanel key={`d-${current.id}-${investigated}`} collapsed={investigated} current={current} assets={assets}
               onCandidates={setCandidateRegions} onOverlay={setSarOverlay} onSent={reloadInputs}
               selected={pickedCandidate} onSelect={setPickedCandidate} />
-            <ObservationPanel key={`o-${current.id}`} current={current} slick={slick} onChanged={reloadInputs} />
+            <ObservationPanel key={`o-${current.id}-${investigated}`} collapsed={investigated} current={current} slick={slick} onChanged={reloadInputs} />
             <RunPanel key={`r-${current.id}`} current={current} assets={assets} slick={slick}
               methodology={methodology} runs={runs} runId={runId} onSelectRun={setRunId}
               onRunsChanged={reloadRuns} onRefused={setRefused} />
@@ -293,7 +319,7 @@ export function Dashboard() {
         )}
       </aside>
 
-      <div className="flex min-h-[560px] min-w-0 flex-col lg:min-h-0">
+      <div className="flex min-h-[560px] min-w-0 flex-col lg:min-h-0 lg:overflow-y-auto">
         <MapView data={layers} fitKey={`${caseId}-${slick?.id ?? ""}`} onPickVessel={selectVessel}
           onPickCandidate={setPickedCandidate} drawing={drawing} />
         {slice && (slice.quality !== "normal" || unavailable) && (
@@ -321,15 +347,17 @@ export function Dashboard() {
           ))}
         </div>
         <div role="tabpanel" aria-label={tab} className="lg:overflow-y-auto">
-          {tab === "Decision" && (
-            <DecisionPanel detail={results?.decision ?? null} sensitivity={results?.sensitivity ?? null} refused={refused} />
+          {tab === "Result" && (
+            <DecisionPanel detail={results?.decision ?? null} sensitivity={results?.sensitivity ?? null} refused={refused}
+              counts={results ? { assessed: results.candidates.length,
+                tested: results.candidates.filter((c) => c.final_score !== null).length } : null} />
           )}
-          {tab === "Candidates" && (
-            <CandidatesPanel candidates={results?.candidates ?? null} selected={candidate} detail={detail}
+          {tab === "Vessels" && (
+            <CandidatesPanel runId={runId} candidates={results?.candidates ?? null} selected={candidate} detail={detail}
               hypotheses={hypotheses} shownHypothesis={shown ? hypothesisKey(shown) : null} time={time}
               onSelect={selectVessel} onHypothesis={setHypothesis} onTime={setChosenTime} />
           )}
-          {tab === "Evidence" && <EvidencePanel assets={assets} run={results?.run ?? null} />}
+          {tab === "Report" && <EvidencePanel assets={assets} run={results?.run ?? null} />}
         </div>
       </aside>
     </div>

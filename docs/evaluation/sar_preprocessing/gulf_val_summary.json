@@ -1,0 +1,132 @@
+{
+ "windows": 12,
+ "split": "GulfOilSAR validation (development data, previously inspected)",
+ "mean_vv_internal_no_data": {
+  "A": 0.0,
+  "B": 0.04264,
+  "C": 0.0
+ },
+ "by_detector_variant": {
+  "classical|A": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 9625,
+   "flagged_km2": 6.709,
+   "flagged_on_vv_noise_floor_km2": 0.544,
+   "flagged_on_vv_low_snr_km2": 2.247,
+   "candidates": 6,
+   "lookalike_fp_fraction": 0.022,
+   "share_of_flags_on_noise_limited_vv": 0.416
+  },
+  "classical_x1|A": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 137225,
+   "flagged_km2": 77.405,
+   "flagged_on_vv_noise_floor_km2": 9.441,
+   "flagged_on_vv_low_snr_km2": 25.21,
+   "candidates": 22,
+   "lookalike_fp_fraction": 0.3136,
+   "share_of_flags_on_noise_limited_vv": 0.448
+  },
+  "tidetrace|A": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 42475,
+   "flagged_km2": 97.18,
+   "flagged_on_vv_noise_floor_km2": 15.046,
+   "flagged_on_vv_low_snr_km2": 34.137,
+   "candidates": 40,
+   "lookalike_fp_fraction": 0.0971,
+   "share_of_flags_on_noise_limited_vv": 0.506
+  },
+  "v2_unet_effb0|A": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 74192,
+   "flagged_km2": 23.992,
+   "flagged_on_vv_noise_floor_km2": 3.092,
+   "flagged_on_vv_low_snr_km2": 7.65,
+   "candidates": 18,
+   "lookalike_fp_fraction": 0.1695,
+   "share_of_flags_on_noise_limited_vv": 0.448
+  },
+  "classical|B": {
+   "windows": 12,
+   "lookalike_px": 381414,
+   "lookalike_marked_oil_px": 9750,
+   "flagged_km2": 7.702,
+   "flagged_on_vv_noise_floor_km2": 0.0,
+   "flagged_on_vv_low_snr_km2": 2.525,
+   "candidates": 9,
+   "lookalike_fp_fraction": 0.0256,
+   "share_of_flags_on_noise_limited_vv": 0.328
+  },
+  "classical_x1|B": {
+   "windows": 12,
+   "lookalike_px": 381414,
+   "lookalike_marked_oil_px": 17426,
+   "flagged_km2": 11.593,
+   "flagged_on_vv_noise_floor_km2": 0.0,
+   "flagged_on_vv_low_snr_km2": 2.025,
+   "candidates": 22,
+   "lookalike_fp_fraction": 0.0457,
+   "share_of_flags_on_noise_limited_vv": 0.175
+  },
+  "v2_unet_effb0|B": {
+   "windows": 12,
+   "lookalike_px": 381414,
+   "lookalike_marked_oil_px": 122537,
+   "flagged_km2": 44.42,
+   "flagged_on_vv_noise_floor_km2": 0.0,
+   "flagged_on_vv_low_snr_km2": 16.43,
+   "candidates": 21,
+   "lookalike_fp_fraction": 0.3213,
+   "share_of_flags_on_noise_limited_vv": 0.37
+  },
+  "classical|C": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 77505,
+   "flagged_km2": 20.304,
+   "flagged_on_vv_noise_floor_km2": 5.036,
+   "flagged_on_vv_low_snr_km2": 8.658,
+   "candidates": 24,
+   "lookalike_fp_fraction": 0.1771,
+   "share_of_flags_on_noise_limited_vv": 0.674
+  },
+  "classical_x1|C": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 195471,
+   "flagged_km2": 133.101,
+   "flagged_on_vv_noise_floor_km2": 28.837,
+   "flagged_on_vv_low_snr_km2": 50.751,
+   "candidates": 75,
+   "lookalike_fp_fraction": 0.4467,
+   "share_of_flags_on_noise_limited_vv": 0.598
+  },
+  "tidetrace|C": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 171440,
+   "flagged_km2": 402.526,
+   "flagged_on_vv_noise_floor_km2": 17.918,
+   "flagged_on_vv_low_snr_km2": 68.566,
+   "candidates": 36,
+   "lookalike_fp_fraction": 0.3918,
+   "share_of_flags_on_noise_limited_vv": 0.215
+  },
+  "v2_unet_effb0|C": {
+   "windows": 12,
+   "lookalike_px": 437615,
+   "lookalike_marked_oil_px": 225574,
+   "flagged_km2": 135.291,
+   "flagged_on_vv_noise_floor_km2": 34.519,
+   "flagged_on_vv_low_snr_km2": 58.855,
+   "candidates": 59,
+   "lookalike_fp_fraction": 0.5155,
+   "share_of_flags_on_noise_limited_vv": 0.69
+  }
+ }
+}

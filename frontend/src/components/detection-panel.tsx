@@ -16,18 +16,37 @@ const LABEL: Record<DetectorKind, string> = {
   classical: "Classical dark-region extractor (default)",
   classical_x1: "Multi-scale dark-region extractor (experimental)",
   pretrained: "Pretrained AI model (experimental)",
+  physics: "Physics-aware dark-region extractor (experimental)",
 };
 const TITLE: Record<DetectorKind, string> = {
   classical: "Classical dark-region extractor",
   classical_x1: "Multi-scale dark-region extractor",
   pretrained: "Pretrained AI model",
+  physics: "Physics-aware dark-region extractor",
 };
 const BLURB: Record<DetectorKind, string> = {
   classical: "Local backscatter contrast on VV. Deterministic and fast.",
   classical_x1: "Multi-scale contrast with hysteresis. Higher overlap on labelled held-out tiles, more false positives in low wind.",
   pretrained: "TideTrace U-Net++ on VV + VH. Binary oil / not oil; edge artefacts near no-data.",
+  physics: "Robust local contrast on noise-retained VV with candidate quality tiers and observation suitability. Heuristic, not probabilities.",
 };
-const ORDER: DetectorKind[] = ["classical", "classical_x1", "pretrained"];
+type Quality = { rank: number; tier: string; reasons: string[]; reliable_fraction: number | null };
+
+/** Plain-language evidence description of a physics-1 quality tier (D126/D127). Not a classifier. */
+function evidenceLabel(q: Quality | undefined): { text: string; tone: string; title: string } | null {
+  if (!q) return null;
+  const why = q.reasons.length ? q.reasons.join(", ").replaceAll("_", " ").toLowerCase() : "no concern flagged";
+  if (q.reliable_fraction === null) {
+    // No radar noise annotation: tiers rest on contrast and edge checks only.
+    return { text: "Dark candidate (quality not assessed)", tone: "text-slate-300", title: `Measurement reliability not assessed: ${why}` };
+  }
+  if (q.tier === "SUPPORTED") return { text: "Oil-like candidate", tone: "text-emerald-300", title: `Reliable contrast; ${why}` };
+  if (q.tier === "WEAK") return { text: "Possible look-alike or weak slick", tone: "text-amber-300", title: why };
+  if (q.reasons.includes("MOSTLY_NOISE_LIMITED")) return { text: "Limited observation quality", tone: "text-orange-300", title: `Mostly at the radar noise floor: ${why}` };
+  return { text: "Insufficient evidence", tone: "text-orange-300", title: why };
+}
+
+const ORDER: DetectorKind[] = ["classical", "classical_x1", "physics", "pretrained"];
 
 const show = (value: unknown): string =>
   typeof value === "object" && value !== null ? JSON.stringify(value) : String(value);
@@ -37,7 +56,8 @@ function bandCount(asset: Asset): number {
   return typeof bands === "number" ? bands : 1;
 }
 
-export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSent, selected, onSelect }: {
+export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSent, selected, onSelect, collapsed = false }: {
+  collapsed?: boolean;
   current: Case;
   assets: Asset[];
   onCandidates: (candidates: SarCandidate[]) => void;
@@ -88,7 +108,7 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
 
   if (!raster) {
     return (
-      <Section title="Automatic detection" step={3} testid="detection-panel-empty">
+      <Section title="Detect possible oil spills" step={3} testid="detection-panel-empty">
         <EmptyState title="No satellite image yet">
           Upload a calibrated Sentinel-1 sigma0 GeoTIFF in step 2 to run automatic detection.
         </EmptyState>
@@ -121,6 +141,9 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
     });
 
   const used = detection?.result?.detector;
+  const inference = (used?.inference ?? {}) as Record<string, unknown>;
+  const quality = Array.isArray(inference.candidate_quality) ? (inference.candidate_quality as Quality[]) : null;
+  const suitability = (inference.observation_suitability as { scene_class?: string } | undefined)?.scene_class ?? null;
   const name = used?.kind === "pretrained" && used.model
     ? `${used.model.name} @${used.model.revision.slice(0, 7)}`
     : used ? `${used.experimental ? "experimental " : ""}classical ${used.method_id}` : "";
@@ -150,7 +173,7 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
   const needsVh = kind === "pretrained" && vh === "";
 
   return (
-    <Section title="Automatic detection" step={3} testid="detection-panel"
+    <Section defaultOpen={!collapsed} title="Detect possible oil spills" step={3} testid="detection-panel"
       hint="Finds candidate dark regions in the satellite image. Every candidate is unverified and needs your review before it can be investigated.">
       <div className="space-y-2">
         <Field label="Calibrated sigma0 raster">
@@ -247,7 +270,7 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
         </label>
         <Button primary onClick={() => void detect()}
           disabled={busy || !confirmed || running !== null || needsVh || (status ? !status.available : true)}>
-          {running ? "Detecting…" : kind === "pretrained" ? "Run pretrained model" : kind === "classical_x1" ? "Find dark regions (multi-scale)" : "Find dark regions"}
+          {running ? "Detecting…" : kind === "pretrained" ? "Run pretrained model" : kind === "classical_x1" ? "Find dark regions (multi-scale)" : kind === "physics" ? "Find dark regions (physics-aware)" : "Find dark regions"}
         </Button>
         {error && <Problem error={error} />}
         {detection?.state === "FAILED" && (
@@ -305,6 +328,11 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
                 missed; manual annotation (step 6) is available as a fallback.
               </EmptyState>
             )}
+            {suitability && (
+              <p data-testid="observation-quality" className="text-slate-300">
+                Observation quality: <strong>{suitability === "NOT_ASSESSED" ? "not assessed (no radar noise annotation in this image)" : suitability.toLowerCase()}</strong>
+              </p>
+            )}
             {!!detection.result.candidates.length && (
               <table className="w-full whitespace-nowrap text-[11px] tabular-nums" data-testid="sar-candidates">
                 <caption className="pb-1 text-left text-muted">
@@ -312,7 +340,8 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
                 </caption>
                 <thead className="text-left text-muted">
                   <tr><th className="font-normal">#</th><th className="font-normal">Area</th>
-                    <th className="font-normal">Contrast</th><th /></tr>
+                    <th className="font-normal">Contrast</th>
+                    {quality && <th className="font-normal">Evidence</th>}<th /></tr>
                 </thead>
                 <tbody>
                   {detection.result.candidates.map((c) => (
@@ -325,8 +354,12 @@ export function DetectionPanel({ current, assets, onCandidates, onOverlay, onSen
                         {c.touches_invalid_edge && <span title="touches no-data or the raster edge" className="ml-1 text-amber-300">⚠ edge</span>}
                       </td>
                       <td>{c.mean_contrast_db.toFixed(1)} dB{c.mean_probability != null && <> · p {c.mean_probability.toFixed(2)}</>}</td>
+                      {quality && (() => {
+                        const label = evidenceLabel(quality.find((q) => q.rank === c.rank));
+                        return <td data-testid="candidate-evidence" title={label?.title} className={label?.tone}>{label?.text ?? "–"}</td>;
+                      })()}
                       <td className="text-right">
-                        <Button disabled={busy || sent.includes(c.rank)} className="!px-1.5 text-[10.5px]"
+                        <Button disabled={busy || sent.includes(c.rank)} className="!px-1.5 text-[11px]"
                           onClick={(e) => { e.stopPropagation(); void send(c); }}>
                           {sent.includes(c.rank) ? "Sent" : "Send to review"}
                         </Button>

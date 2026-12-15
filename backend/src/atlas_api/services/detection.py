@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
-from atlas_science import sar_experimental, sar_model
+from atlas_science import sar_experimental, sar_physics, sar_suitability, sar_model
 from atlas_science.sar import (
     METHOD_ID,
     Polarizations,
@@ -121,7 +121,8 @@ def prepare(session: Session, case_id: uuid.UUID, request: DetectionCreate) -> t
                            "acquired_at")
         _check_bands(request, asset.coverage.get("bands", 1))
         method = {"classical": METHOD_ID, "pretrained": sar_model.METHOD_ID,
-                  "classical_x1": sar_experimental.ClassicalVariant().method_id}[request.detector]
+                  "classical_x1": sar_experimental.ClassicalVariant().method_id,
+                  "physics": sar_physics.PhysicsVariant().method_id}[request.detector]
         parts = [asset.sha256, request.units, request.water, method, SarConfig().model_dump()]
         if request.detector != "classical" or request.polarizations is not None:
             # Legacy classical requests keep their earlier identity.
@@ -186,6 +187,8 @@ def run_detection(settings: Settings, case_id: uuid.UUID, record: dict) -> dict 
             detection, mask = sar_experimental.extract(
                 content, record["units"], record["water"], polarizations,
                 sar_experimental.ClassicalVariant())
+        elif record.get("detector") == "physics":
+            detection, mask = _physics(content, record["units"], record["water"])
         else:
             detection, mask = extract(content, record["units"], record["water"],
                                       polarizations=polarizations)
@@ -207,6 +210,28 @@ def run_detection(settings: Settings, case_id: uuid.UUID, record: dict) -> dict 
         if not store.exists(key):
             store.publish(key, data)
     return None
+
+
+def _physics(content: bytes, units, water):
+    """physics-1 extraction, then quality and suitability diagnostics (D126). VV validity only.
+
+    Reliability uses a band described NESZ_VV when the raster carries one; otherwise it is
+    reported as not assessed. Tiers describe candidates; none is removed.
+    """
+    with MemoryFile(content) as memory, memory.open() as data:
+        names = [(d or "").strip().upper() for d in data.descriptions]
+        nesz = data.read(names.index("NESZ_VV") + 1).astype(np.float64) if "NESZ_VV" in names else None
+    detection, mask, internals = sar_physics.extract(content, units, water, nesz_db=nesz)
+    quality = sar_physics.assess_candidates(detection, mask, internals, nesz)
+    read_ = internals["data"]
+    suit = sar_suitability.assess(read_.co_db, read_.valid, internals["pixel_m"], nesz)
+    info = detection.detector.model_copy(update={"inference": (detection.detector.inference or {}) | {
+        "candidate_quality": quality,
+        "observation_suitability": suit.model_dump(
+            mode="json", exclude={"block_classes", "block_margin_db"}),
+        "quality_semantics": ("Heuristic tiers and suitability classes, not probabilities. "
+                              "Noise-floor pixels are never seed evidence.")}})
+    return detection.model_copy(update={"detector": info}), mask
 
 
 def _overlay(source: bytes, values: np.ndarray) -> tuple[bytes, list[list[float]]]:
@@ -285,6 +310,22 @@ def statuses(settings: Settings) -> list[DetectorStatus]:
                 "on a real low-wind scene it marks large dark look-alike patches.",
                 "Cannot tell oil from low wind, biogenic films or rain cells. Every candidate "
                 "needs analyst review.",
+            ],
+        ),
+        DetectorStatus(
+            kind="physics", method_id=sar_physics.PhysicsVariant().method_id,
+            default=False, experimental=True, available=True,
+            inputs="noise-retained calibrated VV sigma0 (declared VV band); optional NESZ_VV band",
+            classes=["dark region"],
+            evaluation_status=sar_physics.EVALUATION_STATUS,
+            limitations=[
+                "Experimental (D126): robust local background and adaptive contrast on VV, with "
+                "per-candidate quality tiers and observation suitability. Chosen on development "
+                "data; all comparisons are retrospective, not fresh validation.",
+                "Tiers and suitability are heuristic, not probabilities. Without a NESZ_VV band "
+                "measurement reliability is not assessed.",
+                "The effect of reliability tiers on genuine oil is unmeasured (no labelled oil "
+                "with noise annotation). Every candidate needs analyst review.",
             ],
         ),
     ]

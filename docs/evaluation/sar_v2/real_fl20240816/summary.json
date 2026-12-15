@@ -1,0 +1,133 @@
+{
+ "scene": "S1A_IW_GRDH_1SDV_20240816T232846_20240816T232911_055245_06BC08",
+ "data_mode": "real, unlabelled",
+ "acquired_at": "2024-08-16T23:28:58.807794Z",
+ "inputs": {
+  "noise-removed": {
+   "raster_sha256": "d8a649ce5116f14171a4bea35345b1a551e8a9b83fa68b402bde717438a3b40f",
+   "radar_window": {
+    "row_off": 11199,
+    "col_off": 22412,
+    "size": 3200
+   },
+   "valid_fraction_used": 0.6597
+  },
+  "with-noise": {
+   "raster_sha256": "c4ad4001cf2ac10090352f6bcfb1766fd985655ac9b26b13e593602a4e99ef4f",
+   "radar_window": {
+    "row_off": 11199,
+    "col_off": 22412,
+    "size": 3200
+   },
+   "valid_fraction_used": 0.6637
+  }
+ },
+ "scene_centre_wind_ms": 4.6,
+ "detectors": {
+  "classical": {
+   "method_id": "atlas-sar/dark-region-1",
+   "input": "with-noise",
+   "candidates": 0,
+   "flagged_km2": 0.0,
+   "flagged_fraction_by_distance_to_no_data": {
+    "within_500m": 0.0,
+    "500m_5km": 0.0,
+    "beyond_5km": 0.0
+   },
+   "runtime_s": null,
+   "candidate_diagnostics": []
+  },
+  "classical_x1": {
+   "method_id": "atlas-sar/dark-region-x1",
+   "input": "with-noise",
+   "candidates": 0,
+   "flagged_km2": 0.0,
+   "flagged_fraction_by_distance_to_no_data": {
+    "within_500m": 0.0,
+    "500m_5km": 0.0,
+    "beyond_5km": 0.0
+   },
+   "runtime_s": null,
+   "candidate_diagnostics": []
+  },
+  "tidetrace": {
+   "method_id": "atlas-sar/tidetrace-oil-unet@1e69cb7",
+   "input": "with-noise",
+   "candidates": 5,
+   "flagged_km2": 23.819,
+   "flagged_fraction_by_distance_to_no_data": {
+    "within_500m": 0.09898,
+    "500m_5km": 0.03967,
+    "beyond_5km": 0.0
+   },
+   "runtime_s": 70.363,
+   "candidate_diagnostics": [
+    {
+     "rank": 1,
+     "area_km2": 9.953,
+     "mean_contrast_db": -0.08,
+     "inside_std_db": 1.91,
+     "ring_std_db": 1.89,
+     "fraction_within_500m_of_no_data": 0.226,
+     "era5_wind_ms": 4.89,
+     "flags": []
+    },
+    {
+     "rank": 2,
+     "area_km2": 7.654,
+     "mean_contrast_db": 0.42,
+     "inside_std_db": 1.93,
+     "ring_std_db": 1.93,
+     "fraction_within_500m_of_no_data": 0.267,
+     "era5_wind_ms": 4.8,
+     "flags": []
+    },
+    {
+     "rank": 3,
+     "area_km2": 4.297,
+     "mean_contrast_db": 0.1,
+     "inside_std_db": 1.73,
+     "ring_std_db": 1.74,
+     "fraction_within_500m_of_no_data": 0.0,
+     "era5_wind_ms": 4.85,
+     "flags": []
+    },
+    {
+     "rank": 4,
+     "area_km2": 1.635,
+     "mean_contrast_db": 0.14,
+     "inside_std_db": 1.88,
+     "ring_std_db": 1.83,
+     "fraction_within_500m_of_no_data": 0.999,
+     "era5_wind_ms": 4.84,
+     "flags": [
+      "BORDER_INFLUENCED"
+     ]
+    },
+    {
+     "rank": 5,
+     "area_km2": 0.293,
+     "mean_contrast_db": 0.09,
+     "inside_std_db": 2.06,
+     "ring_std_db": 1.95,
+     "fraction_within_500m_of_no_data": 0.0,
+     "era5_wind_ms": 4.67,
+     "flags": []
+    }
+   ]
+  },
+  "v2_unet_effb0": {
+   "method_id": "atlas-sar/v2-unet_effb0@c0cd97c",
+   "input": "noise-removed",
+   "candidates": 0,
+   "flagged_km2": 0.0,
+   "flagged_fraction_by_distance_to_no_data": {
+    "within_500m": 0.0,
+    "500m_5km": null,
+    "beyond_5km": null
+   },
+   "runtime_s": 21.549,
+   "candidate_diagnostics": []
+  }
+ }
+}

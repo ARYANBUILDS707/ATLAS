@@ -21,6 +21,12 @@ class CaseCreate(Contract):
     bounding_box: BoundingBox | None = None
 
 
+class CaseRename(Contract):
+    """Only the human-readable title can change; scientific fields never do (D127)."""
+
+    title: Title
+
+
 class CaseResponse(Contract):
     id: uuid.UUID
     title: str
