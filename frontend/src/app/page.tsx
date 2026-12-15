@@ -1,13 +1,5 @@
-import { MapCanvas } from "@/components/map-canvas";
-import { SystemStatusBar } from "@/components/system-status";
+import { Dashboard } from "@/components/dashboard";
 
 export default function Home() {
-  return (
-    <>
-      <section aria-label="System status" className="px-6 py-3">
-        <SystemStatusBar />
-      </section>
-      <MapCanvas />
-    </>
-  );
+  return <Dashboard />;
 }

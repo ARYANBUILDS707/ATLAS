@@ -1,10 +1,6 @@
 # Architecture
 
-Planned design. Implemented so far (M0.3): health and case endpoints, the database schema, API
-contracts, job state rules, interfaces, the frontend shell, the synthetic truth generator, slick
-intake with geometry and review, environmental forcing with interpolation and preflight, the
-particle transport solver, ensemble backtracking with origin surfaces, AIS intake with space-time
-compatibility, preliminary ranking with the decision rules, and candidate forward testing. Science is defined by V3; differences are in
+Science is defined by V3; differences are in
 [IMPLEMENTATION_AMENDMENT.md](IMPLEMENTATION_AMENDMENT.md).
 
 ## Components
@@ -61,28 +57,44 @@ neither `atlas_science` nor `atlas_api`; see [evaluation/README.md](../evaluatio
 
 ## API (`/api/v1`)
 
-Implemented: `POST /cases`, `GET /cases` (`limit` 1-100, default 50; `offset`; newest first, ties
-broken by ID), `GET /cases/{id}`, `POST /cases/{id}/assets` (slick GeoJSON,
-forcing NetCDF and AIS CSV), `POST /cases/{id}/review`, `GET /cases/{id}/slicks[/{slick_id}]`,
-`POST /cases/{id}/preflight` and the two health checks. The other
-rows below are contracts only and are not registered. Schemas for them are in `backend/src/atlas_api/schemas/records.py`.
-
 Errors have one shape, `{"error": {"code", "message", "details"}}`, for 404, 409, 413, 415, 422,
-503 and 500.
-Input values and database messages are not echoed.
+429, 503 and 500. Input values and database messages are not echoed.
 
 | Endpoint | Contract |
 |---|---|
-| `POST /cases` | Create case: title, mode, observation time, horizon |
-| `POST /cases/{id}/assets` | Upload or attach; validate type, size, hash |
-| `POST /cases/{id}/review` | Accept or reject slick geometry with notes |
-| `POST /cases/{id}/runs` | Freeze config and input hash, enqueue; `202` with run and job IDs |
-| `GET /jobs/{id}` | State, stage, actual counters, error code |
-| `POST /jobs/{id}/cancel` | Cooperative cancellation |
-| `GET /runs/{id}` | Summary, quality, decision, candidate scores, artifacts |
-| `GET /runs/{id}/slices/{t}` | GeoJSON, survival, timestamp for one time |
-| `GET /runs/{id}/candidates/{candidate_id}` | Track evidence, fit series, forward metrics |
-| `GET /runs/{id}/export` | Verified ZIP/PDF for a completed run |
+| `POST /cases`, `GET /cases`, `GET /cases/{id}` | Cases, newest first, `limit` 1-100 |
+| `POST /cases/{id}/assets`, `GET .../assets` | Upload slick, forcing or AIS; list with provenance and hashes |
+| `POST /cases/{id}/review`, `GET .../slicks[/{id}]` | Accept or reject a slick version |
+| `POST /cases/{id}/preflight` | Coverage report; creates no run |
+| `POST /cases/{id}/runs` | Gate, preflight, snapshot, queue: `202` with run and job IDs |
+| `GET /cases/{id}/runs` | Runs of a case with job state and decision |
+| `GET /jobs/{id}`, `POST /jobs/{id}/cancel` | State, stage, actual counters; cooperative cancellation |
+| `GET /runs/{id}` | Job, snapshot, decision, validation status, artifact list |
+| `GET /runs/{id}/decision`, `/sensitivity`, `/forward` | Decision and reasons; variants; hypotheses with footprints |
+| `GET /runs/{id}/slices[/{t}]`, `/contours` | Origin surface, mass regions, survival and vessel positions at one time |
+| `GET /runs/{id}/tracks`, `/candidates[/{id}]` | Tracks; scores, coverage, anomalies, fit series |
+| `GET /runs/{id}/artifacts/{name}` | Only names the run recorded, hash-verified |
+| `GET /methodology` | Approved configuration and validation status |
+| `GET /detectors` | SAR detectors, availability of the pinned model, classes, limitations, evaluation status; loads no model |
+| `POST /cases/{id}/detections`, `GET .../detections/{id}[/overlay.png]` | Run a named SAR detector in the worker pool; result, failure reason, overlay |
+
+## Run execution (M3.4)
+
+**Admission** (`services/admission.py`): the slick must be accepted, an AIS dataset attached and the
+preflight passing; otherwise the refusal is returned and audited and no run exists. The caller
+chooses only horizon (at most the case's) and seed; the configuration is
+`atlas_science.methodology.approved_config`. The snapshot holds asset hashes and a digest of the
+accepted AIS observations; if either differs at execution, the job fails.
+
+**Execution** (`executor.py`, `services/worker.py`): at most `ATLAS_JOB_WORKERS` spawned processes
+and `ATLAS_MAX_ACTIVE_JOBS` unfinished jobs. A job is claimed by one locked `QUEUED → RUNNING`
+update. Cancellation and the time limit (`ATLAS_JOB_TIMEOUT_SECONDS`) are checked between stages and
+inside transport loops. A crashed worker fails its job and the pool is rebuilt; at startup
+unfinished jobs are failed as `INTERRUPTED` (A06, D28).
+
+**Publication boundary.** Each stage writes its files and rows as before, but results are served
+only when the job is `SUCCEEDED`, set in one locked update that yields `CANCELLED` if a cancellation
+was recorded first. Files of failed or cancelled runs stay on disk and are never served.
 
 ## Persistence
 
@@ -128,6 +140,61 @@ Geometry gives no thickness, volume, age or composition.
 Review: `pending → accepted | rejected`, changeable with each change audited. Accepted means
 accepted for investigation, not confirmed oil. `require_eligible_slick` refuses anything else with
 `SLICK_NOT_REVIEWED` or `SLICK_REJECTED` and records a `run_refused` audit event.
+
+## SAR candidate extraction (M4.2, P1)
+
+**Input contract** (`atlas_science.sar.read`): calibrated sigma0 GeoTIFF (dB or linear, declared
+and checked per band), north-up, with CRS, 1-3 bands, at most 16 million pixels. Legacy layout:
+band 1 backscatter of undeclared polarization, water mask in band 2 or all water. Declared layout:
+`polarizations: {vv, vh}` band numbers, water mask in `band_2` or `band_3`, never shared with a
+polarization band. A band description naming another polarization is refused; no-data in any used
+band invalidates the pixel. VH is never derived from VV. Scene medians over water are recorded; a
+VH median not below VV is a warning (possible band swap or noise floor), not a refusal (D106).
+
+**Two detectors**, always named in the result (`result.detector`, with the settings actually used
+in `result.detector.inference`). Classical is the default; the pretrained model is experimental
+(D107):
+
+| | Classical `atlas-sar/dark-region-1` | Pretrained `atlas-sar/tidetrace-oil-unet@1e69cb7` |
+|---|---|---|
+| Input | One band: band 1, or declared VV | Declared VV and VH; 5-15 m pixels; at least 64 px a side |
+| Method | Below | U-Net++ (`atlas_science.sar_model`), CPU, 512 px tiles |
+| Output | Dark regions | Oil class (binary in practice; look-alike untrained) |
+
+Both feed the same candidate step (`sar.candidates`): 4-connected components of at least 0.25 km²,
+polygonization, existing geometry checks and characterization. Classical steps: dB, 3 px speckle median, mean water
+background in a 5 km window, contrast at least 4 dB, 1 px opening, 2 px closing, 4-connected
+components of at least 0.25 km², polygonization, existing geometry checks. Settings are provisional
+and were fixed without labelled evaluation.
+
+`POST /cases/{id}/detections` (`detector`: `classical` default, or `pretrained`) runs in the worker
+pool. Stored under `cases/{case}/detections/{id}/`: `mask.tif` (candidate ranks), `classes.tif`
+(pretrained: 0 not oil, 1 oil, 255 invalid), `overlay.png` with lon/lat corners (display only),
+`result.json` last. The detection ID hashes raster, settings, detector, bands and model SHA-256.
+A pretrained failure (model missing or altered, dependencies, contract, inference) is a `FAILED`
+detection with a stable code; the classical detector is never run in its place. The model is loaded
+in the worker for each detection, never in a request; `GET /detectors` only checks files and the
+hash. A candidate enters an investigation only by being uploaded as a slick and accepted by an
+analyst.
+
+Limitations: low wind, biogenic films and rain cells also look dark; a slick that fills much of the
+5 km window lowers its own background; pixel-edge outlines overstate perimeter (so compactness is
+low); Sentinel-1 products must be calibrated and terrain-corrected beforehand (for example in SNAP).
+Pretrained model: selection, licence, loading and evaluation in
+[research/pretrained_sar_models.md](../research/pretrained_sar_models.md). It fills no-data with its
+training mean, which is brighter than a dark scene, so it marks sea next to large no-data areas as
+oil; candidates touching invalid pixels are flagged.
+
+## Real-data adapters (M4.2)
+
+`atlas_science.providers` and `scripts/normalize_provider_data.py` convert local files: ERA5 10 m
+wind with Copernicus Marine surface currents (at most 6 h apart) to the forcing contract, and
+MarineCadastre-style AIS CSV to the AIS contract. Nothing is downloaded. Getting the files needs the
+user's own accounts: Climate Data Store (`reanalysis-era5-single-levels`, NetCDF) and Copernicus
+Marine (`GLOBAL_ANALYSISFORECAST_PHY_001_024`, hourly dataset
+`cmems_mod_glo_phy_anfc_0.083deg_PT1H-m`). **The adapters have been tested only on files built to
+mimic these layouts; no real product has been loaded**, and the current variable names and surface
+depth were not confirmed against provider documentation.
 
 ## Environmental forcing
 
@@ -266,11 +333,45 @@ Survival below 0.5 or an empty mask is invalid; a degraded best hypothesis bars 
 `services/forward` adds `forward_evidence.json`, `forward_masks.nc`, `final_ranking.json` and
 `final_manifest.json`, fills the candidate columns and publishes the decision.
 `services/inference.run_inference` chains all stages; failed preflight returns `BLOCKED` with no run.
-M3.4 will run it as a job.
+It runs as a stage of the run job.
+
+## Dashboard (M4.1)
+
+One investigation screen: case, intake, review and run control on the left; map and historical
+timeline in the middle; decision, candidates and evidence on the right. It reads only the API and
+computes no science. Map layers, the timeline and candidate values come from the stored slice for
+the selected time; nothing is interpolated for display. The timeline's 30 and 60 minute steps skip
+slices, they do not resample them. Unavailable values show as a dash. The methodology's validation
+status is always in the header. The map is drawn from local data only (no tiles or fonts).
+
+## Decision presentation (D110)
+
+`atlas_science.presentation.present(state, supported)` gives `decision_label`, `lead_label`,
+`notice` and `unverified_candidate_leads`. `GET /runs/{id}` and `/decision` (and so `summary.json`
+in the package), the dashboard decision panel and the PDF report all show `SUPPORTED_LEADS` as
+"UNVERIFIED CANDIDATE LEAD" with the notice. The stored decision state is never rewritten.
+
+## Manual SAR annotation (D117)
+
+`GET /cases/{id}/sar/{asset}/display` (bands, 2-98 percentile stretch values, lon/lat corners),
+`GET .../image.png?band=&despeckle=0|3|5` (8-bit display image, cached in the artifact store),
+`POST .../coverage` (`sar.annotation_coverage`: polygon inside the footprint, every covered pixel
+valid). Display only; the stored raster is never changed. The dashboard panel draws on the map and
+submits through the ordinary slick upload, so the result is a pending slick; acceptance is the
+existing review action.
+
+## Real-data acquisition
+
+Scripts, all writing hashed manifests: `fetch_sentinel1_grd_window.py` (Sentinel-1 GRD window,
+public), `fetch_marinecadastre_ais.py` (NOAA daily AIS, streamed and filtered), `fetch_matched_forcing.py`
+(ERA5 and Copernicus Marine through the owner's accounts), `normalize_provider_data.py`,
+`create_real_mc20_case.py` (real case through the API; never uploads or accepts a slick). Raw files
+stay in ignored `data/raw/`. See [REAL_DATA_INTEGRATION.md](REAL_DATA_INTEGRATION.md).
 
 ## Validation status (C19)
 
-A contract for M3.4, M4.1 and M4.3; nothing serves or displays it yet. A run records
+A contract served by the run API and shown by the dashboard; evidence reports must follow it too
+(M4.3). A run records
 `summary.forward.methodology_id` (also in the forward artifacts). Consumers call
 `atlas_science.validation.validation_status(id)`:
 
@@ -293,20 +394,48 @@ A contract for M3.4, M4.1 and M4.3; nothing serves or displays it yet. A run rec
 
 ## Jobs and artifacts
 
-Job lifecycle is defined in amendment A06. A run writes to a temporary directory, is checked for
-completeness, then is published atomically. Failed runs never overwrite completed ones.
+Job lifecycle is defined in amendment A06. Stages write immutable files under the run; nothing is
+served unless the job is `SUCCEEDED`. Failed runs never overwrite completed ones.
 
-Export set (p14): `report.pdf`, `slick.geojson`, `contours.geojson`, `origin_slices.nc`,
-`tracks.geojson`, `candidates.json`, forward masks, `summary.json`, `config.json`, `manifest.json`.
-The manifest records hashes of all other files, input hashes, data source IDs, CRS, seed,
-dependency versions, code commit and settings.
+## Evidence report and package (M4.3)
+
+The job's `reporting` stage (`atlas_api/reporting/`) writes `report.pdf`, `evidence_manifest.json`
+and `evidence_package.zip`, only from stored, hash-verified results. A reporting failure fails the
+job. The zip holds the export set of V3 p14: report, `slick.geojson` (the uploaded bytes),
+contours, origin slices, tracks, candidates, config, summary, `manifest.json`, forward evidence and
+every other run artifact. The manifest lists each file's SHA-256 and size, input hashes and
+licences, CRS, seed, settings, library versions, source commit and whether the tree was dirty.
+Input forcing and AIS files are not included; their hashes are.
+
+`verify.py` (standard library only) detects missing, added or altered files, unsafe names and mixed
+run identifiers. A rewritten manifest is detected only against the manifest hash recorded in the
+append-only audit log, which `GET /runs/{id}/integrity` does. This is tamper evidence, not
+authentication: nothing is signed.
+
+Endpoints: `GET /runs/{id}/report`, `/package`, `/manifest`, `/integrity`. Runs made before M4.3
+have no package.
+
+## Forward drift (M3.3, P1)
+
+The job's `forecasting` stage seeds the observed slick at the observation time and drifts it forward
+with the same transport engine (`atlas_science/forecast.py`), after a forward-window preflight: 12 h,
+else 6 h, else UNAVAILABLE with reasons. It writes `forecast.json` and, when available,
+`forecast_contours.geojson` and `forecast_slices.nc`. It is a retrospective simulation, is never
+used in scoring, and is shown with its own control, apart from the historical timeline.
+`GET /runs/{id}/forecast`.
 
 ## Truth isolation
 
-- `evaluation/truth/` is never mounted into the API or job container.
-- A process pool does not restrict file access, so evaluation runs use the containerized API.
-  Running the API natively gives no enforced isolation.
-- A test will check that `backend/` and `science/` contain no reference to truth paths.
+- Neither `backend/` nor `science/` references truth paths; an evaluation test checks this.
+- The M5.1 inference process was denied all reads of `evaluation/` by macOS `sandbox-exec`
+  (`scripts/evaluation/infer.py`), so its predictions cannot have used truth.
+- The product itself is **not** isolated: the API and workers run natively and a process pool does
+  not restrict file access. Runtime isolation stays DEFERRED until there is an inference container.
+
+## Evaluation (M5.1)
+
+`scripts/evaluation/` (inference side): freeze record, API-driven inference, baselines, sensitivity.
+`evaluation/src/atlas_evaluation/score.py` (truth side): metrics. Outputs in `docs/evaluation/`.
 
 ### Future inference container
 

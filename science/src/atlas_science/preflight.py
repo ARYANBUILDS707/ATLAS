@@ -111,9 +111,33 @@ def preflight(
     config: ScientificConfig,
 ) -> PreflightReport:
     """Can this forcing support a backtrack of the whole slick over the configured horizon?"""
+    hours = config.transport.horizon_hours
+    return _check(field, slick, observation_time - timedelta(hours=hours), observation_time,
+                  hours, config)
+
+
+def forecast_preflight(
+    field: ForcingField,
+    slick: Polygon | MultiPolygon,
+    observation_time: datetime,
+    config: ScientificConfig,
+    hours: float,
+) -> PreflightReport:
+    """The same checks for drift from the observation forward (M3.3). Nothing is extrapolated."""
+    return _check(field, slick, observation_time, observation_time + timedelta(hours=hours),
+                  hours, config)
+
+
+def _check(
+    field: ForcingField,
+    slick: Polygon | MultiPolygon,
+    start: datetime,
+    end: datetime,
+    hours: float,
+    config: ScientificConfig,
+) -> PreflightReport:
     transport = config.transport
-    horizon_s = transport.horizon_hours * 3600
-    start = observation_time - timedelta(seconds=horizon_s)
+    horizon_s = hours * 3600
     failures: list[Finding] = []
 
     def fail(code: Failure, message: str) -> None:
@@ -123,11 +147,11 @@ def preflight(
     if cadence > MAX_CADENCE_S:
         fail(Failure.CADENCE_TOO_COARSE, f"native cadence {cadence / 3600:g} h exceeds 6 h")
     seconds = np.array([t.timestamp() for t in field.times])
-    first, last = start.timestamp(), observation_time.timestamp()
+    first, last = start.timestamp(), end.timestamp()
     if seconds[0] > first or seconds[-1] < last:
         fail(Failure.TIME_COVERAGE,
              f"forcing covers {field.times[0].isoformat()} to {field.times[-1].isoformat()}; "
-             f"{start.isoformat()} to {observation_time.isoformat()} is required")
+             f"{start.isoformat()} to {end.isoformat()} is required")
     in_window = (seconds[1:] > first) & (seconds[:-1] < last)
     if np.any(np.diff(seconds)[in_window] > MAX_GAP_FACTOR * cadence):
         fail(Failure.TIME_GAP, "an interval in the window exceeds 1.5 times the native cadence")
@@ -175,9 +199,9 @@ def preflight(
         passed=not failures,
         failures=tuple(failures),
         config_hash=config.sha256(),
-        horizon_hours=transport.horizon_hours,
+        horizon_hours=hours,
         window_start=start,
-        window_end=observation_time,
+        window_end=end,
         max_current_ms=current,
         max_wind_ms=wind,
         bias_magnitude_ms=bias,

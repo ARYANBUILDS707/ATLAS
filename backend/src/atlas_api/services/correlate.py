@@ -18,7 +18,13 @@ from sqlalchemy.orm import Session
 
 from atlas_api.errors import NotFound, Rejected
 from atlas_api.models import AuditEvent, Run
-from atlas_api.repositories.tracks import asset_hashes, label_counts, relevant_tracks
+from atlas_api.repositories.slicks import SlickRepository
+from atlas_api.repositories.tracks import (
+    accepted_digest,
+    asset_hashes,
+    label_counts,
+    relevant_tracks,
+)
 from atlas_api.services.eligibility import require_eligible_slick
 from atlas_api.storage import LocalArtifactStore, run_artifact_key
 
@@ -52,6 +58,7 @@ def correlate_stored_run(
         slick_id = run.slick_id
         config = ScientificConfig.model_validate(run.config)
         expected = run.summary["artifacts"]["origin_slices.nc"]["sha256"]
+        admitted_ais = run.input_snapshot.get("ais_points_sha256")
     require_eligible_slick(engine, case_id, slick_id)  # a rejected slick yields no leads
 
     content = store.read(run_artifact_key(case_id, run_id, "origin_slices.nc"))
@@ -61,6 +68,9 @@ def correlate_stored_run(
 
     matching = config.matching
     with Session(engine) as session, session.begin():
+        SlickRepository(session).lock_case(case_id)  # serializes with AIS intake
+        if admitted_ais is not None and admitted_ais != accepted_digest(session, case_id):
+            raise Rejected(409, "conflict", "the AIS data changed after the run was admitted")
         records, asset_ids = relevant_tracks(
             session, case_id, grid_envelope(density.grid, matching.tolerance_radius_m),
             min(times), max(times), timedelta(minutes=matching.max_gap_minutes),

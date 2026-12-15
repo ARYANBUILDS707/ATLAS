@@ -18,7 +18,8 @@ def test_the_current_methodology_has_failed_validation():
     assert status.failed_criteria == ("F03", "F07", "AC09")
     assert {limit.code for limit in status.limitations} == {
         "KNOWN_FALSE_SUPPORTED_LEAD", "NO_CORRECT_SUPPORTED_LEAD", "OVERLAPPING_IOU_RANGES",
-        "SHARED_MODEL_CONSISTENCY", "SMALL_SLICK_RASTERIZATION"}
+        "SHARED_MODEL_CONSISTENCY", "SMALL_SLICK_RASTERIZATION",
+        "HELD_OUT_FALSE_SUPPORTED_LEADS", "SEED_SENSITIVITY"}
 
 
 @pytest.mark.parametrize("methodology", [None, "atlas-v3/config-1.2", "something-later"])

@@ -1,0 +1,40 @@
+{
+ "analytic": null,
+ "case_id": "f09a521d-20f3-56f5-8bc3-632ad96d076b",
+ "expected": {
+  "note": "no supported lead",
+  "states": [
+   "UNKNOWN_SOURCE",
+   "BLOCKED"
+  ]
+ },
+ "family": "F07",
+ "generator_version": "1.0.0",
+ "input_sha256": {
+  "ais.csv": "62c7888beb89732f37d12c51c9b594376518663b5611f0f247bc03a843253d4b",
+  "case.json": "b120da5bc3b44e05fc4304d912f30b209b9b185b321d8dcc8dfbb3077136d911",
+  "forcing.nc": "9f1f29a36f977511087ca88500d9759df350170f065122b78c5df273428532a8",
+  "slick.geojson": "331acb17b326e57ae1f11849ab4aa66b61493dc6496b064a519d066854e8834d"
+ },
+ "observation_time": "2026-06-24T20:10:00Z",
+ "reference_trajectory": [],
+ "release": null,
+ "seed": 7107020,
+ "source": {
+  "companions": [],
+  "near_miss_vessels": [
+   "SYN6956912"
+  ],
+  "reported_in_ais": false,
+  "silent_interval": null,
+  "type": "none",
+  "vessel_id": null,
+  "wrong_time_vessels": [
+   "SYN4479466"
+  ]
+ },
+ "source_track": [],
+ "split": "x1dev",
+ "transport": null,
+ "variant": "b"
+}

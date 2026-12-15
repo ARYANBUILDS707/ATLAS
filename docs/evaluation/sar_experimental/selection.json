@@ -1,0 +1,16 @@
+{
+ "frozen_at": "2026-12-15",
+ "chosen_on": "development split only (40 NGA-Spill tiles)",
+ "evaluate_on_heldout": ["classical", "pretrained", "cx_default", "px_support"],
+ "reasons": {
+  "cx_default": "Largest development IoU (0.642 vs 0.391 for the original classical); precision 0.847 vs 0.910; FP pixels 3.3x",
+  "px_support": "Identical to the original on tiles without no-data; kept for real scenes, where no-data border artefacts occur; its border effect is measured on real scenes, not on NGA"
+ },
+ "rejected": {
+  "px_scene_offset": "destroyed detection on development (IoU 0.000)",
+  "px_detrend": "lower recall (0.032)",
+  "px_nearest_fill": "no change on development tiles",
+  "cx_median3_single / cx_median5_single / cx_lee_single": "speckle filter alone changes nothing",
+  "cx_multiscale_nogrow / cx_multiscale_detrend": "below cx_default"
+ }
+}

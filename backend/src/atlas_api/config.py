@@ -2,6 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from pydantic import Field, SecretStr, field_validator
+from atlas_science.sar_model import CARD
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL
 
@@ -28,9 +29,22 @@ class Settings(BaseSettings):
         2, ge=2, le=30, validation_alias="ATLAS_DB_CONNECT_TIMEOUT_SECONDS"
     )
 
+    # Scientific jobs (amendment A06): one API instance with a bounded local process pool.
+    job_workers: int = Field(2, ge=1, le=8, validation_alias="ATLAS_JOB_WORKERS")
+    job_timeout_seconds: int = Field(600, ge=1, le=86_400,
+                                     validation_alias="ATLAS_JOB_TIMEOUT_SECONDS")
+    max_active_jobs: int = Field(20, ge=1, le=1000, validation_alias="ATLAS_MAX_ACTIVE_JOBS")
+
     artifact_root: Path = Field(REPO_ROOT / "artifacts", validation_alias="ATLAS_ARTIFACT_ROOT")
 
-    @field_validator("artifact_root")
+    # Pretrained SAR model (M4.2): pinned weights outside Git, from scripts/fetch_sar_model.py.
+    sar_model_path: Path = Field(
+        REPO_ROOT / "models" / "tidetrace-oil-unet" / CARD.revision / CARD.file,
+        validation_alias="ATLAS_SAR_MODEL_PATH")
+    # CPU only: MPS differed from CPU on real data (D102).
+    sar_model_threads: int = Field(4, ge=1, le=16, validation_alias="ATLAS_SAR_MODEL_THREADS")
+
+    @field_validator("artifact_root", "sar_model_path")
     @classmethod
     def relative_to_repository(cls, value: Path) -> Path:
         return value if value.is_absolute() else REPO_ROOT / value

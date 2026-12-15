@@ -55,8 +55,8 @@ export function SystemStatusBar() {
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
   return (
-    <div className="flex flex-wrap items-center gap-6 text-sm" role="status">
-      <ul className="flex flex-wrap gap-6">
+    <div className="flex flex-wrap items-center gap-3 text-xs" role="status">
+      <ul className="flex flex-wrap gap-3">
         <Indicator id="backend" name="Backend" state={status.backend} />
         <Indicator id="database" name="Database" state={status.database} />
       </ul>

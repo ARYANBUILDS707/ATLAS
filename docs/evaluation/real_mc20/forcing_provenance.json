@@ -1,0 +1,131 @@
+{
+ "data_mode": "real (model-derived environmental fields: reanalysis and ocean analysis)",
+ "sources": {
+  "era5_u10_v10.nc": {
+   "product": "ERA5 hourly single levels (10.24381/cds.adbb2d47), CC-BY 4.0",
+   "variables": [
+    "u10",
+    "v10"
+   ],
+   "native": "0.25 degree, hourly",
+   "licence": "CC-BY 4.0",
+   "credit": "Contains modified Copernicus Climate Change Service information 2023",
+   "request": {
+    "product_type": [
+     "reanalysis"
+    ],
+    "variable": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind"
+    ],
+    "year": [
+     "2023"
+    ],
+    "month": [
+     "09"
+    ],
+    "day": [
+     "23",
+     "24"
+    ],
+    "time": [
+     "00:00",
+     "01:00",
+     "02:00",
+     "03:00",
+     "04:00",
+     "05:00",
+     "06:00",
+     "07:00",
+     "08:00",
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00",
+     "18:00",
+     "19:00",
+     "20:00",
+     "21:00",
+     "22:00",
+     "23:00"
+    ],
+    "area": [
+     30.75,
+     -91.0,
+     27.0,
+     -87.0
+    ],
+    "data_format": "netcdf",
+    "download_format": "unarchived"
+   },
+   "bytes": 98349,
+   "sha256": "8be3ccaf95170b00a1a693c848529232471c9f36468c0cc4f3c3a34edb0166cf",
+   "retrieved_at": "2026-12-14T14:16:03.830969+00:00",
+   "data_mode": "real"
+  },
+  "cmems_uo_vo.nc": {
+   "product": "Copernicus Marine GLOBAL_ANALYSISFORECAST_PHY_001_024",
+   "variables": [
+    "uo",
+    "vo"
+   ],
+   "native": "1/12 degree, hourly means, depth 0.494 m",
+   "licence": "Copernicus Marine Service licence",
+   "credit": "E.U. Copernicus Marine Service Information",
+   "request": {
+    "dataset_id": "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m",
+    "dataset_version": "202406",
+    "variables": [
+     "uo",
+     "vo"
+    ],
+    "minimum_longitude": -90.75,
+    "maximum_longitude": -87.25,
+    "minimum_latitude": 27.4,
+    "maximum_latitude": 30.5,
+    "minimum_depth": 0.0,
+    "maximum_depth": 1.0,
+    "start_datetime": "2023-09-23T10:00:00",
+    "end_datetime": "2023-09-24T02:00:00"
+   },
+   "bytes": 248454,
+   "sha256": "d5033a6d2783d1cfe152e963b7f3e607882f4c7072779bfca66fca113fe84318",
+   "retrieved_at": "2026-12-14T14:17:58.185468+00:00",
+   "data_mode": "real"
+  }
+ },
+ "normalized": {
+  "file": "atlas_forcing_v2.nc",
+  "sha256": "0c35bb0c045f61795f53d4c3878f79a987273b64b2a7cc66e53445faeff50b42",
+  "bytes": 475684,
+  "adapter": "atlas_science.providers.forcing_from_era5_cmems",
+  "transforms": [
+   "u10/v10: latitude reordered to ascending",
+   "surface level at 0.494 m selected",
+   "currents interpolated linearly in time to the wind times on their own grid, exact at sample times (here all times coincide, so currents are unchanged)",
+   "wind interpolated bilinearly from 0.25 degree to the 1/12 degree current grid",
+   "land: nodes where the current product never has a value (290 of 1634)",
+   "no extrapolation; no filling; Stokes drift and tides not included"
+  ],
+  "time_coverage_utc": [
+   "2023-09-23T10:00:00Z",
+   "2023-09-24T02:00:00Z"
+  ],
+  "box": [
+   -90.75,
+   27.416672,
+   -87.25,
+   30.5
+  ]
+ },
+ "superseded": {
+  "file": "atlas_forcing.nc",
+  "sha256": "dbfc73d51b8049950f7ca0355f2e20a60e00966fbec576405dd6cf8cbf074e9e",
+  "reason": "normalized before an adapter fix: 65 coastal water nodes with finite currents were marked missing at every time (3-D interpolation spread NaN from land). Kept for comparison, never uploaded."
+ }
+}

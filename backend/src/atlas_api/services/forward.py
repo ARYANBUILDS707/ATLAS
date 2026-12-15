@@ -7,6 +7,7 @@ earlier ones are never rewritten, null forward columns are filled, and the decis
 import hashlib
 import json
 import uuid
+from collections.abc import Callable
 from datetime import UTC, datetime
 
 from atlas_science.artifacts import build_forward_artifacts, read_origin_slices
@@ -84,7 +85,8 @@ def _reports(tracks: bytes) -> list[AisRecord]:
 
 
 def forward_stored_run(
-    engine: Engine, store: LocalArtifactStore, case_id: uuid.UUID, run_id: uuid.UUID
+    engine: Engine, store: LocalArtifactStore, case_id: uuid.UUID, run_id: uuid.UUID,
+    *, should_cancel: Callable[[], bool] | None = None,
 ) -> dict:
     """Return the published decision."""
     with Session(engine) as session, session.begin():
@@ -119,7 +121,8 @@ def forward_stored_run(
     # Computation happens outside any database transaction.
     result = forward_consistency(
         ranking, vessels, _reports(content["tracks.geojson"]),
-        NetcdfForcingProvider(forcing).field, geometry, observed_at, density.grid, config, seed)
+        NetcdfForcingProvider(forcing).field, geometry, observed_at, density.grid, config, seed,
+        should_cancel=should_cancel)
     provenance = {
         "case_id": str(case_id),
         "run_id": str(run_id),

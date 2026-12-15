@@ -1,0 +1,15 @@
+{
+ "case_id": "9819ceec-6ed4-403c-8410-45cf4bf94036",
+ "data_mode": "real benchmark (labelled), detection only",
+ "tile": "2015_05_28/images/1774_2015_05_28.tif",
+ "split": "development",
+ "sar_asset": "578fc662-fba1-4c89-8342-3e2b5d624078",
+ "detection": {
+  "id": "6ebcbcbe0b951724cf537383bdbbc9ed",
+  "state": "SUCCEEDED",
+  "detector": "classical atlas-sar/dark-region-1",
+  "candidates": 1
+ },
+ "candidate_label_iou_wgs84_area": 0.7361985857883009,
+ "note": "Development tile: engineering choices were made on this split, so this is a demonstration, not a measurement."
+}

@@ -16,7 +16,7 @@ the simulation by its fixed 90% highest-density region. Consistency shares the t
 is not independent verification of a source.
 """
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from enum import StrEnum
@@ -236,6 +236,7 @@ def release_particles(
     hypothesis: Hypothesis,
     observation_time: datetime,
     seed: int,
+    should_cancel: Callable[[], bool] | None = None,
 ):
     """Final (lon, lat, weight) of surviving particles, and why the release could not run."""
     config = clearance.config
@@ -262,6 +263,7 @@ def release_particles(
             run = simulate(
                 clearance, Particles(lon, lat, member[chosen], weight), members,
                 release.time, observation_time, seed=_slot_seed(seed, hypothesis, index),
+                should_cancel=should_cancel,
             )
             lon, lat, alive = run.last_lon, run.last_lat, run.alive[-1]
         lons.append(lon[alive])
@@ -277,6 +279,7 @@ def evaluate_hypothesis(
     hypothesis: Hypothesis,
     observation_time: datetime,
     seed: int,
+    should_cancel: Callable[[], bool] | None = None,
 ) -> tuple[HypothesisResult, np.ndarray | None]:
     config = clearance.config
     count = config.forward.particles_per_hypothesis
@@ -291,7 +294,8 @@ def evaluate_hypothesis(
 
     if hypothesis.unavailable is not None:
         return result(Status.UNAVAILABLE, hypothesis.unavailable)
-    survivors, problem = release_particles(clearance, hypothesis, observation_time, seed)
+    survivors, problem = release_particles(
+        clearance, hypothesis, observation_time, seed, should_cancel)
     if problem is not None:
         return result(Status.INVALID, problem)
     mask, survival = simulated_mask(grid, *survivors, config)
@@ -342,6 +346,8 @@ def forward_consistency(
     grid: Grid,
     config: ScientificConfig,
     seed: int,
+    *,
+    should_cancel: Callable[[], bool] | None = None,
 ) -> ForwardResult:
     """Test every shortlisted vessel and decide. `seed` is the backtrack's."""
     clearance = clear(field, slick, observation_time, config)
@@ -357,7 +363,7 @@ def forward_consistency(
         results = []
         for hypothesis in plan_hypotheses(evidence[vessel_id], reports[vessel_id], window, config):
             outcome, mask = evaluate_hypothesis(
-                clearance, grid, observed, hypothesis, observation_time, seed)
+                clearance, grid, observed, hypothesis, observation_time, seed, should_cancel)
             results.append(outcome)
             if mask is not None:
                 masks.append(mask)

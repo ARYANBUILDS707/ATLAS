@@ -4,12 +4,21 @@ version = "0.1.0"
 description = "ATLAS scientific contracts and engine. Independent of web and database code."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "netcdf4>=1.7.5.1.post1",
     "numpy>=2.5,<3",
     "pydantic>=2.14,<3",
     "pyproj>=3.8,<4",
+    "rasterio>=1.5.2",
     "scipy>=1.18,<2",
     "shapely>=2.2,<3",
     "xarray>=2026.1",
+]
+
+[project.optional-dependencies]
+# Pretrained SAR segmentation (M4.2). Inference only; weights are fetched separately, never in Git.
+ml = [
+    "segmentation-models-pytorch>=0.6,<0.7",
+    "torch>=2.15,<3",
 ]
 
 [build-system]

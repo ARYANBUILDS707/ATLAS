@@ -1,0 +1,31 @@
+{
+ "case_id": "16ea624d-6433-4f24-a44f-1b016af5e8eb",
+ "observation_time": "2023-09-24T00:02:27Z",
+ "sar_asset": "2eaca049-4391-4a54-921c-281d0462c6aa",
+ "ais_assets": [
+  {
+   "id": "9fc1e9da-2bec-478c-be9d-4fcfbe348e52",
+   "sha256": "f432704008369b64e87e9f28d9a75da7d82a606fef9f6fbf80d68d43e55bd14a",
+   "bytes": 17829785
+  },
+  {
+   "id": "4a13eaf8-bad9-4a13-bb52-70d5377546b5",
+   "sha256": "d43f1d726d69b5911d3b054364fe3b14814cf7639ab3a581f09c58f2345cdf32",
+   "bytes": 17827019
+  },
+  {
+   "id": "7a607bf3-82b6-4132-801e-e69d69f1302b",
+   "sha256": "28dc1d63ccfd3540059156049010bc2dc01aecd33c557229cee41dcae4e7b417",
+   "bytes": 14375368
+  }
+ ],
+ "detection": {
+  "id": "1239e6d8d25e09aefd3244b4bf059b82",
+  "state": "SUCCEEDED",
+  "detector": "classical",
+  "candidates": 0,
+  "error": null
+ },
+ "slick": "none uploaded: awaiting owner annotation or candidate review",
+ "forcing": "none: ERA5 and Copernicus Marine need the owner's accounts"
+}

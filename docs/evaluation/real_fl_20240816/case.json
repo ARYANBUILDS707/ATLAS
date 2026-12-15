@@ -1,0 +1,114 @@
+{
+ "case_id": "7e2b038d-71bc-460e-8237-ffb7aa25c170",
+ "observation_time": "2024-08-16T23:28:58Z",
+ "data_mode": "real",
+ "sar_asset": "6c8887f6-99e7-40b8-921c-37d0f2e69c45",
+ "ais_assets": [
+  {
+   "id": "7449fc15-0757-428b-84bb-afd201066161",
+   "sha256": "02889e62104acc25f661f6d594bb937bf226523510fc8edc1f196500a52384df",
+   "bytes": 12509884
+  }
+ ],
+ "forcing_asset": "6c4050c8-9074-4f21-b79d-377b54fd58a9",
+ "forcing_inputs": {
+  "cmems_uo_vo.nc": {
+   "product": "Copernicus Marine GLOBAL_ANALYSISFORECAST_PHY_001_024",
+   "request": {
+    "dataset_id": "cmems_mod_glo_phy_anfc_0.083deg_PT1H-m",
+    "dataset_version": "202406",
+    "variables": [
+     "uo",
+     "vo"
+    ],
+    "minimum_longitude": -81.75,
+    "maximum_longitude": -78.25,
+    "minimum_latitude": 26.0,
+    "maximum_latitude": 29.5,
+    "minimum_depth": 0.0,
+    "maximum_depth": 1.0,
+    "start_datetime": "2024-08-16T09:00:00",
+    "end_datetime": "2024-08-17T01:00:00"
+   },
+   "bytes": 277724,
+   "sha256": "be8b5fc65774dd1e731630e50c9a508fd3eb2a3693af8524903fc9c2a66cc939",
+   "retrieved_at": "2026-12-14T18:43:55.510870+00:00",
+   "data_mode": "real"
+  },
+  "era5_u10_v10.nc": {
+   "product": "ERA5 hourly single levels (10.24381/cds.adbb2d47), CC-BY 4.0",
+   "request": {
+    "product_type": [
+     "reanalysis"
+    ],
+    "variable": [
+     "10m_u_component_of_wind",
+     "10m_v_component_of_wind"
+    ],
+    "year": [
+     "2024"
+    ],
+    "month": [
+     "08"
+    ],
+    "day": [
+     "16",
+     "17"
+    ],
+    "time": [
+     "00:00",
+     "01:00",
+     "02:00",
+     "03:00",
+     "04:00",
+     "05:00",
+     "06:00",
+     "07:00",
+     "08:00",
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00",
+     "18:00",
+     "19:00",
+     "20:00",
+     "21:00",
+     "22:00",
+     "23:00"
+    ],
+    "area": [
+     29.5,
+     -81.75,
+     26.0,
+     -78.25
+    ],
+    "data_format": "netcdf",
+    "download_format": "unarchived"
+   },
+   "bytes": 85592,
+   "sha256": "af8c9af18b67a8546da10e1d93f0919480029eb31e1a11e6be43583fe12fd7c9",
+   "retrieved_at": "2026-12-14T18:45:38.971785+00:00",
+   "data_mode": "real"
+  }
+ },
+ "detections": {
+  "classical": {
+   "id": "fd8cca73a37b5a77050569c47bcc3f1f",
+   "state": "SUCCEEDED",
+   "candidates": 0,
+   "error": null
+  },
+  "pretrained": {
+   "id": "f3eec149d34a645cb5ed2fd7e911e06d",
+   "state": "SUCCEEDED",
+   "candidates": 5,
+   "error": null
+  }
+ },
+ "slick": "none uploaded: no candidate has been reviewed and accepted by the owner"
+}

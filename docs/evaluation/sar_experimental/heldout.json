@@ -1,0 +1,2102 @@
+{
+ "split": "heldout",
+ "tiles": 60,
+ "tiles_without_oil": 0,
+ "scene_area_km2": 1591.4,
+ "variants": {
+  "classical": "original",
+  "pretrained": "original",
+  "cx_default": {
+   "speckle": "median5",
+   "scales_m": [
+    1500.0,
+    5000.0,
+    15000.0
+   ],
+   "contrast_db": 4.0,
+   "grow_db": 2.5,
+   "range_detrend": false,
+   "border_px": 32,
+   "suppress_border_fraction": null
+  },
+  "px_support": {
+   "stride_px": 448,
+   "support_weighting": true,
+   "fill": "training_mean",
+   "scene_offset": false,
+   "range_detrend": false,
+   "border_px": 32,
+   "suppress_border_fraction": null
+  }
+ },
+ "pixel_totals": {
+  "classical": {
+   "tp": 454614,
+   "fp": 31831,
+   "fn": 892300,
+   "tn": 14534755
+  },
+  "pretrained": {
+   "tp": 302725,
+   "fp": 4,
+   "fn": 1044189,
+   "tn": 14566582
+  },
+  "cx_default": {
+   "tp": 826449,
+   "fp": 146667,
+   "fn": 520465,
+   "tn": 14419919
+  },
+  "px_support": {
+   "tp": 302725,
+   "fp": 4,
+   "fn": 1044189,
+   "tn": 14566582
+  }
+ },
+ "metrics": {
+  "classical": {
+   "iou": 0.32973029820597716,
+   "precision": 0.9345640308770776,
+   "recall": 0.33752266291686034,
+   "dice": 0.49593560235611245
+  },
+  "pretrained": {
+   "iou": 0.22475384544567673,
+   "precision": 0.999986786862177,
+   "recall": 0.22475451290876775,
+   "dice": 0.3670188034623249
+  },
+  "cx_default": {
+   "iou": 0.5533339002036046,
+   "precision": 0.8492810723490314,
+   "recall": 0.6135870590104491,
+   "dice": 0.7124468218083387
+  },
+  "px_support": {
+   "iou": 0.22475384544567673,
+   "precision": 0.999986786862177,
+   "recall": 0.22475451290876775,
+   "dice": 0.3670188034623249
+  }
+ },
+ "false_positive_burden": {
+  "classical": {
+   "fp_pixels": 31831,
+   "fp_fraction_of_non_oil": 0.0021852066091533045,
+   "candidates": 35,
+   "candidates_per_1000_km2": 21.99,
+   "alarm_tiles_without_oil": "0/0"
+  },
+  "pretrained": {
+   "fp_pixels": 4,
+   "fp_fraction_of_non_oil": 2.74601063008175e-07,
+   "candidates": 24,
+   "candidates_per_1000_km2": 15.08,
+   "alarm_tiles_without_oil": "0/0"
+  },
+  "cx_default": {
+   "fp_pixels": 146667,
+   "fp_fraction_of_non_oil": 0.010068728527055001,
+   "candidates": 51,
+   "candidates_per_1000_km2": 32.05,
+   "alarm_tiles_without_oil": "0/0"
+  },
+  "px_support": {
+   "fp_pixels": 4,
+   "fp_fraction_of_non_oil": 2.74601063008175e-07,
+   "candidates": 24,
+   "candidates_per_1000_km2": 15.08,
+   "alarm_tiles_without_oil": "0/0"
+  }
+ },
+ "median_seconds": {
+  "classical": 0.112,
+  "pretrained": 7.411,
+  "cx_default": 0.251,
+  "px_support": 7.806
+ },
+ "per_tile": [
+  {
+   "image": "2016_04_23/images/1320_2016_04_23.tif",
+   "oil_pixels": 36617,
+   "pixels": 265225,
+   "classical": {
+    "tp": 18696,
+    "fp": 0,
+    "fn": 17921,
+    "tn": 228608,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 36617,
+    "tn": 228608,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 32309,
+    "fp": 338,
+    "fn": 4308,
+    "tn": 228270,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 36617,
+    "tn": 228608,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_04_11/images/950_2016_04_11.tif",
+   "oil_pixels": 25541,
+   "pixels": 265225,
+   "classical": {
+    "tp": 18351,
+    "fp": 5,
+    "fn": 7190,
+    "tn": 239679,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 6070,
+    "fp": 0,
+    "fn": 19471,
+    "tn": 239684,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 22389,
+    "fp": 487,
+    "fn": 3152,
+    "tn": 239197,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 6070,
+    "fp": 0,
+    "fn": 19471,
+    "tn": 239684,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_01/images/1431_2016_11_01.tif",
+   "oil_pixels": 18191,
+   "pixels": 265225,
+   "classical": {
+    "tp": 3023,
+    "fp": 0,
+    "fn": 15168,
+    "tn": 247034,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 18191,
+    "tn": 247034,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 5614,
+    "fp": 68,
+    "fn": 12577,
+    "tn": 246966,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 18191,
+    "tn": 247034,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_09_20/images/1333_2015_09_20.tif",
+   "oil_pixels": 108313,
+   "pixels": 265225,
+   "classical": {
+    "tp": 57539,
+    "fp": 0,
+    "fn": 50774,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 41110,
+    "fp": 0,
+    "fn": 67203,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 86432,
+    "fp": 0,
+    "fn": 21881,
+    "tn": 156912,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 41110,
+    "fp": 0,
+    "fn": 67203,
+    "tn": 156912,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_30/images/1775_2016_11_30.tif",
+   "oil_pixels": 22058,
+   "pixels": 265225,
+   "classical": {
+    "tp": 4123,
+    "fp": 0,
+    "fn": 17935,
+    "tn": 243167,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 22058,
+    "tn": 243167,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 18281,
+    "fp": 937,
+    "fn": 3777,
+    "tn": 242230,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 22058,
+    "tn": 243167,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_09_26/images/1234_2016_09_26.tif",
+   "oil_pixels": 954,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 954,
+    "tn": 264271,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_12_19/images/1724_2016_12_19.tif",
+   "oil_pixels": 24769,
+   "pixels": 265225,
+   "classical": {
+    "tp": 11834,
+    "fp": 1,
+    "fn": 12935,
+    "tn": 240455,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 2740,
+    "fp": 0,
+    "fn": 22029,
+    "tn": 240456,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 18089,
+    "fp": 113,
+    "fn": 6680,
+    "tn": 240343,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 2740,
+    "fp": 0,
+    "fn": 22029,
+    "tn": 240456,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_06/images/2812_2016_11_06.tif",
+   "oil_pixels": 373,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 373,
+    "tn": 264852,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_13/images/1431_2016_11_13.tif",
+   "oil_pixels": 178368,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 178368,
+    "tn": 86857,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 47155,
+    "fp": 0,
+    "fn": 131213,
+    "tn": 86857,
+    "candidates": 2
+   },
+   "cx_default": {
+    "tp": 87631,
+    "fp": 0,
+    "fn": 90737,
+    "tn": 86857,
+    "candidates": 5
+   },
+   "px_support": {
+    "tp": 47155,
+    "fp": 0,
+    "fn": 131213,
+    "tn": 86857,
+    "candidates": 2
+   }
+  },
+  {
+   "image": "2016_10_08/images/678_2016_10_08.tif",
+   "oil_pixels": 3421,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3421,
+    "tn": 261804,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_10_02/images/1243_2015_10_02.tif",
+   "oil_pixels": 1711,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1711,
+    "tn": 263514,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_08_09/images/1996_2016_08_09.tif",
+   "oil_pixels": 20,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 20,
+    "tn": 265205,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_12_19/images/1431_2016_12_19.tif",
+   "oil_pixels": 2764,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2764,
+    "tn": 262461,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_13/images/1633_2016_11_13.tif",
+   "oil_pixels": 9195,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9195,
+    "tn": 256030,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9195,
+    "tn": 256030,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 3402,
+    "fp": 7,
+    "fn": 5793,
+    "tn": 256023,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9195,
+    "tn": 256030,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_11_19/images/677_2015_11_19.tif",
+   "oil_pixels": 5767,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5767,
+    "tn": 259458,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_10_08/images/1139_2016_10_08.tif",
+   "oil_pixels": 25677,
+   "pixels": 265225,
+   "classical": {
+    "tp": 15610,
+    "fp": 0,
+    "fn": 10067,
+    "tn": 239548,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25677,
+    "tn": 239548,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 18472,
+    "fp": 371,
+    "fn": 7205,
+    "tn": 239177,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25677,
+    "tn": 239548,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_18/images/2606_2016_11_18.tif",
+   "oil_pixels": 2296,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2296,
+    "tn": 262929,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_12_30/images/1457_2015_12_30.tif",
+   "oil_pixels": 2670,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2670,
+    "tn": 262555,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_04_16/images/3035_2016_04_16.tif",
+   "oil_pixels": 6375,
+   "pixels": 265225,
+   "classical": {
+    "tp": 5185,
+    "fp": 16,
+    "fn": 1190,
+    "tn": 258834,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6375,
+    "tn": 258850,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 6075,
+    "fp": 453,
+    "fn": 300,
+    "tn": 258397,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6375,
+    "tn": 258850,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_25/images/955_2016_11_25.tif",
+   "oil_pixels": 310,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 310,
+    "tn": 264915,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_03_11/images/2652_2016_03_11.tif",
+   "oil_pixels": 2574,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2574,
+    "tn": 262651,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_08_15/images/1234_2015_08_15.tif",
+   "oil_pixels": 1844,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1844,
+    "tn": 263381,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_01_11/images/1478_2016_01_11.tif",
+   "oil_pixels": 25324,
+   "pixels": 265225,
+   "classical": {
+    "tp": 25034,
+    "fp": 31776,
+    "fn": 290,
+    "tn": 208125,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25324,
+    "tn": 239901,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 25324,
+    "fp": 132635,
+    "fn": 0,
+    "tn": 107266,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25324,
+    "tn": 239901,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_13/images/245_2016_11_13.tif",
+   "oil_pixels": 28322,
+   "pixels": 265225,
+   "classical": {
+    "tp": 6604,
+    "fp": 0,
+    "fn": 21718,
+    "tn": 236903,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28322,
+    "tn": 236903,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 15399,
+    "fp": 57,
+    "fn": 12923,
+    "tn": 236846,
+    "candidates": 3
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 28322,
+    "tn": 236903,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_10_26/images/1431_2015_10_26.tif",
+   "oil_pixels": 10087,
+   "pixels": 265225,
+   "classical": {
+    "tp": 4319,
+    "fp": 0,
+    "fn": 5768,
+    "tn": 255138,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 10087,
+    "tn": 255138,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 8039,
+    "fp": 186,
+    "fn": 2048,
+    "tn": 254952,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 10087,
+    "tn": 255138,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_02_11/images/946_2016_02_11.tif",
+   "oil_pixels": 17299,
+   "pixels": 265225,
+   "classical": {
+    "tp": 13389,
+    "fp": 2,
+    "fn": 3910,
+    "tn": 247924,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 6355,
+    "fp": 0,
+    "fn": 10944,
+    "tn": 247926,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 15157,
+    "fp": 58,
+    "fn": 2142,
+    "tn": 247868,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 6355,
+    "fp": 0,
+    "fn": 10944,
+    "tn": 247926,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_18/images/2276_2016_11_18.tif",
+   "oil_pixels": 6253,
+   "pixels": 265225,
+   "classical": {
+    "tp": 2527,
+    "fp": 0,
+    "fn": 3726,
+    "tn": 258972,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6253,
+    "tn": 258972,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 4065,
+    "fp": 176,
+    "fn": 2188,
+    "tn": 258796,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6253,
+    "tn": 258972,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_10_08/images/201_2016_10_08.tif",
+   "oil_pixels": 167,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 167,
+    "tn": 265058,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_11_17/images/3515_2015_11_17.tif",
+   "oil_pixels": 8453,
+   "pixels": 265225,
+   "classical": {
+    "tp": 3624,
+    "fp": 0,
+    "fn": 4829,
+    "tn": 256772,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8453,
+    "tn": 256772,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 6654,
+    "fp": 58,
+    "fn": 1799,
+    "tn": 256714,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 8453,
+    "tn": 256772,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_13/images/205_2016_11_13.tif",
+   "oil_pixels": 11552,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 11552,
+    "tn": 253673,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 11552,
+    "tn": 253673,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 4299,
+    "fp": 0,
+    "fn": 7253,
+    "tn": 253673,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 11552,
+    "tn": 253673,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_12_31/images/1328_2016_12_31.tif",
+   "oil_pixels": 35,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 35,
+    "tn": 265190,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_01_23/images/3032_2016_01_23.tif",
+   "oil_pixels": 53111,
+   "pixels": 265225,
+   "classical": {
+    "tp": 37866,
+    "fp": 0,
+    "fn": 15245,
+    "tn": 212114,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 25981,
+    "fp": 0,
+    "fn": 27130,
+    "tn": 212114,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 46077,
+    "fp": 386,
+    "fn": 7034,
+    "tn": 211728,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 25981,
+    "fp": 0,
+    "fn": 27130,
+    "tn": 212114,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_25/images/1739_2016_11_25.tif",
+   "oil_pixels": 36715,
+   "pixels": 265225,
+   "classical": {
+    "tp": 21825,
+    "fp": 0,
+    "fn": 14890,
+    "tn": 228510,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 7598,
+    "fp": 0,
+    "fn": 29117,
+    "tn": 228510,
+    "candidates": 2
+   },
+   "cx_default": {
+    "tp": 26850,
+    "fp": 14,
+    "fn": 9865,
+    "tn": 228496,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 7598,
+    "fp": 0,
+    "fn": 29117,
+    "tn": 228510,
+    "candidates": 2
+   }
+  },
+  {
+   "image": "2016_11_25/images/531_2016_11_25.tif",
+   "oil_pixels": 19,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 19,
+    "tn": 265206,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_01/images/1225_2016_11_01.tif",
+   "oil_pixels": 21719,
+   "pixels": 265225,
+   "classical": {
+    "tp": 4954,
+    "fp": 0,
+    "fn": 16765,
+    "tn": 243506,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 21719,
+    "tn": 243506,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 10659,
+    "fp": 121,
+    "fn": 11060,
+    "tn": 243385,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 21719,
+    "tn": 243506,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_11_17/images/3514_2015_11_17.tif",
+   "oil_pixels": 15302,
+   "pixels": 265225,
+   "classical": {
+    "tp": 3860,
+    "fp": 0,
+    "fn": 11442,
+    "tn": 249923,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 15302,
+    "tn": 249923,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 8575,
+    "fp": 58,
+    "fn": 6727,
+    "tn": 249865,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 15302,
+    "tn": 249923,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_18/images/2614_2016_11_18.tif",
+   "oil_pixels": 2972,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2972,
+    "tn": 262253,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_10_02/images/1342_2015_10_02.tif",
+   "oil_pixels": 5362,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5362,
+    "tn": 259863,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5362,
+    "tn": 259863,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 2843,
+    "fp": 83,
+    "fn": 2519,
+    "tn": 259780,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5362,
+    "tn": 259863,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_30/images/2963_2016_11_30.tif",
+   "oil_pixels": 511,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 511,
+    "tn": 264714,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_04_11/images/468_2016_04_11.tif",
+   "oil_pixels": 6552,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 6552,
+    "tn": 258673,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_02_11/images/1145_2016_02_11.tif",
+   "oil_pixels": 11102,
+   "pixels": 265225,
+   "classical": {
+    "tp": 9042,
+    "fp": 6,
+    "fn": 2060,
+    "tn": 254117,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 7798,
+    "fp": 0,
+    "fn": 3304,
+    "tn": 254123,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 10364,
+    "fp": 193,
+    "fn": 738,
+    "tn": 253930,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 7798,
+    "fp": 0,
+    "fn": 3304,
+    "tn": 254123,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_12_19/images/1235_2016_12_19.tif",
+   "oil_pixels": 2944,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2944,
+    "tn": 262281,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_06_04/images/1430_2015_06_04.tif",
+   "oil_pixels": 3187,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3187,
+    "tn": 262038,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3187,
+    "tn": 262038,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 2877,
+    "fp": 531,
+    "fn": 310,
+    "tn": 261507,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3187,
+    "tn": 262038,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_18/images/2812_2016_11_18.tif",
+   "oil_pixels": 25882,
+   "pixels": 265225,
+   "classical": {
+    "tp": 8932,
+    "fp": 7,
+    "fn": 16950,
+    "tn": 239336,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25882,
+    "tn": 239343,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 20910,
+    "fp": 656,
+    "fn": 4972,
+    "tn": 238687,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 25882,
+    "tn": 239343,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2015_09_20/images/1432_2015_09_20.tif",
+   "oil_pixels": 12834,
+   "pixels": 265225,
+   "classical": {
+    "tp": 10661,
+    "fp": 0,
+    "fn": 2173,
+    "tn": 252391,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 4411,
+    "fp": 0,
+    "fn": 8423,
+    "tn": 252391,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 11813,
+    "fp": 140,
+    "fn": 1021,
+    "tn": 252251,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 4411,
+    "fp": 0,
+    "fn": 8423,
+    "tn": 252391,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_12_12/images/2278_2016_12_12.tif",
+   "oil_pixels": 2567,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2567,
+    "tn": 262658,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_01_23/images/2892_2016_01_23.tif",
+   "oil_pixels": 72737,
+   "pixels": 265225,
+   "classical": {
+    "tp": 52893,
+    "fp": 3,
+    "fn": 19844,
+    "tn": 192485,
+    "candidates": 1
+   },
+   "pretrained": {
+    "tp": 14718,
+    "fp": 0,
+    "fn": 58019,
+    "tn": 192488,
+    "candidates": 3
+   },
+   "cx_default": {
+    "tp": 61495,
+    "fp": 171,
+    "fn": 11242,
+    "tn": 192317,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 14718,
+    "fp": 0,
+    "fn": 58019,
+    "tn": 192488,
+    "candidates": 3
+   }
+  },
+  {
+   "image": "2015_10_02/images/1142_2015_10_02.tif",
+   "oil_pixels": 9589,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9589,
+    "tn": 255636,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9589,
+    "tn": 255636,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 9227,
+    "fp": 5090,
+    "fn": 362,
+    "tn": 250546,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 9589,
+    "tn": 255636,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_01_23/images/2780_2016_01_23.tif",
+   "oil_pixels": 82831,
+   "pixels": 265225,
+   "classical": {
+    "tp": 31791,
+    "fp": 0,
+    "fn": 51040,
+    "tn": 182394,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 22394,
+    "fp": 0,
+    "fn": 60437,
+    "tn": 182394,
+    "candidates": 1
+   },
+   "cx_default": {
+    "tp": 64186,
+    "fp": 3,
+    "fn": 18645,
+    "tn": 182391,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 22394,
+    "fp": 0,
+    "fn": 60437,
+    "tn": 182394,
+    "candidates": 1
+   }
+  },
+  {
+   "image": "2016_11_30/images/3162_2016_11_30.tif",
+   "oil_pixels": 2499,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 2197,
+    "fp": 905,
+    "fn": 302,
+    "tn": 261821,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 2499,
+    "tn": 262726,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_18/images/2873_2016_11_18.tif",
+   "oil_pixels": 71919,
+   "pixels": 265225,
+   "classical": {
+    "tp": 39901,
+    "fp": 15,
+    "fn": 32018,
+    "tn": 193291,
+    "candidates": 3
+   },
+   "pretrained": {
+    "tp": 26752,
+    "fp": 4,
+    "fn": 45167,
+    "tn": 193302,
+    "candidates": 2
+   },
+   "cx_default": {
+    "tp": 52598,
+    "fp": 196,
+    "fn": 19321,
+    "tn": 193110,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 26752,
+    "fp": 4,
+    "fn": 45167,
+    "tn": 193302,
+    "candidates": 2
+   }
+  },
+  {
+   "image": "2016_12_19/images/1827_2016_12_19.tif",
+   "oil_pixels": 228614,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 228614,
+    "tn": 36611,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 57865,
+    "fp": 0,
+    "fn": 170749,
+    "tn": 36611,
+    "candidates": 3
+   },
+   "cx_default": {
+    "tp": 53318,
+    "fp": 0,
+    "fn": 175296,
+    "tn": 36611,
+    "candidates": 3
+   },
+   "px_support": {
+    "tp": 57865,
+    "fp": 0,
+    "fn": 170749,
+    "tn": 36611,
+    "candidates": 3
+   }
+  },
+  {
+   "image": "2016_11_13/images/601_2016_11_13.tif",
+   "oil_pixels": 345,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 345,
+    "tn": 264880,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_09_02/images/1532_2016_09_02.tif",
+   "oil_pixels": 18862,
+   "pixels": 265225,
+   "classical": {
+    "tp": 12065,
+    "fp": 0,
+    "fn": 6797,
+    "tn": 246363,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 8050,
+    "fp": 0,
+    "fn": 10812,
+    "tn": 246363,
+    "candidates": 2
+   },
+   "cx_default": {
+    "tp": 14835,
+    "fp": 174,
+    "fn": 4027,
+    "tn": 246189,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 8050,
+    "fp": 0,
+    "fn": 10812,
+    "tn": 246363,
+    "candidates": 2
+   }
+  },
+  {
+   "image": "2016_04_23/images/1236_2016_04_23.tif",
+   "oil_pixels": 17102,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17102,
+    "tn": 248123,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17102,
+    "tn": 248123,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 7392,
+    "fp": 87,
+    "fn": 9710,
+    "tn": 248036,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 17102,
+    "tn": 248123,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_02_11/images/1136_2016_02_11.tif",
+   "oil_pixels": 42845,
+   "pixels": 265225,
+   "classical": {
+    "tp": 30966,
+    "fp": 0,
+    "fn": 11879,
+    "tn": 222380,
+    "candidates": 2
+   },
+   "pretrained": {
+    "tp": 23728,
+    "fp": 0,
+    "fn": 19117,
+    "tn": 222380,
+    "candidates": 2
+   },
+   "cx_default": {
+    "tp": 40009,
+    "fp": 1769,
+    "fn": 2836,
+    "tn": 220611,
+    "candidates": 2
+   },
+   "px_support": {
+    "tp": 23728,
+    "fp": 0,
+    "fn": 19117,
+    "tn": 222380,
+    "candidates": 2
+   }
+  },
+  {
+   "image": "2016_12_12/images/2684_2016_12_12.tif",
+   "oil_pixels": 1614,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1614,
+    "tn": 263611,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_11_01/images/1716_2016_11_01.tif",
+   "oil_pixels": 4601,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4601,
+    "tn": 260624,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_12_19/images/946_2016_12_19.tif",
+   "oil_pixels": 818,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 818,
+    "tn": 264407,
+    "candidates": 0
+   }
+  },
+  {
+   "image": "2016_04_23/images/1334_2016_04_23.tif",
+   "oil_pixels": 4459,
+   "pixels": 265225,
+   "classical": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4459,
+    "tn": 260766,
+    "candidates": 0
+   },
+   "pretrained": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4459,
+    "tn": 260766,
+    "candidates": 0
+   },
+   "cx_default": {
+    "tp": 2593,
+    "fp": 146,
+    "fn": 1866,
+    "tn": 260620,
+    "candidates": 1
+   },
+   "px_support": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 4459,
+    "tn": 260766,
+    "candidates": 0
+   }
+  }
+ ]
+}

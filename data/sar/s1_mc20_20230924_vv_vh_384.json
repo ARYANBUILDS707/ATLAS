@@ -1,0 +1,24 @@
+{
+ "data_mode": "real",
+ "product_id": "S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB",
+ "platform": "SENTINEL-1A",
+ "mode": "IW",
+ "acquired_at": "2023-09-24T00:02:27.804136Z",
+ "provider": "Copernicus Sentinel-1 (ESA), via Microsoft Planetary Computer",
+ "license": "Contains modified Copernicus Sentinel data 2023. Free and open under the Copernicus data policy (Regulation (EU) No 1159/2013).",
+ "thermal_noise": "with-noise",
+ "units": "sigma0_db",
+ "bands": {
+  "1": "VV",
+  "2": "VH"
+ },
+ "crs": "EPSG:32616",
+ "pixel_m": 10.0,
+ "crop": {
+  "row_off": 1000,
+  "col_off": 1000,
+  "size": 384,
+  "source_raster_sha256": "34e5a39f68f759923229f8c25a1793afdbfe6ce0f6666b457252a8a1f50d9364"
+ },
+ "sha256": "82f25b7a8a9252d26eca40c705881b9ff114655bb399ba0e8a11dcb9c0269f3c"
+}

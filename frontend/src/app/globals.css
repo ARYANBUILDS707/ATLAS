@@ -1,1 +1,54 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #060d1a;
+  --color-panel: #0a1322;
+  --color-panel-2: #0f1b30;
+  --color-line: #1b2a44;
+  --color-muted: #8496b4;
+  --font-sans: "Inter", "SF Pro Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid #22b8d8;
+  outline-offset: 1px;
+}
+
+/* Thin, dark scrollbars for the side panels. */
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: #24395c transparent;
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgb(6 13 26 / 0.75) !important;
+  color: #8496b4 !important;
+  font-size: 10px;
+}
+.maplibregl-ctrl-attrib a {
+  color: #9fb4d4 !important;
+}
+.maplibregl-ctrl-group {
+  background: #0f1b30 !important;
+  border: 1px solid #1b2a44;
+}
+.maplibregl-ctrl-group button span {
+  filter: invert(0.85);
+}
+.maplibregl-ctrl-scale {
+  background: rgb(6 13 26 / 0.7) !important;
+  color: #cbd5e1 !important;
+  border-color: #8496b4 !important;
+}

@@ -1,0 +1,12 @@
+{
+ "data_mode": "real",
+ "provider": "NOAA MarineCadastre.gov AIS",
+ "licence": "MarineCadastre.gov AIS (BOEM and NOAA Office for Coastal Management); US Government work, public domain",
+ "source": "https://coast.noaa.gov/htdata/CMSP/AISDataHandler/2023/AIS_2023_09_23.zip",
+ "source_sha256": "bf6bdd1eb8f90766da5a6dcab155915f8a9548da06d29554e1883618e60c5b1d",
+ "selection": "first 200 rows of the MC20 subset (box and window in the subset manifest), then up to 5 rows with COG 360.0 and up to 5 with SOG 102.2 or 102.3 (AIS 'not available' codes)",
+ "rows": 210,
+ "cog_360_rows": 28,
+ "sog_na_rows": 5,
+ "sha256": "550d23605648119c35315873b7725765778a956b9bdceed7f14ddde42a29dddd"
+}

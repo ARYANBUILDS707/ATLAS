@@ -53,6 +53,7 @@ class AssetKind(StrEnum):
     AIS = "ais_csv"
     INSTALLATIONS = "installations_geojson"
     MANIFEST = "manifest_json"
+    SAR = "sar_geotiff"  # M4.2 (P1)
 
 
 class ReviewStatus(StrEnum):

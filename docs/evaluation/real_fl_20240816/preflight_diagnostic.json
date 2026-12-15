@@ -1,0 +1,37 @@
+{
+ "passed": true,
+ "report": {
+  "passed": true,
+  "failures": [],
+  "config_hash": "408188566129775d9be5ef1b9bd750feef7df4949bbd9bdb824e11a4850ce023",
+  "horizon_hours": 12.0,
+  "window_start": "2024-08-16T11:28:58Z",
+  "window_end": "2024-08-16T23:28:58Z",
+  "max_current_ms": 1.9252953063641085,
+  "max_wind_ms": 7.733496475688178,
+  "bias_magnitude_ms": 0.4242640687119285,
+  "v_bound_ms": 2.658899234103564,
+  "drift_distance_m": 114864.44691327396,
+  "interpolation_margin_m": 9276.949768066406,
+  "stochastic_margin_m": 4647.580015448901,
+  "buffer_m": 128788.97669678926,
+  "required_domain": {
+   "min_lon": -81.33182617264758,
+   "min_lat": 26.5922896146484,
+   "max_lon": -78.70872938290799,
+   "max_lat": 28.92584678967175
+  },
+  "covered_domain": {
+   "min_lon": -81.75,
+   "min_lat": 26.0,
+   "max_lon": -78.25,
+   "max_lat": 29.5
+  },
+  "native_cadence_s": 3600.0,
+  "land_fraction_in_domain": 0.3370233702337023
+ },
+ "diagnostic_only": "1 km square at the NOAA MPSR position; not an observation",
+ "max_current_ms": 1.925295352935791,
+ "max_wind_ms": 7.73349666595459,
+ "vessels": 608
+}

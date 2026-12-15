@@ -1,0 +1,175 @@
+{
+ "scene": "sigma0_vv_vh_db.tif",
+ "name": "fl",
+ "data_mode": "real",
+ "valid_fraction": 0.6636718807158222,
+ "median_db": {
+  "vv": -19.74637794494629,
+  "vh": -26.816486358642578
+ },
+ "detectors": {
+  "classical": {
+   "method_id": "atlas-sar/dark-region-1",
+   "experimental": false,
+   "candidates": 0,
+   "flagged_pixels": 0,
+   "flagged_fraction_of_valid": 0.0,
+   "edge_profile": {
+    "within_500m": {
+     "valid_pixels": 598781,
+     "flagged_fraction": 0.0
+    },
+    "500m_5km": {
+     "valid_pixels": 4510401,
+     "flagged_fraction": 0.0
+    },
+    "beyond_5km": {
+     "valid_pixels": 4188798,
+     "flagged_fraction": 0.0
+    }
+   },
+   "candidate_areas_km2": [],
+   "diagnostics": null,
+   "runtime_s": null,
+   "tiles": null
+  },
+  "cx_default": {
+   "method_id": "atlas-sar/dark-region-x1",
+   "experimental": true,
+   "candidates": 0,
+   "flagged_pixels": 0,
+   "flagged_fraction_of_valid": 0.0,
+   "edge_profile": {
+    "within_500m": {
+     "valid_pixels": 598781,
+     "flagged_fraction": 0.0
+    },
+    "500m_5km": {
+     "valid_pixels": 4510401,
+     "flagged_fraction": 0.0
+    },
+    "beyond_5km": {
+     "valid_pixels": 4188798,
+     "flagged_fraction": 0.0
+    }
+   },
+   "candidate_areas_km2": [],
+   "diagnostics": [],
+   "runtime_s": null,
+   "tiles": null
+  },
+  "pretrained": {
+   "method_id": "atlas-sar/tidetrace-oil-unet@1e69cb7",
+   "experimental": true,
+   "candidates": 5,
+   "flagged_pixels": 238194,
+   "flagged_fraction_of_valid": 0.025617822365718145,
+   "edge_profile": {
+    "within_500m": {
+     "valid_pixels": 598781,
+     "flagged_fraction": 0.09898443671392379
+    },
+    "500m_5km": {
+     "valid_pixels": 4510401,
+     "flagged_fraction": 0.03966920014428872
+    },
+    "beyond_5km": {
+     "valid_pixels": 4188798,
+     "flagged_fraction": 0.0
+    }
+   },
+   "candidate_areas_km2": [
+    9.953,
+    7.654,
+    4.297,
+    1.635,
+    0.293
+   ],
+   "diagnostics": null,
+   "runtime_s": 228.757,
+   "tiles": 81
+  },
+  "px_support": {
+   "method_id": "atlas-sar/tidetrace-x1@1e69cb7",
+   "experimental": true,
+   "candidates": 5,
+   "flagged_pixels": 266112,
+   "flagged_fraction_of_valid": 0.028620410024542964,
+   "edge_profile": {
+    "within_500m": {
+     "valid_pixels": 598781,
+     "flagged_fraction": 0.13029638548985356
+    },
+    "500m_5km": {
+     "valid_pixels": 4510401,
+     "flagged_fraction": 0.04170205708982416
+    },
+    "beyond_5km": {
+     "valid_pixels": 4188798,
+     "flagged_fraction": 0.0
+    }
+   },
+   "candidate_areas_km2": [
+    9.804,
+    7.486,
+    7.438,
+    1.629,
+    0.268
+   ],
+   "diagnostics": [
+    {
+     "rank": 1,
+     "border_fraction": 0.1464,
+     "elongation": 3.23,
+     "mean_contrast_db": -0.09,
+     "flags": [
+      "TOUCHES_INVALID_OR_EDGE",
+      "LOW_CONTRAST"
+     ]
+    },
+    {
+     "rank": 2,
+     "border_fraction": 0.1767,
+     "elongation": 4.0,
+     "mean_contrast_db": 0.428,
+     "flags": [
+      "TOUCHES_INVALID_OR_EDGE",
+      "LOW_CONTRAST"
+     ]
+    },
+    {
+     "rank": 3,
+     "border_fraction": 0.1519,
+     "elongation": 2.23,
+     "mean_contrast_db": -0.007,
+     "flags": [
+      "TOUCHES_INVALID_OR_EDGE",
+      "LOW_CONTRAST"
+     ]
+    },
+    {
+     "rank": 4,
+     "border_fraction": 0.8079,
+     "elongation": 8.38,
+     "mean_contrast_db": 0.146,
+     "flags": [
+      "BORDER_INFLUENCED",
+      "TOUCHES_INVALID_OR_EDGE",
+      "LOW_CONTRAST"
+     ]
+    },
+    {
+     "rank": 5,
+     "border_fraction": 0.0,
+     "elongation": 1.27,
+     "mean_contrast_db": 0.106,
+     "flags": [
+      "LOW_CONTRAST"
+     ]
+    }
+   ],
+   "runtime_s": 178.519,
+   "tiles": 74
+  }
+ }
+}

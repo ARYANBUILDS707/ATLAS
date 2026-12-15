@@ -9,13 +9,15 @@ or a legal attribution system. Compatibility scores are not probabilities.
 
 ## Status
 
-The investigation chain runs end to end in Python (M3.2): backtracking, AIS compatibility, ranking,
-forward consistency and a decision. There is no job, API or dashboard for it yet.
+The investigation chain runs as a background job behind an API and a dashboard: intake, review,
+backtracking, AIS compatibility, ranking, forward consistency and a decision. Only synthetic data
+has been investigated.
 
-**Scientific validation: FAILED. Complete scientific MVP acceptance: NOT MET.** On development cases
-it produced one false supported lead and no correct one. `SUPPORTED_LEADS` is experimental algorithm
+**Scientific validation: FAILED. Complete scientific MVP acceptance: NOT MET.** On 16 held-out
+synthetic cases it produced 3 false supported leads and 1 correct one
+([results](docs/evaluation/RESULTS.md)). `SUPPORTED_LEADS` is experimental algorithm
 output, not a reliable identification of a responsible vessel.
-See [docs/PROGRESS.md](docs/PROGRESS.md).
+See [docs/PROGRESS.md](docs/PROGRESS.md) and [the handover](docs/OVERNIGHT_HANDOVER.md).
 
 ## Layout
 
@@ -82,8 +84,17 @@ curl -X POST http://127.0.0.1:8001/api/v1/cases -H 'Content-Type: application/js
 (cd backend && uv run pytest -m "not integration")   # no database needed
 (cd backend && uv run pytest)                        # needs the database; uses throwaway copies
 (cd frontend && pnpm typecheck && pnpm lint && pnpm build)
-(cd frontend && pnpm test:e2e)                       # ports 3000 and 8001 must be free
+(cd frontend && pnpm test:e2e)                       # ports 3100 and 8101; uses database atlas_e2e
 (cd frontend && ATLAS_E2E_OUTAGE=1 pnpm test:e2e)    # also stops and restarts the ATLAS database
+```
+
+### Investigate
+
+Open the dashboard, create a case (a fixture's `case.json` can prefill it), upload slick, forcing
+and AIS, accept the slick and start the investigation. From the command line:
+
+```sh
+python3 scripts/demo_investigation.py data/fixtures/dev/3b6da7f53ef1
 ```
 
 ### Slick intake
@@ -123,6 +134,16 @@ AIS files use `kind=ais_csv` with `-H 'Content-Type: text/csv' --data-binary @ai
 ```
 
 Equations, assumptions and regeneration rules: [evaluation/README.md](evaluation/README.md).
+
+### Evaluation
+
+```sh
+(cd backend && SB="(version 1)(allow default)(deny file-read* (subpath \"$(cd .. && pwd)/evaluation\"))" \
+  && sandbox-exec -p "$SB" .venv/bin/python ../scripts/evaluation/infer.py dev)
+(cd evaluation && uv run python -m atlas_evaluation.score dev)
+```
+
+The held-out set has been used once and its predictions are refused a second time.
 
 ### Transport benchmark
 

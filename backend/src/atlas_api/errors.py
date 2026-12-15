@@ -16,9 +16,11 @@ logger = logging.getLogger("atlas_api")
 class Rejected(Exception):
     """A request refused with a specific status and code."""
 
-    def __init__(self, status: int, code: str, message: str, field: str | None = None) -> None:
+    def __init__(self, status: int, code: str, message: str, field: str | None = None,
+                 details: list[tuple[str, str]] | None = None) -> None:
         super().__init__(message)
         self.status, self.code, self.message, self.field = status, code, message, field
+        self.details = details or ([] if field is None else [(field, message)])
 
 
 class NotFound(Exception):
@@ -26,7 +28,7 @@ class NotFound(Exception):
         self.resource = resource
 
 
-def _response(status: int, code: str, message: str, details=()) -> JSONResponse:
+def error_response(status: int, code: str, message: str, details=()) -> JSONResponse:
     body = ApiError(error=ErrorBody(code=code, message=message, details=list(details)))
     return JSONResponse(body.model_dump(), status_code=status)
 
@@ -36,31 +38,31 @@ async def _validation(request: Request, error: RequestValidationError) -> JSONRe
         ErrorDetail(field=".".join(str(part) for part in item["loc"]), message=item["msg"])
         for item in error.errors()
     ]
-    return _response(422, "validation_error", "request is invalid", details)
+    return error_response(422, "validation_error", "request is invalid", details)
 
 
 async def _rejected(request: Request, error: Rejected) -> JSONResponse:
-    details = [] if error.field is None else [ErrorDetail(field=error.field, message=error.message)]
-    return _response(error.status, error.code, error.message, details)
+    details = [ErrorDetail(field=field, message=message) for field, message in error.details]
+    return error_response(error.status, error.code, error.message, details)
 
 
 async def _not_found(request: Request, error: NotFound) -> JSONResponse:
-    return _response(404, "not_found", f"{error.resource} not found")
+    return error_response(404, "not_found", f"{error.resource} not found")
 
 
 async def _conflict(request: Request, error: IntegrityError) -> JSONResponse:
     logger.warning("integrity error: %s", type(error.orig).__name__)
-    return _response(409, "conflict", "the request conflicts with stored data")
+    return error_response(409, "conflict", "the request conflicts with stored data")
 
 
 async def _unavailable(request: Request, error: Exception) -> JSONResponse:
     logger.warning("database unavailable: %s", type(error).__name__)
-    return _response(503, "database_unavailable", "the database is unavailable")
+    return error_response(503, "database_unavailable", "the database is unavailable")
 
 
 async def _internal(request: Request, error: Exception) -> JSONResponse:
     logger.error("unhandled error: %s", type(error).__name__)
-    return _response(500, "internal_error", "an internal error occurred")
+    return error_response(500, "internal_error", "an internal error occurred")
 
 
 def install_error_handlers(app: FastAPI) -> None:

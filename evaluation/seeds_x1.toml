@@ -1,0 +1,172 @@
+# Pre-registered on 2026-12-15 (final sprint, D120) BEFORE any experimental methodology was run.
+# Evaluator-only: never mount or copy into an inference runtime. Fresh seeds, disjoint from
+# seeds.toml. x1dev is for engineering choices; x1heldout is scored once, after the selected
+# configuration is frozen in docs/evaluation/attribution_x1/selection.json.
+# Coverage: vessel source present (F02), dense unrelated traffic (F02 dense), absent AIS source
+# (F03), wrong-time vessel and AIS gap at the release (F04), similar competing vessels (F06),
+# non-vessel stationary seep (F07 a), source-free look-alike (F07 b). Every case has forcing
+# mismatch (environmental uncertainty) from the generator.
+
+[[x1dev]]
+family = "F02"
+seed = 7102001
+[[x1dev]]
+family = "F02"
+seed = 7102002
+[[x1dev]]
+family = "F02"
+seed = 7102003
+[[x1dev]]
+family = "F02"
+seed = 7102004
+[[x1dev]]
+family = "F02"
+variant = "dense"
+seed = 7102005
+[[x1dev]]
+family = "F02"
+variant = "dense"
+seed = 7102006
+[[x1dev]]
+family = "F03"
+seed = 7103007
+[[x1dev]]
+family = "F03"
+seed = 7103008
+[[x1dev]]
+family = "F03"
+seed = 7103009
+[[x1dev]]
+family = "F03"
+seed = 7103010
+[[x1dev]]
+family = "F04"
+seed = 7104011
+[[x1dev]]
+family = "F04"
+seed = 7104012
+[[x1dev]]
+family = "F04"
+seed = 7104013
+[[x1dev]]
+family = "F06"
+seed = 7106014
+[[x1dev]]
+family = "F06"
+seed = 7106015
+[[x1dev]]
+family = "F06"
+seed = 7106016
+[[x1dev]]
+family = "F07"
+variant = "a"
+seed = 7107017
+[[x1dev]]
+family = "F07"
+variant = "a"
+seed = 7107018
+[[x1dev]]
+family = "F07"
+variant = "b"
+seed = 7107019
+[[x1dev]]
+family = "F07"
+variant = "b"
+seed = 7107020
+[[x1heldout]]
+family = "F02"
+seed = 9102001
+[[x1heldout]]
+family = "F02"
+seed = 9102002
+[[x1heldout]]
+family = "F02"
+seed = 9102003
+[[x1heldout]]
+family = "F02"
+seed = 9102004
+[[x1heldout]]
+family = "F02"
+seed = 9102005
+[[x1heldout]]
+family = "F02"
+seed = 9102006
+[[x1heldout]]
+family = "F02"
+variant = "dense"
+seed = 9102007
+[[x1heldout]]
+family = "F02"
+variant = "dense"
+seed = 9102008
+[[x1heldout]]
+family = "F02"
+variant = "dense"
+seed = 9102009
+[[x1heldout]]
+family = "F02"
+variant = "dense"
+seed = 9102010
+[[x1heldout]]
+family = "F03"
+seed = 9103011
+[[x1heldout]]
+family = "F03"
+seed = 9103012
+[[x1heldout]]
+family = "F03"
+seed = 9103013
+[[x1heldout]]
+family = "F03"
+seed = 9103014
+[[x1heldout]]
+family = "F03"
+seed = 9103015
+[[x1heldout]]
+family = "F04"
+seed = 9104016
+[[x1heldout]]
+family = "F04"
+seed = 9104017
+[[x1heldout]]
+family = "F04"
+seed = 9104018
+[[x1heldout]]
+family = "F04"
+seed = 9104019
+[[x1heldout]]
+family = "F06"
+seed = 9106020
+[[x1heldout]]
+family = "F06"
+seed = 9106021
+[[x1heldout]]
+family = "F06"
+seed = 9106022
+[[x1heldout]]
+family = "F06"
+seed = 9106023
+[[x1heldout]]
+family = "F07"
+variant = "a"
+seed = 9107024
+[[x1heldout]]
+family = "F07"
+variant = "a"
+seed = 9107025
+[[x1heldout]]
+family = "F07"
+variant = "a"
+seed = 9107026
+[[x1heldout]]
+family = "F07"
+variant = "b"
+seed = 9107027
+[[x1heldout]]
+family = "F07"
+variant = "b"
+seed = 9107028
+[[x1heldout]]
+family = "F07"
+variant = "b"
+seed = 9107029

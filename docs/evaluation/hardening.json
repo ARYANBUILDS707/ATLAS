@@ -1,0 +1,44 @@
+{
+ "offline_truth_isolation": {
+  "truth_read": "denied (PermissionError)",
+  "outbound_network": "denied (PermissionError: [Errno 1] Operation not permitted)",
+  "job": "SUCCEEDED",
+  "decision": "AMBIGUOUS",
+  "integrity": "VERIFIED",
+  "seconds": 23.1,
+  "passed": true,
+  "checked_at": "2026-12-14T19:04:28Z",
+  "wall_s": 23.1
+ },
+ "database_outage": {
+  "container": "atlas-hardening-db",
+  "ready_before": true,
+  "unready_during_outage": true,
+  "outage_body": {
+   "status": "not_ready",
+   "checks": {
+    "database": "unavailable",
+    "postgis": "unavailable"
+   }
+  },
+  "liveness_during_outage": 200,
+  "ready_after_recovery": true,
+  "cases_after_recovery": 200,
+  "passed": true,
+  "checked_at": "2026-12-14T19:05:03Z",
+  "wall_s": 20.6
+ },
+ "restart_recovery": {
+  "cancel_state": "CANCELLED",
+  "cancel_decision_http": 409,
+  "killed_with_job": "998a36ed-36a9-49bb-8d81-5de19c641d21",
+  "interrupted_job_after_restart": {
+   "state": "FAILED",
+   "error_code": "INTERRUPTED"
+  },
+  "new_job_after_restart": "SUCCEEDED",
+  "passed": true,
+  "checked_at": "2026-12-14T19:05:35Z",
+  "wall_s": 25.4
+ }
+}

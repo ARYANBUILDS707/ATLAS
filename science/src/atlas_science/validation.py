@@ -53,6 +53,12 @@ _LIMITATIONS = tuple(Limitation(code=code, statement=statement) for code, statem
     ("SHARED_MODEL_CONSISTENCY",
      "Forward testing reuses the backtracking transport model and is not independent "
      "verification."),
+    ("HELD_OUT_FALSE_SUPPORTED_LEADS",
+     "Held-out evaluation: 3 of 16 synthetic cases produced a false supported lead, including "
+     "both non-vessel cases; 1 of 9 source-present cases produced a correct one."),
+    ("SEED_SENSITIVITY",
+     "On development cases, changing only the random seed changed the decision in 3 or 4 of 9 "
+     "runs."),
     ("SMALL_SLICK_RASTERIZATION",
      "A slick containing no 1 km cell centre cannot be forward tested."),
 ))

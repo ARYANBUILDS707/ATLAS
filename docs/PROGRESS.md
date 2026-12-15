@@ -19,12 +19,12 @@ A test is PASS only with recorded evidence.
 | M2.3 AIS ingestion and matching | P0 | COMPLETE, approved and merged |
 | M3.1 Ranking, anomalies, abstention | P0 | COMPLETE, approved and merged |
 | M3.2 Forward consistency | P0 | Implementation COMPLETE (uncommitted); scientific validation FAILED |
-| M3.3 Forward forecasting | P1 | NOT STARTED |
-| M3.4 Job execution and run API | P0 | NOT STARTED |
-| M4.1 Dashboard and timeline | P0 | NOT STARTED |
-| M4.2 SAR extraction and data integration | P1 | NOT STARTED |
-| M4.3 Evidence reports and integrity | P0 | NOT STARTED |
-| M5.1 Evaluation, integration, release | P0 | NOT STARTED |
+| M3.3 Forward forecasting | P1 | Implemented and tested (uncommitted); drift accuracy not evaluated |
+| M3.4 Job execution and run API | P0 | Implemented and tested (uncommitted) |
+| M4.1 Dashboard and timeline | P0 | Implemented and tested (uncommitted) |
+| M4.2 SAR extraction and data integration | P1 | Implementation approved (uncommitted). Classical detection default; pretrained model and multi-scale classical (x1) experimental. Detection validation PARTIAL. Two real matched cases loaded (MC20, Florida 2024-08-16); neither has an accepted observation |
+| M4.3 Evidence reports and integrity | P0 | Implemented and tested (uncommitted) |
+| M5.1 Evaluation, integration, release | P0 | Evaluation complete (uncommitted); scientific validation FAILED |
 
 **Scientific validation status: FAILED. Complete scientific MVP acceptance: NOT MET** (F03, F07,
 AC09). `SUPPORTED_LEADS` is experimental algorithm output (C19).
@@ -378,32 +378,154 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
 - **Scientific validation: FAILED. Complete scientific MVP acceptance: NOT MET.** F03, F07 and
   AC09 remain FAIL.
 
+## M3.4 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+| Check | Result |
+|---|---|
+| `backend/tests/test_runs_api.py`: full run through a real spawned worker, refusals, cancellation queued and running, single claim, timeout, failure, input change, queue bound, restart recovery, worker crash, artifact allowlist | 14 of 14 PASS |
+| `science` 365 of 365; `backend` 297 of 297 | PASS |
+| Live API on 8001 against the `atlas` database, `scripts/demo_investigation.py` on development case `3b6da7f53ef1` | `SUCCEEDED` in 5.3 s; `AMBIGUOUS`; validation `FAILED` |
+
+No migration was needed. The `atlas` database now holds that demo case.
+
+## M4.1 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+| Check | Result |
+|---|---|
+| `pnpm typecheck`, `pnpm lint`, production build | PASS |
+| `e2e/dashboard.spec.ts`: upload to evidence on a real job; invalid upload and refused preflight; cancellation | 3 of 3 PASS |
+| `e2e/smoke.spec.ts` | 2 of 2 PASS |
+| `e2e/outage.spec.ts` | NOT RUN (opt-in) |
+
+Screenshots: `docs/screenshots/dashboard-*.png`, produced by the browser tests from synthetic data.
+Accessibility was not audited beyond labelled controls and keyboard timeline use.
+
+## M4.2 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+Overnight: classical extractor and provider adapters. Then the pretrained model (D99-D105):
+selection in [research/pretrained_sar_models.md](../research/pretrained_sar_models.md).
+
+| Check | Result |
+|---|---|
+| Model: TideTrace U-Net++, MIT, revision `1e69cb7`, SHA-256 `3cd5d7fd…`, `weights_only=True`, strict load of 492 tensors | PASS |
+| Restricted loading refuses a checkpoint whose payload calls arbitrary code (payload confirmed to run when unrestricted) | PASS |
+| Preprocessing equals the weights' own code on test arrays; tiling and stitching exact for a constant network | PASS |
+| Input contract: band identities, water band, units per band, no-data, model size and resolution; VH median not below VV is a warning (D106) | PASS |
+| Real Sentinel-1 crop: deterministic inference, masks on the input grid, candidates inside the footprint | PASS |
+| `science/tests/test_sar.py` 21, `test_sar_model.py` 10 (with the `ml` extra) | PASS |
+| `backend/tests/test_detection_api.py` 6: detector list, VV/VH required, real crop through the model in a worker, missing model reported as failure with no classical substitute | PASS |
+| Browser: pretrained run on the real crop names the detector; classical result never labelled AI; full-scene screenshots | PASS |
+| MPS | Not used: differs from CPU on real input (D102) |
+| Real scene, Task F: [docs/evaluation/sar_real_mc20/](evaluation/sar_real_mc20/README.md) | RAN, no labels |
+| Independent evaluation: [docs/evaluation/sar_nga_spill.md](evaluation/sar_nga_spill.md) | PARTIAL |
+| Real ERA5, Copernicus Marine or AIS files | NOT RUN |
+
+**Evaluation, 60 NGA-Spill tiles (oil pixels):** model candidates IoU 0.231, precision 1.000, recall
+0.231, Dice 0.376; classical IoU 0.376, precision 0.749, recall 0.430, Dice 0.546. Clean-scene and
+look-alike false alarms NOT EVALUATED. On this sample the model is not better than the classical
+detector.
+
+**Cost on this M1 (8 GB), CPU:** model load 0.2-2.3 s; 4.3 s median per 515 px tile; 35-60 s for a
+2371 × 2353 scene (36 tiles); peak process memory 1.37-1.42 GB. Weights 26.6 MB; `backend/.venv`
+1.1 GB with PyTorch.
+
+New dependencies: `science` extra `ml` (`torch` 2.15, `segmentation-models-pytorch` 0.6), required by
+the backend. Weights are outside Git (`models/`). Real raster and NGA tiles are in ignored
+`data/raw/`; the 1 MB real crop is a fixture (`data/sar/`).
+
+### M4.2 closure (2026-12-14)
+
+| Item | Outcome |
+|---|---|
+| VH-darker rule | Was a scene-median refusal, never per pixel; now a recorded warning with both medians (D106) |
+| Edge and tile-grid artefacts | Measured on the real scene and documented; evaluated implementation unchanged; any remedy is a separate version (D108) |
+| Original evaluation | Kept unchanged, including the unfavourable model metrics |
+| Look-alike, calibration, training overlap, clean-scene false alarms | Disclosed in model limitations (API and dashboard), research record and evaluation record |
+| Analyst review | AI candidates enter only as pending slicks; runs refuse unreviewed slicks (tested) |
+| Real crop licence | Copernicus legal notice read: redistribution and modification allowed with "Contains modified Copernicus Sentinel data 2023" (D109) |
+| Model pin | Full revision and SHA-256 re-verified; fresh fetch byte-identical; locks checked |
+| Reported configuration | Every result carries `detector.inference` (device, threads, tiles, overlap, normalization, fill, libraries; classical thresholds); `GET /detectors` marks default and experimental |
+| Default | Classical; pretrained labelled experimental (D107) |
+
+## Real matched data, MC20 (2026-12-14, uncommitted)
+
+[REAL_DATA_INTEGRATION.md](REAL_DATA_INTEGRATION.md). **All inputs attached; investigation NOT RUN,
+waiting for the owner's annotation and acceptance.**
+
+| Item | Result |
+|---|---|
+| Sentinel-1 scene and metadata | Done (M4.2) |
+| NOAA AIS, 23-24 Sep 2023: 683 MB downloaded and hashed; 533,193 reports, 1,390 MMSIs kept | Done |
+| AIS through existing adapter and real API (3 parts; 533,182 accepted) | PASS |
+| Real AIS excerpt test (`science/tests/test_providers.py`) | PASS |
+| ERA5 10 m wind | Downloaded by the owner (was blocked on accounts) |
+| Copernicus Marine hourly surface currents | Downloaded by the owner (was blocked on accounts) |
+| Observation polygon | Owner action: no candidate found the visible streaks; nothing annotated or accepted for the owner |
+| Real-forcing preflight, investigation, report, package | NOT RUN |
+| UNVERIFIED CANDIDATE LEAD presentation (D110): API, package, report, dashboard | PASS (`test_evidence.py`, browser test on F03) |
+| Owner-downloaded ERA5 and Copernicus Marine files: hashes, variables, times, grids, units, masks | PASS |
+| Adapter defect (65 coastal water nodes lost) fixed and tested; re-normalized `atlas_forcing_v2.nc` uploaded to the real case | PASS (D116) |
+| AIS in the case: 533,182 accepted, 1,390 MMSIs, all three parts used | PASS |
+| Forcing figures: wind, currents, coverage, mask | Done |
+| Manual annotation workflow (display, drawing, coverage, export, pending review) | PASS (science, backend, browser) |
+| Slick annotation and acceptance | **Owner action** |
+| Real investigation, report, package | NOT RUN |
+
+## M4.3 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+| Check | Result |
+|---|---|
+| `backend/tests/test_evidence.py`: export set, run association, validation status, six tamper cases, rewritten manifest, standalone verifier, altered stored file | 12 of 12 PASS |
+| `backend` 311 of 311; browser suite 6 of 6 (report and package download) | PASS |
+| Rendered PDF pages inspected; five layout and content defects fixed | PASS |
+
+New dependencies: `reportlab`, `matplotlib` (V3 p4). Packages are not signed.
+
+## M3.3 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+| Check | Result |
+|---|---|
+| `science/tests/test_forecast.py`: 12 h drift distance, 6 h fallback, two unavailable cases, land loss, repeatability, cancellation | PASS; science 392 of 392 |
+| `backend/tests/test_forecast_api.py`: unavailable on development forcing, available on the extension, scores unchanged, package contents | 2 of 2 PASS; backend 313 of 313 |
+| Browser suite, including the drift control | 7 of 7 PASS (outage test not run) |
+
+All development forcing ends under 2 h after the observation, so forward drift is UNAVAILABLE on it.
+The available path is exercised only with a synthetic extension (`frontend/e2e/fixtures/`) that
+repeats the last field. **No forward-drift accuracy has been evaluated.**
+
+Defect fixed: a job poll answered late could show a cancelled job as RUNNING (M4.1 run panel).
+
+## M5.1 verification (2026-12-14, branch `feature/job-execution`, uncommitted)
+
+Full results and method: [evaluation/RESULTS.md](evaluation/RESULTS.md). Synthetic data only.
+
+| Check | Result |
+|---|---|
+| Held-out, 16 cases, run once after the freeze record | False supported lead 3/16; correct 1/9; Recall@1 4/9; Recall@3 8/9 |
+| Baselines B1-B4 and two ablations on identical cases | ATLAS ≈ B4; forward testing changed no ranking metric |
+| Sensitivity, development, 7 variants | Changing the seed changed 3-4 of 9 decisions |
+| Final suites: science 392, backend 313, evaluation 39, browser 7 | PASS; outage browser test NOT RUN |
+| Typecheck, lint, production build, `uv lock --check` ×3, `alembic check`, fixtures, V3 PDF hash | PASS |
+
 ## Scientific tests
 
-| Item | Result | Evidence |
+| Item | Status | Evidence |
 |---|---|---|
-| F01 | PASS | M2.1: analytical and stationary behaviour (p15) on both development variants; the end-to-end path through matching and forward testing is M3.2 |
-| F02 | PARTIAL | M3.2: measured on 2 development cases; the source is not ranked first in either (below) |
-| F03 | FAIL | M3.2: with the source absent, a wrong-time vessel got `SUPPORTED_LEADS` (expected `UNKNOWN_SOURCE`) |
-| F04 | PARTIAL | M3.2: development case returns `UNKNOWN_SOURCE`, no wrong-time or gap-only support; held-out not run |
-| F05 | PASS | M1.3: the three development variants are blocked by preflight; no held-out F05 case |
-| F06 | PARTIAL | M3.2: development case `AMBIGUOUS` with source and companions visible; held-out not run |
-| F07 | FAIL | M3.2: look-alike `UNKNOWN_SOURCE`; seep `AMBIGUOUS`, expected unknown or blocked. Neither gave a lead |
-| B1 | NOT RUN | |
-| B2 | NOT RUN | |
-| B3 | NOT RUN | |
-| B4 | NOT RUN | |
-| AC01 | PASS | M1.2: invalid polygons and times rejected, metrics checked against reference geometries (`science/tests/test_geometry.py`, `backend/tests/test_slicks_api.py`) |
-| AC02 | PASS | M1.3: insufficient space or time, gaps and missing values blocked (`science/tests/test_preflight.py`, `backend/tests/test_forcing_api.py`) |
-| AC03 | PASS | M2.1: 32 constant-velocity cases over 12 h against rhumb-line solutions, worst 0.0002 m; zero velocity exactly stationary (`science/tests/test_transport.py`) |
-| AC04 | PASS | M2.2: finite non-negative mass, valid slices sum to 1 within 1e-6, survival recorded (`science/tests/test_backtrack.py`) |
-| AC05 | PARTIAL | No extrapolation (M2.3); F04 wrong-time vessel refused, but a wrong-time vessel was supported in F03 |
-| AC06 | NOT RUN | |
-| AC07 | PASS | M3.2: identical masks IoU 1, disjoint 0, empty invalid (`science/tests/test_forward.py`) |
-| AC08 | NOT RUN | |
-| AC09 | FAIL | M3.2: F06 ambiguous as expected, but the F03 unknown case forced a source |
-| AC10 | NOT RUN | |
-| AC11 | NOT RUN | |
+| F01 | PASS | Analytic and stationary behaviour (M2.1) |
+| F02 | PASS | Measured; Recall@1 4/6 held-out |
+| F03 | **FAIL** | Held-out 1/3 false supported lead, 0/3 unknown |
+| F04 | PASS | No supported lead: held-out 2/2, development 1/1 |
+| F05 | PASS | 3 development cases blocked; no held-out case |
+| F06 | PASS | Held-out 3/3 ambiguous |
+| F07 | **FAIL** | Held-out 2/2 `SUPPORTED_LEADS` |
+| B1-B4 | PASS | Measured in M5.1 |
+| AC01-AC04, AC07 | PASS | M1.2, M1.3, M2.1, M2.2, M3.2 tests |
+| AC05 | PARTIAL | A wrong-time vessel was supported in development F03 |
+| AC06 | PASS | 9/9 repeated runs identical |
+| AC08 | PASS | Variations run and reported; results unstable |
+| AC09 | **FAIL** | F03 and F07 forced a source |
+| AC10 | PASS | Tamper tests, browser tests |
+| AC11 | PARTIAL | End to end on the laptop; network not physically disabled |
 
 ## Defects
 
@@ -420,12 +542,11 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
 - Land is resolved only to the forcing grid; the synthetic fixtures contain no coastline, so land
   behaviour is tested on code-built fields only.
 - A passing preflight does not guarantee particles stay inside the domain; the solver records exits.
-- Preflight is not yet called by any job, and is not stored beyond its audit event.
+- A preflight refusal is stored only as an audit event.
 - The solver has not been compared with truth under variable forcing; that needs backtracking and
   origin surfaces (M2.2) and is measured in M5.1.
 - Transport runs only within the preflighted window before the observation; forecasting beyond it
   needs its own preflight (M3.3).
-- No executor runs the solver or backtracking; neither is reachable through the API (M3.4).
 - With about 1000 particles on 1 km cells, slices are sparse and noisy.
 - Results are conditional on the transport model and the stated uncertainty ranges; regions are not
   calibrated, and on development cases the 50% region often misses the true release position.
@@ -434,7 +555,6 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
   be evaluated against that.
 - One speed cap for all vessels: the AIS contract carries no vessel class.
 - "Other vessels reporting" during a gap counts only vessels retrieved for the run.
-- Correlation, ranking and backtracking have no job or endpoint until M3.4.
 - Rank flips or eligibility instability affect 6 of 9 development cases; each prevents a supported
   lead.
 - Forward consistency does not reliably separate the source from other vessels; a supported lead can
@@ -442,9 +562,7 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
 - Slicks containing no 1 km cell centre cannot be forward tested.
 - `BLOCKED` results from failed preflight are not stored as runs.
 - Land behaviour is tested on code-built fields only; segments are straight in lon/lat.
-- The eligibility gate has no caller yet. The execution workflow must call it and re-check the slick
-  under a row lock when creating a job; the database does not enforce it.
-- No frontend for upload or review (M4.1); CORS still allows `GET` only.
+- Slick eligibility is enforced by admission and the job, not by the database.
 - Rejected uploads are not audited. There is no authentication, so audit events name no person.
 - A crash between publishing a file and committing can leave an unreferenced file in `artifacts/`.
 - `installations.geojson` intake is deferred (D44).
@@ -457,17 +575,19 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
 - F05a (short time coverage) could also be handled by an explicit horizon reduction (p7).
 - Byte-identical regeneration is expected only on the same platform and locked versions.
 
-- Only case endpoints exist. Assets, slicks, runs, jobs and candidates have tables and schemas but
-  no API; no executor, artifact store or data provider is implemented.
 - References inside JSONB (input snapshots, evidence) are not checked by the database.
 - Triggers do not stop `TRUNCATE` or a database owner who disables them.
 - `alembic check` does not compare check constraints or triggers.
 - A computed decision can still be overwritten until publication is implemented (D31); job transition rules are enforced in Python only.
-- CORS allows `GET` only; browser-side case creation needs that widened when the UI requires it.
 - Offset pagination can shift if cases are added between page requests.
 
-- No matched real incident, Indian historical AIS rights, trained SAR weights or empirical
-  accuracy (V3 p19).
+- No matched real incident or Indian historical AIS rights (V3 p19). Pretrained SAR weights are
+  third-party (MIT) with one bounded ATLAS evaluation; no general accuracy claim.
+- Pretrained SAR model: binary in practice (look-alike untrained); misses about three quarters of
+  labelled oil on the NGA-Spill sample; marks sea beside large no-data areas and on mostly-empty
+  tiles as oil; trained on sigma0 of undocumented noise handling; CPU only.
+- `segmentation-models-pytorch` warns that `timm-` encoder names are deprecated; a future release
+  may need the `tu-` name and a key mapping.
 - The 96-hour start time is not recorded.
 - Database image is community-published and self-described as experimental on arm64 (D20).
 - The image also installs `postgis_topology`, `postgis_tiger_geocoder` and `fuzzystrmatch`.
@@ -482,6 +602,20 @@ Recorded for the current methodology (`atlas-v3/config-1.2/rules-c18`):
 - Truth isolation is enforced only when the API runs in a container.
 - Synthetic results will not be real-world validation.
 - Recalibration is deferred until after the application integration milestones (D79).
-- The validation status contract is defined but nothing serves or displays it yet (M3.4, M4.1, M4.3).
+- The validation status is served and displayed; evidence reports do not exist yet (M4.3).
 - With more tied vessels than the forward budget, which of them are tested follows vessel ID; the
   rest stay plausible untested.
+
+## Final sprint (2026-12-15, uncommitted)
+
+Details: `docs/FINAL_HANDOVER.md`, `docs/FINAL_SPRINT_PROGRESS.md`, D118-D122.
+
+| Item | Result |
+|---|---|
+| SAR x1 variants: development 40 tiles, held-out 60 tiles (NGA-Spill) | Multi-scale classical: held-out IoU 0.55 vs 0.33 (original), precision 0.85 vs 0.94. Pretrained variants: no change. Clean-scene and look-alike rates NOT EVALUATED |
+| Edge artefact, real scenes | Not fixed by no-data-aware stitching (negative result) |
+| Second real case (Florida, NOAA MPSR) | Loaded with SAR, AIS and forcing; preflight diagnostic PASS; no defensible automatic candidate; no slick accepted |
+| Benchmark detection demo (NGA-Spill development tile) | 1 candidate, IoU 0.74 with the published label (demonstration only) |
+| Attribution x1 study | See FINAL_HANDOVER |
+| Hardening: offline and truth-denied run, DB outage, kill and restart, static integrity checks | PASS (`docs/evaluation/hardening.json`, `static_checks.json`) |
+| Frontend redesign: basemaps, workflow steps, collapsible panels, detector cards, candidate table | Implemented; browser results in FINAL_HANDOVER |

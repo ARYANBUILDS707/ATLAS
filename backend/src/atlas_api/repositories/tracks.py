@@ -1,5 +1,6 @@
 """Accepted AIS observations of the vessels relevant to a domain and time window (V3 p10)."""
 
+import hashlib
 import uuid
 from datetime import datetime, timedelta
 
@@ -68,3 +69,12 @@ def label_counts(session: Session, case_id: uuid.UUID) -> dict[str, int]:
 def asset_hashes(session: Session, case_id: uuid.UUID, ids: set[uuid.UUID]) -> dict[str, str]:
     query = select(Asset.id, Asset.sha256).where(Asset.case_id == case_id, Asset.id.in_(ids))
     return {str(i): digest for i, digest in session.execute(query)}
+
+
+def accepted_digest(session: Session, case_id: uuid.UUID) -> str:
+    """Identifies the set of accepted observations: observations never change, only their label."""
+    query = select(AisPoint.id).where(AisPoint.case_id == case_id, AisPoint.status == "accepted")
+    digest = hashlib.sha256()
+    for point_id in session.scalars(query.order_by(AisPoint.id).execution_options(yield_per=5000)):
+        digest.update(point_id.bytes)
+    return digest.hexdigest()

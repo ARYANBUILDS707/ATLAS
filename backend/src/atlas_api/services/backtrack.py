@@ -9,6 +9,7 @@ decision stays empty: no attribution has been made.
 
 import hashlib
 import uuid
+from collections.abc import Callable
 
 from atlas_science.artifacts import build_artifacts, dependency_versions
 from atlas_science.backtrack import backtrack
@@ -66,8 +67,15 @@ def backtrack_stored_case(
     forcing_asset_id: uuid.UUID,
     config: ScientificConfig,
     seed: int,
+    *,
+    run_id: uuid.UUID | None = None,
+    should_cancel: Callable[[], bool] | None = None,
 ) -> uuid.UUID:
-    """Return the run ID. Raises RunRefused, PreflightFailed, NotFound or Rejected."""
+    """Return the run ID. Raises RunRefused, PreflightFailed, NotFound or Rejected.
+
+    With `run_id` the results fill a run already admitted with these inputs; its snapshot is
+    immutable and is the provenance recorded in the artifacts.
+    """
     if not 0 <= seed < 2**63:
         raise _invalid("must be a non-negative 63-bit integer", "seed")
     require_eligible_slick(engine, case_id, slick_id)  # records the attempt if refused
@@ -80,7 +88,8 @@ def backtrack_stored_case(
 
     try:  # computation happens outside any database transaction
         result = backtrack(
-            NetcdfForcingProvider(content).field, geometry, observed_at, config, seed
+            NetcdfForcingProvider(content).field, geometry, observed_at, config, seed,
+            should_cancel=should_cancel,
         )
     except PreflightFailed as error:
         with Session(engine) as session, session.begin():
@@ -92,7 +101,12 @@ def backtrack_stored_case(
             ))
         raise
 
-    run_id = uuid.uuid4()
+    admitted = run_id is not None
+    if admitted:
+        with Session(engine) as session:
+            snapshot = session.get(Run, run_id).input_snapshot
+    else:
+        run_id = uuid.uuid4()
     files = build_artifacts(result, snapshot)
     published: list[str] = []
     refused = False
@@ -111,20 +125,30 @@ def backtrack_stored_case(
                         "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
                     }
                 quality = result.density.quality
-                session.add(Run(
-                    id=run_id,
-                    case_id=case_id,
-                    slick_id=slick_id,
-                    config=config.model_dump(mode="json"),
-                    config_schema_version=config.schema_version,
-                    config_hash=config.sha256(),
-                    input_snapshot=snapshot,
-                    input_hash=hashlib.sha256(canonical_json(snapshot).encode()).hexdigest(),
-                    seed=seed,
+                computed = dict(
                     dependency_versions=dependency_versions(),
                     quality={q.name.lower(): int((quality == q).sum()) for q in Quality},
                     summary={"kind": "backtrack", "artifacts": artifacts},
-                ))
+                )
+                if admitted:
+                    run = session.get(Run, run_id, with_for_update=True)
+                    if run.summary:
+                        raise Rejected(409, "conflict", "this run already has results")
+                    run.quality, run.summary = computed["quality"], computed["summary"]
+                else:
+                    session.add(Run(
+                        id=run_id,
+                        case_id=case_id,
+                        slick_id=slick_id,
+                        config=config.model_dump(mode="json"),
+                        config_schema_version=config.schema_version,
+                        config_hash=config.sha256(),
+                        input_snapshot=snapshot,
+                        input_hash=hashlib.sha256(
+                            canonical_json(snapshot).encode()).hexdigest(),
+                        seed=seed,
+                        **computed,
+                    ))
                 session.flush()
                 session.add(AuditEvent(
                     case_id=case_id, run_id=run_id, slick_id=slick_id,

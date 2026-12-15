@@ -1,0 +1,2666 @@
+{
+ "fwd1000": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.24931574295602016,
+   "seconds": [
+    6.055,
+    6.847,
+    5.024
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.20294576718031312,
+   "seconds": [
+    4.152,
+    2.294,
+    3.416
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.08196184391621464,
+   "seconds": [
+    1.42,
+    1.343,
+    1.498
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2672985941327447,
+   "seconds": [
+    8.876,
+    8.245,
+    12.046
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.32962255705786936,
+   "seconds": [
+    5.641,
+    4.385,
+    4.909
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.07245908371084109,
+   "seconds": [
+    3.404,
+    4.347,
+    4.603
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.15921568786311582,
+   "seconds": [
+    4.379,
+    8.84,
+    11.981
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.31594317284883927,
+   "seconds": [
+    28.904,
+    12.356,
+    11.081
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.35902921827280326,
+   "seconds": [
+    7.205,
+    8.976,
+    6.399
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.22728565327959946,
+   "seconds": [
+    8.472,
+    2.364,
+    3.232
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2616000493892398,
+   "seconds": [
+    2.105,
+    2.02,
+    2.005
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.35074927974164954,
+   "seconds": [
+    1.324,
+    1.793,
+    1.357
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.29414123439324485,
+   "seconds": [
+    3.762,
+    4.536,
+    2.594
+   ],
+   "supported_agree": true
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.159767166241275,
+   "seconds": [
+    0.824,
+    0.886,
+    0.839
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.2976849500917691,
+   "seconds": [
+    5.227,
+    5.51,
+    5.943
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.33545862765176776,
+   "seconds": [
+    1.558,
+    1.64,
+    1.577
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.24190467998502116,
+   "seconds": [
+    1.825,
+    2.592,
+    2.368
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.28430181375843405,
+   "seconds": [
+    3.236,
+    3.12,
+    3.994
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.31003254437318234,
+   "seconds": [
+    1.863,
+    1.845,
+    1.861
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.1896977440292837,
+   "seconds": [
+    3.985,
+    2.489,
+    4.016
+   ],
+   "supported_agree": false
+  }
+ },
+ "grid500": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.16590127346043435,
+   "seconds": [
+    14.859,
+    11.843,
+    12.703
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.15752817538304384,
+   "seconds": [
+    10.908,
+    9.591,
+    10.634
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.09395967860653309,
+   "seconds": [
+    7.411,
+    7.509,
+    11.015
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.1703790016411817,
+   "seconds": [
+    17.114,
+    15.134,
+    17.005
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.17525293829680302,
+   "seconds": [
+    21.586,
+    18.985,
+    21.9
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.06185122051090596,
+   "seconds": [
+    11.152,
+    10.325,
+    12.945
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.15297922095731817,
+   "seconds": [
+    12.697,
+    12.342,
+    17.209
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.21532095825669542,
+   "seconds": [
+    35.715,
+    31.775,
+    30.557
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.2140561440865837,
+   "seconds": [
+    28.638,
+    25.894,
+    22.235
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.19420880693374531,
+   "seconds": [
+    10.195,
+    9.978,
+    10.741
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.1774179761458006,
+   "seconds": [
+    12.036,
+    9.592,
+    9.245
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.20737142202658804,
+   "seconds": [
+    12.44,
+    12.518,
+    12.036
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.18624354924888423,
+   "seconds": [
+    17.953,
+    21.448,
+    16.09
+   ],
+   "supported_agree": true
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.16740502180476668,
+   "seconds": [
+    5.332,
+    5.778,
+    5.426
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.22142369425327718,
+   "seconds": [
+    10.035,
+    12.929,
+    10.965
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.22087891030174236,
+   "seconds": [
+    11.256,
+    11.84,
+    10.754
+   ],
+   "supported_agree": true
+  },
+  "e5ba38717ea0": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.17043581191649496,
+   "seconds": [
+    8.024,
+    7.992,
+    7.585
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.21863134396420908,
+   "seconds": [
+    9.675,
+    9.118,
+    10.848
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.19521390861278226,
+   "seconds": [
+    10.091,
+    12.212,
+    9.831
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.1489714599004752,
+   "seconds": [
+    9.011,
+    7.772,
+    9.738
+   ],
+   "supported_agree": false
+  }
+ },
+ "m10_ppm400": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.32108329524427925,
+   "seconds": [
+    6.742,
+    6.925,
+    6.391
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.19276902065980842,
+   "seconds": [
+    4.877,
+    2.836,
+    3.65
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.08694980873596489,
+   "seconds": [
+    2.345,
+    2.502,
+    3.284
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2477296724485452,
+   "seconds": [
+    9.087,
+    6.168,
+    7.725
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3447321391365488,
+   "seconds": [
+    5.063,
+    4.9,
+    5.185
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.07281228832225946,
+   "seconds": [
+    3.463,
+    4.434,
+    4.628
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.17074162846366045,
+   "seconds": [
+    8.411,
+    4.29,
+    6.244
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.37070656534469754,
+   "seconds": [
+    6.399,
+    10.17,
+    8.574
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.408010115520503,
+   "seconds": [
+    7.976,
+    8.254,
+    6.533
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.24244640354049757,
+   "seconds": [
+    4.273,
+    3.217,
+    3.957
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3306742375270571,
+   "seconds": [
+    3.975,
+    3.615,
+    3.615
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.40853766743240927,
+   "seconds": [
+    1.745,
+    2.184,
+    1.731
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3317267754383309,
+   "seconds": [
+    12.355,
+    7.967,
+    6.346
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.190494390208589,
+   "seconds": [
+    1.346,
+    1.355,
+    1.333
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.29968835802558397,
+   "seconds": [
+    4.357,
+    4.268,
+    4.399
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.37500758107917015,
+   "seconds": [
+    2.122,
+    2.403,
+    2.253
+   ],
+   "supported_agree": true
+  },
+  "e5ba38717ea0": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.24082874090535003,
+   "seconds": [
+    2.126,
+    2.448,
+    2.306
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.29688612075528287,
+   "seconds": [
+    3.791,
+    3.082,
+    3.679
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.35999663178911123,
+   "seconds": [
+    2.044,
+    2.064,
+    2.463
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.15115226529351233,
+   "seconds": [
+    2.466,
+    3.22,
+    4.133
+   ],
+   "supported_agree": false
+  }
+ },
+ "m20_total1000": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.41908916345532166,
+   "seconds": [
+    4.095,
+    2.911,
+    4.245
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3139900565140615,
+   "seconds": [
+    2.45,
+    1.924,
+    1.468
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.24797637860798022,
+   "seconds": [
+    2.07,
+    1.44,
+    1.313
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.35222739841936745,
+   "seconds": [
+    6.967,
+    5.717,
+    8.691
+   ],
+   "supported_agree": false
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4202154954581978,
+   "seconds": [
+    4.943,
+    3.909,
+    4.311
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.22507589598203134,
+   "seconds": [
+    1.959,
+    3.139,
+    2.039
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2956096257416291,
+   "seconds": [
+    3.198,
+    3.645,
+    4.72
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.43098493368231716,
+   "seconds": [
+    12.111,
+    10.708,
+    20.578
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3477610204563299,
+   "seconds": [
+    7.234,
+    8.778,
+    6.816
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.368257295972405,
+   "seconds": [
+    4.69,
+    4.03,
+    4.567
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3959072944886808,
+   "seconds": [
+    2.571,
+    3.345,
+    3.151
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4283071455900308,
+   "seconds": [
+    1.272,
+    1.861,
+    1.319
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3470069332010404,
+   "seconds": [
+    6.063,
+    4.647,
+    4.674
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.23233242948240462,
+   "seconds": [
+    0.872,
+    0.96,
+    0.898
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3417796106140024,
+   "seconds": [
+    3.733,
+    3.875,
+    3.822
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3585212385556181,
+   "seconds": [
+    1.976,
+    2.074,
+    1.619
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.33222631099204597,
+   "seconds": [
+    1.633,
+    2.314,
+    2.916
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.33575809627661524,
+   "seconds": [
+    3.279,
+    3.3,
+    2.619
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.48699338559404187,
+   "seconds": [
+    1.704,
+    1.676,
+    1.271
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3767855450913486,
+   "seconds": [
+    2.537,
+    2.131,
+    2.076
+   ],
+   "supported_agree": false
+  }
+ },
+ "m40_ppm100": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5346267990796781,
+   "seconds": [
+    5.636,
+    6.306,
+    6.038
+   ],
+   "supported_agree": true
+  },
+  "250cc686cda5": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.46064463774730124,
+   "seconds": [
+    2.928,
+    2.421,
+    2.755
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.39435941943034936,
+   "seconds": [
+    2.439,
+    3.005,
+    2.226
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5378797145930235,
+   "seconds": [
+    6.223,
+    10.673,
+    7.766
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.6169386088530632,
+   "seconds": [
+    5.849,
+    5.025,
+    5.163
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3516812778960162,
+   "seconds": [
+    4.385,
+    4.075,
+    4.59
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4018573592527711,
+   "seconds": [
+    3.478,
+    5.943,
+    6.862
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4839332972508231,
+   "seconds": [
+    7.531,
+    7.628,
+    5.696
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5374362066257172,
+   "seconds": [
+    9.627,
+    10.265,
+    8.669
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5483973642210874,
+   "seconds": [
+    4.981,
+    6.001,
+    4.99
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5682935072172488,
+   "seconds": [
+    3.85,
+    4.382,
+    3.914
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5714162123762553,
+   "seconds": [
+    1.808,
+    2.231,
+    2.236
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.49814546647370234,
+   "seconds": [
+    9.615,
+    9.622,
+    9.415
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3695631349958607,
+   "seconds": [
+    1.393,
+    1.481,
+    1.392
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4713531410901895,
+   "seconds": [
+    9.671,
+    4.559,
+    4.304
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5111882342424148,
+   "seconds": [
+    2.134,
+    2.341,
+    2.235
+   ],
+   "supported_agree": true
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.44504273681567325,
+   "seconds": [
+    2.495,
+    2.777,
+    11.427
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5071694121801849,
+   "seconds": [
+    3.243,
+    3.303,
+    3.198
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.6115274510620461,
+   "seconds": [
+    2.159,
+    2.161,
+    1.7
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.48513554060211156,
+   "seconds": [
+    4.331,
+    9.356,
+    4.005
+   ],
+   "supported_agree": false
+  }
+ },
+ "m40_total1000": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.4969785011630438,
+   "seconds": [
+    5.006,
+    5.026,
+    4.22
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4214054930604779,
+   "seconds": [
+    1.91,
+    1.656,
+    1.15
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3431726507034727,
+   "seconds": [
+    1.466,
+    1.438,
+    1.397
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5164926192754057,
+   "seconds": [
+    5.394,
+    5.206,
+    5.394
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.5102771733948309,
+   "seconds": [
+    4.467,
+    4.147,
+    4.217
+   ],
+   "supported_agree": false
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3447043203866253,
+   "seconds": [
+    2.859,
+    3.336,
+    3.514
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3749860903486468,
+   "seconds": [
+    2.392,
+    4.968,
+    6.24
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4600644625126719,
+   "seconds": [
+    12.038,
+    8.739,
+    10.805
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.429863312412714,
+   "seconds": [
+    6.905,
+    8.616,
+    8.275
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.42706806435981803,
+   "seconds": [
+    5.793,
+    5.449,
+    3.615
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4968757652768349,
+   "seconds": [
+    3.101,
+    2.647,
+    2.643
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.452857918802065,
+   "seconds": [
+    1.246,
+    1.863,
+    3.162
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.4298226478703823,
+   "seconds": [
+    5.791,
+    8.792,
+    7.455
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.35793156231739326,
+   "seconds": [
+    0.892,
+    1.008,
+    0.947
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.42409984762945463,
+   "seconds": [
+    3.839,
+    3.225,
+    3.92
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.4495197826846234,
+   "seconds": [
+    1.647,
+    2.813,
+    1.645
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3652398575974998,
+   "seconds": [
+    2.179,
+    2.201,
+    2.008
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.471214718693322,
+   "seconds": [
+    3.44,
+    2.879,
+    2.755
+   ],
+   "supported_agree": false
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5058440250115257,
+   "seconds": [
+    2.16,
+    1.815,
+    1.293
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.44600703244897494,
+   "seconds": [
+    2.884,
+    2.83,
+    2.113
+   ],
+   "supported_agree": false
+  }
+ },
+ "m80_ppm100": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5707345704454683,
+   "seconds": [
+    7.845,
+    6.256,
+    5.749
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5014391155091069,
+   "seconds": [
+    4.992,
+    3.838,
+    3.144
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.48581455234366805,
+   "seconds": [
+    3.471,
+    3.521,
+    3.311
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.6236720769000232,
+   "seconds": [
+    7.738,
+    7.299,
+    8.8
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.6313561724449985,
+   "seconds": [
+    6.495,
+    6.689,
+    5.917
+   ],
+   "supported_agree": false
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4753568803666155,
+   "seconds": [
+    5.063,
+    5.208,
+    4.953
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4399053516343257,
+   "seconds": [
+    6.271,
+    6.125,
+    9.096
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5546437303090901,
+   "seconds": [
+    5.568,
+    6.013,
+    6.818
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5482712849729567,
+   "seconds": [
+    10.961,
+    10.18,
+    9.132
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5890854509012683,
+   "seconds": [
+    7.5,
+    6.904,
+    5.505
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.6609007576053583,
+   "seconds": [
+    4.978,
+    5.972,
+    4.788
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5363130520392463,
+   "seconds": [
+    2.834,
+    3.3,
+    2.606
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5672558545490017,
+   "seconds": [
+    9.565,
+    9.095,
+    8.412
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4913506730367931,
+   "seconds": [
+    2.253,
+    2.292,
+    2.218
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5509836359023925,
+   "seconds": [
+    5.393,
+    5.528,
+    6.479
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.5301169891071794,
+   "seconds": [
+    2.873,
+    3.496,
+    3.404
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5157866427293526,
+   "seconds": [
+    3.409,
+    3.724,
+    3.47
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5468317545611254,
+   "seconds": [
+    4.068,
+    4.111,
+    4.001
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.6276936057824151,
+   "seconds": [
+    3.065,
+    2.901,
+    3.333
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5683206414534376,
+   "seconds": [
+    4.272,
+    4.426,
+    4.165
+   ],
+   "supported_agree": true
+  }
+ },
+ "m80_total1040": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.48177967412325834,
+   "seconds": [
+    4.051,
+    4.404,
+    4.27
+   ],
+   "supported_agree": true
+  },
+  "250cc686cda5": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.45381519851692553,
+   "seconds": [
+    1.291,
+    2.28,
+    1.429
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.37801953035742075,
+   "seconds": [
+    1.426,
+    1.902,
+    1.752
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5366379329844547,
+   "seconds": [
+    8.253,
+    6.951,
+    7.572
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5008658067889892,
+   "seconds": [
+    4.886,
+    5.065,
+    5.581
+   ],
+   "supported_agree": false
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4027329272504038,
+   "seconds": [
+    2.534,
+    3.237,
+    5.067
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3783330344197402,
+   "seconds": [
+    3.89,
+    5.289,
+    4.962
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4838799504727953,
+   "seconds": [
+    8.875,
+    8.903,
+    8.224
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.459948448786503,
+   "seconds": [
+    6.28,
+    9.307,
+    7.323
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.45321762305481184,
+   "seconds": [
+    6.725,
+    5.924,
+    5.635
+   ],
+   "supported_agree": true
+  },
+  "67438109fa61": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.55137376770237,
+   "seconds": [
+    3.461,
+    3.479,
+    3.301
+   ],
+   "supported_agree": false
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.44403736116724346,
+   "seconds": [
+    1.269,
+    1.543,
+    1.474
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.49360450946642886,
+   "seconds": [
+    5.611,
+    6.855,
+    8.448
+   ],
+   "supported_agree": true
+  },
+  "bf752684f7bd": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.4106294255008142,
+   "seconds": [
+    0.946,
+    1.041,
+    0.97
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5135845303915878,
+   "seconds": [
+    3.93,
+    4.064,
+    5.012
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4017793074038571,
+   "seconds": [
+    1.648,
+    1.948,
+    1.842
+   ],
+   "supported_agree": true
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4086534177745949,
+   "seconds": [
+    2.117,
+    2.446,
+    2.045
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4851704204554834,
+   "seconds": [
+    2.796,
+    2.949,
+    2.916
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.5374027411043415,
+   "seconds": [
+    1.392,
+    2.142,
+    1.33
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4403091557675545,
+   "seconds": [
+    2.391,
+    2.323,
+    2.951
+   ],
+   "supported_agree": true
+  }
+ },
+ "strat_m10": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.3302410074100939,
+   "seconds": [
+    4.07,
+    6.14,
+    5.136
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.220463635062738,
+   "seconds": [
+    1.285,
+    2.331,
+    1.496
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.17775991811868727,
+   "seconds": [
+    1.506,
+    1.588,
+    1.24
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.33796275061100606,
+   "seconds": [
+    7.189,
+    6.432,
+    4.224
+   ],
+   "supported_agree": false
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.342396846882422,
+   "seconds": [
+    3.963,
+    4.196,
+    4.034
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.17947882092592457,
+   "seconds": [
+    3.01,
+    3.635,
+    3.705
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.2124209537935522,
+   "seconds": [
+    4.633,
+    4.482,
+    3.666
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.35535160858322196,
+   "seconds": [
+    6.646,
+    6.912,
+    7.43
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3395121206281793,
+   "seconds": [
+    5.967,
+    5.414,
+    6.191
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.2489446847097121,
+   "seconds": [
+    2.722,
+    2.898,
+    2.238
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4323352942307294,
+   "seconds": [
+    2.539,
+    2.08,
+    2.455
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3638228985662281,
+   "seconds": [
+    1.374,
+    1.274,
+    1.208
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.3563031933814528,
+   "seconds": [
+    3.938,
+    5.061,
+    5.752
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.17790320059118814,
+   "seconds": [
+    0.845,
+    0.809,
+    0.811
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.38041015307743,
+   "seconds": [
+    4.972,
+    3.822,
+    3.67
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.3063312033624249,
+   "seconds": [
+    1.571,
+    1.492,
+    1.505
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.2294194200626692,
+   "seconds": [
+    1.831,
+    1.58,
+    1.91
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.33764284177323406,
+   "seconds": [
+    2.658,
+    2.585,
+    2.842
+   ],
+   "supported_agree": false
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.3615838538679054,
+   "seconds": [
+    1.508,
+    2.015,
+    1.554
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3021089592785815,
+   "seconds": [
+    2.721,
+    1.924,
+    2.46
+   ],
+   "supported_agree": false
+  }
+ },
+ "strat_m40_total1000": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.49892273843126084,
+   "seconds": [
+    5.584,
+    5.991,
+    5.742
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.39932479649535113,
+   "seconds": [
+    1.937,
+    1.497,
+    1.903
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.40431010469912926,
+   "seconds": [
+    1.439,
+    1.613,
+    1.615
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.494344706213498,
+   "seconds": [
+    5.179,
+    6.374,
+    7.816
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5044246988892218,
+   "seconds": [
+    4.798,
+    4.555,
+    5.047
+   ],
+   "supported_agree": false
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.3601215104599472,
+   "seconds": [
+    4.036,
+    3.199,
+    3.533
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.4013531347290418,
+   "seconds": [
+    5.089,
+    7.645,
+    3.337
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5088119769321311,
+   "seconds": [
+    9.988,
+    9.41,
+    7.954
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4640898400608001,
+   "seconds": [
+    7.413,
+    7.496,
+    6.353
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.452928598083384,
+   "seconds": [
+    2.756,
+    3.058,
+    2.89
+   ],
+   "supported_agree": true
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5274866839852789,
+   "seconds": [
+    2.46,
+    2.981,
+    5.841
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5058447426426744,
+   "seconds": [
+    1.517,
+    1.591,
+    1.541
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4204642097913937,
+   "seconds": [
+    6.377,
+    6.835,
+    8.197
+   ],
+   "supported_agree": true
+  },
+  "bf752684f7bd": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.3876707921588598,
+   "seconds": [
+    0.929,
+    1.082,
+    0.935
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.47439558936181814,
+   "seconds": [
+    3.991,
+    3.953,
+    3.949
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.480683103356531,
+   "seconds": [
+    1.675,
+    1.648,
+    1.596
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4013269439166153,
+   "seconds": [
+    3.136,
+    2.126,
+    2.197
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5022041417077271,
+   "seconds": [
+    3.454,
+    2.855,
+    2.729
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5309700230080878,
+   "seconds": [
+    1.696,
+    2.177,
+    2.171
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4260366265875687,
+   "seconds": [
+    2.141,
+    2.328,
+    2.313
+   ],
+   "supported_agree": true
+  }
+ },
+ "strat_m80_total1040": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5594185056834969,
+   "seconds": [
+    6.029,
+    5.929,
+    7.349
+   ],
+   "supported_agree": true
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5191858617664151,
+   "seconds": [
+    1.31,
+    1.863,
+    2.765
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4876252390263539,
+   "seconds": [
+    1.576,
+    1.546,
+    1.786
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5153267905385227,
+   "seconds": [
+    6.712,
+    8.996,
+    10.775
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5066319403897133,
+   "seconds": [
+    5.967,
+    6.111,
+    6.361
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4410774885745637,
+   "seconds": [
+    3.431,
+    4.079,
+    3.407
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.46687915997696716,
+   "seconds": [
+    4.941,
+    2.841,
+    6.729
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5143446080779512,
+   "seconds": [
+    8.19,
+    8.102,
+    13.26
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.4980652458011009,
+   "seconds": [
+    6.427,
+    7.588,
+    8.325
+   ],
+   "supported_agree": false
+  },
+  "5455da834244": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5118071389968115,
+   "seconds": [
+    3.085,
+    2.865,
+    2.911
+   ],
+   "supported_agree": true
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.5577979067786938,
+   "seconds": [
+    4.516,
+    2.978,
+    4.265
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5224994399470713,
+   "seconds": [
+    1.715,
+    1.508,
+    1.578
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.5101261016322298,
+   "seconds": [
+    8.562,
+    6.843,
+    9.023
+   ],
+   "supported_agree": false
+  },
+  "bf752684f7bd": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.4835128892595533,
+   "seconds": [
+    0.961,
+    0.949,
+    1.005
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.4999898148695907,
+   "seconds": [
+    5.103,
+    5.197,
+    5.362
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.5392424881400081,
+   "seconds": [
+    1.571,
+    1.672,
+    1.657
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.48684209598954153,
+   "seconds": [
+    2.434,
+    2.339,
+    2.322
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5423695751998031,
+   "seconds": [
+    2.929,
+    2.947,
+    3.014
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.5585344012232564,
+   "seconds": [
+    2.253,
+    2.189,
+    2.16
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.5518827948865895,
+   "seconds": [
+    3.055,
+    3.782,
+    2.882
+   ],
+   "supported_agree": true
+  }
+ },
+ "v3_original": {
+  "092101974790": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.24931574295602016,
+   "seconds": [
+    4.742,
+    5.272,
+    3.935
+   ],
+   "supported_agree": false
+  },
+  "250cc686cda5": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.20294576718031312,
+   "seconds": [
+    2.314,
+    1.526,
+    1.808
+   ],
+   "supported_agree": true
+  },
+  "283f3f604ff1": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.08196184391621464,
+   "seconds": [
+    1.572,
+    1.846,
+    1.318
+   ],
+   "supported_agree": true
+  },
+  "2d0ca1523239": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2672985941327447,
+   "seconds": [
+    6.954,
+    4.879,
+    6.609
+   ],
+   "supported_agree": true
+  },
+  "317f914a0917": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.32962255705786936,
+   "seconds": [
+    4.037,
+    3.803,
+    4.146
+   ],
+   "supported_agree": true
+  },
+  "35bbeb89bc1b": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.07245908371084109,
+   "seconds": [
+    1.811,
+    2.654,
+    3.016
+   ],
+   "supported_agree": true
+  },
+  "3604affd1a41": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.15921568786311582,
+   "seconds": [
+    2.763,
+    5.62,
+    5.42
+   ],
+   "supported_agree": true
+  },
+  "4e94ecaf0377": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.31594317284883927,
+   "seconds": [
+    13.751,
+    8.038,
+    9.039
+   ],
+   "supported_agree": true
+  },
+  "5145d86e9f9d": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.35902921827280326,
+   "seconds": [
+    7.028,
+    8.317,
+    6.232
+   ],
+   "supported_agree": true
+  },
+  "5455da834244": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.22728565327959946,
+   "seconds": [
+    5.051,
+    3.334,
+    4.234
+   ],
+   "supported_agree": false
+  },
+  "67438109fa61": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.2616000493892398,
+   "seconds": [
+    2.967,
+    2.736,
+    2.653
+   ],
+   "supported_agree": true
+  },
+  "726e4fb7ebc2": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.35074927974164954,
+   "seconds": [
+    1.224,
+    1.842,
+    1.26
+   ],
+   "supported_agree": true
+  },
+  "84a977c57789": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.29414123439324485,
+   "seconds": [
+    3.023,
+    5.465,
+    2.578
+   ],
+   "supported_agree": true
+  },
+  "bf752684f7bd": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.159767166241275,
+   "seconds": [
+    0.833,
+    0.883,
+    0.848
+   ],
+   "supported_agree": true
+  },
+  "cc01d341783b": {
+   "decision_agree": true,
+   "leader_agree": true,
+   "region90_min_iou": 0.2976849500917691,
+   "seconds": [
+    3.779,
+    3.724,
+    3.686
+   ],
+   "supported_agree": true
+  },
+  "df25642db7f7": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.33545862765176776,
+   "seconds": [
+    1.812,
+    2.045,
+    1.699
+   ],
+   "supported_agree": false
+  },
+  "e5ba38717ea0": {
+   "decision_agree": false,
+   "leader_agree": false,
+   "region90_min_iou": 0.24190467998502116,
+   "seconds": [
+    1.541,
+    2.496,
+    1.939
+   ],
+   "supported_agree": true
+  },
+  "ebfd4fb56164": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.28430181375843405,
+   "seconds": [
+    2.503,
+    2.662,
+    3.195
+   ],
+   "supported_agree": true
+  },
+  "ef7a0770bc7d": {
+   "decision_agree": true,
+   "leader_agree": false,
+   "region90_min_iou": 0.31003254437318234,
+   "seconds": [
+    1.628,
+    1.556,
+    1.717
+   ],
+   "supported_agree": true
+  },
+  "f09a521d20f3": {
+   "decision_agree": false,
+   "leader_agree": true,
+   "region90_min_iou": 0.1896977440292837,
+   "seconds": [
+    3.388,
+    2.026,
+    3.227
+   ],
+   "supported_agree": false
+  }
+ }
+}

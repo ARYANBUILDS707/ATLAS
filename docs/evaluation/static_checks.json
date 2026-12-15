@@ -1,0 +1,93 @@
+{
+ "v3_pdf": {
+  "sha256": "76b06ec32d087c35aec123ddd3dba871c435337d8a0f7cbe7d3d00ff57783837",
+  "passed": true
+ },
+ "frozen_fixtures": {
+  "output": "fixtures intact",
+  "passed": true
+ },
+ "model": {
+  "path_in_git": false,
+  "sha256_matches_pin": true,
+  "passed": true
+ },
+ "real_cases": {
+  "16ea624d-6433-4f24-a44f-1b016af5e8eb": {
+   "assets": 5,
+   "sar_geotiff": {
+    "stored": 1,
+    "matches_raw": true,
+    "real": true
+   },
+   "forcing_nc": {
+    "stored": 1,
+    "matches_raw": true,
+    "real": true
+   },
+   "ais_csv": {
+    "parts_expected": 3,
+    "parts_stored": 3,
+    "every_part_matches_raw": true,
+    "rows_per_part_loaded": [
+     153193,
+     190000,
+     190000
+    ],
+    "rows_per_part_in_file": [
+     153193,
+     190000,
+     190000
+    ],
+    "all_rows_loaded": true
+   },
+   "passed": true
+  },
+  "7e2b038d-71bc-460e-8237-ffb7aa25c170": {
+   "assets": 3,
+   "sar_geotiff": {
+    "stored": 1,
+    "matches_raw": true,
+    "real": true
+   },
+   "forcing_nc": {
+    "stored": 1,
+    "matches_raw": true,
+    "real": true
+   },
+   "ais_csv": {
+    "parts_expected": 1,
+    "parts_stored": 1,
+    "every_part_matches_raw": true,
+    "rows_per_part_loaded": [
+     133283
+    ],
+    "rows_per_part_in_file": [
+     133283
+    ],
+    "all_rows_loaded": true
+   },
+   "passed": true
+  }
+ },
+ "methodology_ids_in_stored_runs": [
+  "atlas-v3/config-1.2/rules-c18"
+ ],
+ "methodology_id_api": "atlas-v3/config-1.2/rules-c18",
+ "artifacts": {
+  "runs": 2,
+  "broken": [],
+  "broken_count": 0,
+  "passed": true
+ },
+ "methodology_consistent": {
+  "passed": true
+ },
+ "git": {
+  "files_that_would_be_committed": 809,
+  "larger_than_5MB": [],
+  "secret_model_or_raw_paths": [],
+  "total_MB": 53.0,
+  "passed": true
+ }
+}

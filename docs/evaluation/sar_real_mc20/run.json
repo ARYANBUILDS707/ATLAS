@@ -1,0 +1,127 @@
+{
+ "data_mode": "real",
+ "scene": {
+  "data_mode": "real",
+  "product_id": "S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB",
+  "platform": "SENTINEL-1A",
+  "mode": "IW",
+  "product_type": "GRD",
+  "polarizations": [
+   "VV",
+   "VH"
+  ],
+  "orbit_state": "ascending",
+  "relative_orbit": 165,
+  "acquired_at": "2023-09-24T00:02:27.804136Z",
+  "start": "2023-09-24T00:02:15.304927Z",
+  "end": "2023-09-24T00:02:40.303345Z",
+  "provider": "Copernicus Sentinel-1 (ESA), via Microsoft Planetary Computer",
+  "license": "Contains modified Copernicus Sentinel data 2023. Free and open under the Copernicus data policy (Regulation (EU) No 1159/2013).",
+  "source_assets": {
+   "vv": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/measurement/iw-vv.tiff",
+   "vh": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/measurement/iw-vh.tiff",
+   "schema-calibration-vv": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/annotation/calibration/calibration-iw-vv.xml",
+   "schema-calibration-vh": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/annotation/calibration/calibration-iw-vh.xml",
+   "schema-noise-vv": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/annotation/calibration/noise-iw-vv.xml",
+   "schema-noise-vh": "https://sentinel1euwest.blob.core.windows.net/s1-grd/GRD/2023/9/24/IW/DV/S1A_IW_GRDH_1SDV_20230924T000215_20230924T000240_050462_0613BB_968F/annotation/calibration/noise-iw-vh.xml"
+  },
+  "annotation_sha256": {
+   "vv": {
+    "calibration_sha256": "c90b35bef95a11bf8c6be05aeed49b0cb861d3d41ce0e30ba10bb8f2ad29cfab",
+    "noise_sha256": "b68f9d4c881f7f826d840f1ca1b70eb80a53afe6065a2233bc55d75d49e06f14"
+   },
+   "vh": {
+    "calibration_sha256": "795948d0208442c5ffec0b7a613089b911a163358ea55b9b0dc89ef645822424",
+    "noise_sha256": "b4c19d94dde750dddec1c2aa6eb7b4ac90d435ca0fcc4f12943d97d2f8a70d04"
+   }
+  },
+  "radar_window": {
+   "row_off": 6411,
+   "col_off": 18308,
+   "size": 2048
+  },
+  "target_lon_lat": [
+   -88.97,
+   28.94
+  ],
+  "crs": "EPSG:32616",
+  "pixel_m": 10.0,
+  "shape": [
+   2371,
+   2353
+  ],
+  "bands": {
+   "1": "VV",
+   "2": "VH"
+  },
+  "units": "sigma0_db",
+  "thermal_noise": "with-noise",
+  "processing": ", for each polarization:\n1. Digital numbers from the product's own COG (radar geometry).\n2. Thermal noise removal, only with `noise-removed`: DN^2 minus the annotated range noise LUT\n   times the azimuth noise LUT. With `with-noise` the thermal noise floor stays in.\n3. Calibration to sigma0: divided by the annotated sigmaNought LUT squared (bilinear in line and\n   pixel between annotation vectors).\n4. Values at or below zero after noise removal are set to no-data, never clipped to a floor.\n5. Reprojection to UTM at 10 m with the product's ground control points (bilinear), then dB.\n\nNo speckle filter, no terrain flattening, no incidence-angle normalization.",
+  "nodata_fraction": {
+   "VV": 0.2382632758095008,
+   "VH": 0.2382632758095008
+  },
+  "raster_sha256": "34e5a39f68f759923229f8c25a1793afdbfe6ce0f6666b457252a8a1f50d9364",
+  "created_at": "2026-12-14T04:22:31.334493+00:00"
+ },
+ "pretrained": {
+  "kind": "pretrained",
+  "method_id": "atlas-sar/tidetrace-oil-unet@1e69cb7",
+  "model": {
+   "name": "TideTrace U-Net++ oil segmenter",
+   "repository": "huggingface.co/N-1ACE/tidetrace-oil-unet",
+   "revision": "1e69cb749a0ad8e453f6c756f7c806bbc61216d9",
+   "file": "oil_unet_best.pt",
+   "sha256": "3cd5d7fdf973df7c547a5032bb02d625e40d93a6f7a77c4e0c536c288f3a112f",
+   "size_bytes": 26644371,
+   "licence": "MIT",
+   "copyright": "Copyright (c) 2026 TideTrace contributors",
+   "source_code": "github.com/S-T-A-RNalin1/tidetrace (MIT)",
+   "architecture": "UnetPlusPlus, timm-efficientnet-b0 encoder, 3 output channels",
+   "training_data": "Zenodo Sentinel-1 SAR oil spill dataset Parts I-III (10.5281/zenodo.8346860, .8253899, .13761290), CC BY 4.0; exact tile list not published",
+   "inputs": "Sentinel-1 sigma0 in dB, VV and VH; about 10 m pixels",
+   "classes_declared": [
+    "sea",
+    "look_alike",
+    "mineral_oil"
+   ],
+   "classes_output": [
+    "not_oil",
+    "oil"
+   ],
+   "limitations": [
+    "Binary in practice: the look-alike class was never trained (no look-alike labels).",
+    "Cannot tell oil from low wind, biogenic films or rain cells by class; output is a candidate for analyst review, not confirmed oil.",
+    "Needs VV and VH; single-polarization scenes are refused, VH is never derived.",
+    "Trained on sigma0 of unstated thermal-noise handling; scenes far from the training level (mean -20.9 dB) are outside its experience.",
+    "Author-reported metrics were measured on tiles from its own training archive and are not ATLAS measurements.",
+    "Measured by ATLAS on one independent sample: high precision, low recall (finds about a quarter of labelled oil pixels); see evaluation status."
+   ],
+   "method_id": "atlas-sar/tidetrace-oil-unet@1e69cb7",
+   "normalisation": {
+    "mean_db": -20.85117891142258,
+    "std_db": 9.392952794183635
+   },
+   "tile_px": 512,
+   "overlap_px": 64,
+   "oil_pixels": 1156226,
+   "look_alike_pixels_diagnostic": 0,
+   "load_s": 3.187
+  },
+  "device": "cpu",
+  "tiles": 36,
+  "runtime_s": 60.015,
+  "peak_memory_mb": 1411.2,
+  "evaluation_status": "PARTIAL (NGA-Spill, 60 tiles, Niger Delta 2015-16): oil IoU 0.23, precision 1.00, recall 0.23, Dice 0.38; clean-scene and look-alike false alarms NOT EVALUATED",
+  "candidates": 20,
+  "valid_fraction": 0.7617367241904992,
+  "wall_s_including_load": 63.207
+ },
+ "classical": {
+  "method_id": "atlas-sar/dark-region-1",
+  "candidates": 0,
+  "wall_s": 1.818
+ },
+ "process_peak_rss_mb": 1411.2,
+ "labels": "none: no ground truth exists for this scene; nothing here is accuracy"
+}

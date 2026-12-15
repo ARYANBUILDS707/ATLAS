@@ -96,6 +96,10 @@ class ErrorBody(Contract):
         "invalid_forcing",
         "payload_too_large",
         "unsupported_media_type",
+        "run_refused",
+        "preflight_failed",
+        "result_unavailable",
+        "queue_full",
     ]
     message: str
     details: list[ErrorDetail] = []

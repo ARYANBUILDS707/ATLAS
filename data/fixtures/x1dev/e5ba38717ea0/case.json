@@ -1,0 +1,14 @@
+{
+ "bounding_box": {
+  "max_lat": 15.3,
+  "max_lon": 72.0,
+  "min_lat": 12.9,
+  "min_lon": 69.6
+ },
+ "case_id": "e5ba3871-7ea0-5255-8313-4c757bb3b2f7",
+ "data_mode": "synthetic",
+ "horizon_hours": 12,
+ "observation_time": "2026-03-03T03:30:00Z",
+ "review_status": "pending",
+ "title": "Synthetic case e5ba38717ea0"
+}

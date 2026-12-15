@@ -1,0 +1,18 @@
+{
+ "frozen_at": "2026-12-15",
+ "chosen_on": "x1dev only (20 cases); x1heldout not yet generated into predictions",
+ "variants": ["v3_original", "m40_total1000", "m80_total1040"],
+ "rules_reported": ["single_seed1", "consensus", "consensus_f20", "consensus_f30", "seed1", "seed2", "seed3"],
+ "primary_hypothesis": "m40_total1000 with the ranking averaged over seeds 1-3 (rule `consensus`) has higher MRR than v3_original single seed 1, with no more false supported leads",
+ "secondary": [
+  "m80_total1040 gives higher leader agreement across seeds than v3_original",
+  "consensus decision rules cut false supported leads but also correct ones (expected from x1dev: near-total abstention)"
+ ],
+ "rejected_on_dev": {
+  "grid500": "no ranking gain, about 4x runtime",
+  "fwd1000": "no gain",
+  "m10_ppm400 / m40_ppm100 / m80_ppm100": "more particles per member without more members did not improve ranking",
+  "strat_*": "no better than independent sampling at 40-80 members; worse at 10"
+ },
+ "success_criterion": "an improvement counts only if MRR rises and false supported leads do not rise; abstention gains alone do not count"
+}

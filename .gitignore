@@ -27,6 +27,8 @@ htmlcov/
 # Node / Next.js
 node_modules/
 .next/
+.next-e2e/
+.next-preview/
 next-env.d.ts
 *.tsbuildinfo
 frontend/out/
@@ -44,6 +46,9 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 
+# Third-party model weights: fetched and verified by scripts/fetch_sar_model.py
+models/
+
 # Large scientific formats; small reproducible fixtures are allowed
 *.nc
 *.tif
@@ -52,6 +57,9 @@ data/processed/*
 !data/fixtures/**/*.nc
 !data/fixtures/**/*.tif
 !data/fixtures/**/*.tiff
+!frontend/e2e/fixtures/*.tif
+!data/sar/*.tif
+!frontend/e2e/fixtures/*.nc
 !evaluation/truth/**/*.nc
 
 # Logs

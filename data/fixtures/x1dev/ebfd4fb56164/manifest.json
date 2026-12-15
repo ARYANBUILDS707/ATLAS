@@ -1,0 +1,78 @@
+{
+ "case_id": "ebfd4fb5-6164-539f-afaf-1e7b8928b9c8",
+ "coverage": {
+  "bounding_box": {
+   "max_lat": 15.2,
+   "max_lon": 71.1,
+   "min_lat": 12.8,
+   "min_lon": 68.7
+  },
+  "observation_time": "2026-06-29T05:50:00Z"
+ },
+ "data_mode": "synthetic",
+ "files": [
+  {
+   "bytes": 152486,
+   "media_type": "text/csv",
+   "name": "ais.csv",
+   "product_id": "atlas-synthetic/ais.csv/1",
+   "sha256": "60e761ce0fa2c8f84962d33d13f149d6631f583878e26c1bc8b243b1fc694036",
+   "transforms": []
+  },
+  {
+   "bytes": 317,
+   "media_type": "application/json",
+   "name": "case.json",
+   "product_id": "atlas-synthetic/case.json/1",
+   "sha256": "0b8ff06e12f48c6bad2a84a0b2b4e6b25ed3ab677b8c469e05cf23feeeafa01c",
+   "transforms": []
+  },
+  {
+   "bytes": 183048,
+   "media_type": "application/x-netcdf",
+   "name": "forcing.nc",
+   "product_id": "atlas-synthetic/forcing.nc/1",
+   "sha256": "c2d94619d847c4fa5ea874cc685d9bdcc5d946f84ac1995e46182492b3a8bbdd",
+   "transforms": []
+  },
+  {
+   "bytes": 1460,
+   "media_type": "application/geo+json",
+   "name": "slick.geojson",
+   "product_id": "atlas-synthetic/slick.geojson/1",
+   "sha256": "89986860dbcd708f606c35d3e8c9318a7ea6da697a5e3d9a7a488f824ae5ff2e",
+   "transforms": []
+  }
+ ],
+ "generation_parameters": {
+  "ais_report_interval_seconds": [
+   120,
+   360
+  ],
+  "crs": "EPSG:4326",
+  "forcing_cadence_seconds": 3600,
+  "forcing_grid_spacing_degrees": 0.1
+ },
+ "generator": {
+  "name": "atlas-evaluation",
+  "version": "1.0.0"
+ },
+ "license": "synthetic data; no third-party rights",
+ "provider": "atlas-synthetic",
+ "units": {
+  "ais.csv": {
+   "cog_degrees": "degrees clockwise from north",
+   "coordinates": "degrees (WGS84)",
+   "sog_knots": "knots",
+   "timestamp": "UTC"
+  },
+  "forcing.nc": {
+   "coordinates": "degrees (WGS84)",
+   "time": "UTC",
+   "velocity": "m/s"
+  },
+  "slick.geojson": {
+   "coordinates": "degrees (WGS84), lon then lat"
+  }
+ }
+}

@@ -7,7 +7,7 @@ import os
 import shutil
 import tempfile
 from collections.abc import Mapping
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from importlib.metadata import version
 from pathlib import Path
 
@@ -18,6 +18,9 @@ from shapely.geometry import mapping
 from atlas_science.backtrack import BacktrackResult
 from atlas_science.config import canonical_json
 from atlas_science.density import Grid, OriginDensity, Quality
+from atlas_science.forecast import KIND as FORECAST_KIND
+from atlas_science.forecast import SEMANTICS as FORECAST_SEMANTICS
+from atlas_science.forecast import ForecastResult
 from atlas_science.validation import METHODOLOGY_ID
 
 SEMANTICS = (
@@ -25,6 +28,7 @@ SEMANTICS = (
     "confidence region, and not an estimate of slick age."
 )
 _PACKAGES = ("atlas-science", "numpy", "scipy", "shapely", "pyproj", "xarray")
+_HOUR = timedelta(hours=1)
 _EPOCH = {"units": "seconds since 1970-01-01 00:00:00", "calendar": "proleptic_gregorian"}
 
 
@@ -342,3 +346,64 @@ def build_forward_artifacts(
         "forward_masks.nc": _netcdf(data),
         "final_ranking.json": _json({**header, **final_ranking(ranking, result, config)}),
     }
+
+
+def build_forecast_artifacts(
+    result: ForecastResult, provenance: Mapping[str, object]
+) -> dict[str, bytes]:
+    """`forecast.json` always; hourly contours and density only when the forecast ran."""
+
+    def stamp(time) -> str:
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    document = {
+        "status": "AVAILABLE" if result.available else "UNAVAILABLE",
+        "kind": FORECAST_KIND,
+        "semantics": FORECAST_SEMANTICS,
+        "observation_time": stamp(result.observation_time),
+        "hours": result.hours,
+        "attempts": [
+            {"hours": report.horizon_hours, "passed": report.passed,
+             "failures": [f.model_dump(mode="json") for f in report.failures]}
+            for report in result.preflights
+        ],
+        "seed": result.seed,
+        "config_sha256": result.config.sha256(),
+        "provenance": json.loads(canonical_json(dict(provenance))),
+        "slices": [],
+    }
+    files: dict[str, bytes] = {}
+    if result.available:
+        density, grid = result.density, result.density.grid
+        index = list(result.indices)
+        document["slices"] = [
+            {"time": stamp(time), "hours_after": (time - result.observation_time) / _HOUR,
+             "surviving_fraction": float(density.surviving_fraction[i]),
+             "grid_fraction": float(density.grid_fraction[i]),
+             "quality": Quality(density.quality[i]).name.lower(),
+             "area_m2": {str(r.level): r.area_m2 for r in regions}}
+            for time, i, regions in zip(result.times, index, result.regions, strict=True)
+        ]
+        features = [
+            {"type": "Feature", "geometry": mapping(r.geometry),
+             "properties": {"time": stamp(time),
+                            "hours_after": (time - result.observation_time) / _HOUR,
+                            "level": r.level, "enclosed_mass": r.enclosed_mass,
+                            "area_m2": r.area_m2}}
+            for time, regions in zip(result.times, result.regions, strict=True) for r in regions
+        ]
+        files["forecast_contours.geojson"] = _json(
+            {"type": "FeatureCollection", "semantics": FORECAST_SEMANTICS, "features": features})
+        files["forecast_slices.nc"] = _netcdf(xr.Dataset(
+            {"density": (("time", "y", "x"), density.density[index].astype("f4")),
+             "surviving_fraction": ("time", density.surviving_fraction[index]),
+             "quality": ("time", density.quality[index].astype("i1"))},
+            coords={"time": ("time", np.array([t.timestamp() for t in result.times]), _EPOCH),
+                    "y": ("y", grid.y_centres, {"units": "m"}),
+                    "x": ("x", grid.x_centres, {"units": "m"})},
+            attrs={"crs": grid.crs_proj4, "cell_size_m": grid.cell_m,
+                   "semantics": FORECAST_SEMANTICS, "seed": str(result.seed),
+                   "config_sha256": result.config.sha256()},
+        ))
+    files["forecast.json"] = _json(document)
+    return files
