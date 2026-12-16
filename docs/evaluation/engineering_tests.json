@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-16",
+  "note": "Software checks from the research-mode redesign (D131). They show the code behaves as specified; they are not measurements of scientific accuracy.",
+  "suites": [
+    {"name": "Science engine", "command": "cd science && uv run --extra ml pytest", "passed": 453, "failed": 0, "skipped": 0},
+    {"name": "Backend API and jobs", "command": "cd backend && uv run pytest", "passed": 380, "failed": 0, "skipped": 0},
+    {"name": "Evaluation package", "command": "cd evaluation && uv run pytest", "passed": 42, "failed": 0, "skipped": 0},
+    {"name": "Browser end-to-end (includes production build)", "command": "cd frontend && pnpm test:e2e", "passed": 22, "failed": 0, "skipped": 1}
+  ]
+}

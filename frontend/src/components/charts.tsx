@@ -44,7 +44,7 @@ export function Series({ points, label, marker, onPick }: {
 
   return (
     <figure>
-      <figcaption className="flex justify-between text-[11px] text-muted">
+      <figcaption className="flex justify-between text-xs text-slate-500">
         <span>{label}</span>
         <span className="tabular-nums" aria-live="polite">
           {shown
@@ -65,7 +65,7 @@ export function Series({ points, label, marker, onPick }: {
         onClick={(event) => onPick?.(points[nearest(event)].time)}
       >
         {[0, 0.5, 1].map((v) => (
-          <line key={v} x1={0} x2={width} y1={y(v)} y2={y(v)} stroke="#22324d" strokeWidth={1}
+          <line key={v} x1={0} x2={width} y1={y(v)} y2={y(v)} stroke="#e2e8f0" strokeWidth={1}
             vectorEffect="non-scaling-stroke" />
         ))}
         {marked >= 0 && (
@@ -83,7 +83,7 @@ export function Series({ points, label, marker, onPick }: {
       {/* An HTML dot stays round while the plot stretches. */}
       {shown && shown.value !== null && hover !== null && (
         <span aria-hidden
-          className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-panel bg-[#3987e5]"
+          className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#3987e5]"
           style={{ left: `${(x(hover) / width) * 100}%`, top: y(shown.value) }} />
       )}
       </div>

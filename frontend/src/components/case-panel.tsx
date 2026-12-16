@@ -62,7 +62,7 @@ export function CasePanel({ cases, selected, onSelect, onCreated, collapsed = fa
     <Section
       defaultOpen={!collapsed}
       title="Investigation"
-      step={1}
+
       testid="case-panel"
       aside={<Button onClick={() => setOpen(!open)} aria-expanded={open}>{open ? "Close" : "New case"}</Button>}
     >
@@ -83,7 +83,7 @@ export function CasePanel({ cases, selected, onSelect, onCreated, collapsed = fa
       </Field>
 
       {open && (
-        <form onSubmit={create} className="mt-3 space-y-2 rounded border border-line bg-panel-2 p-2">
+        <form onSubmit={create} className="mt-3 space-y-2 rounded border border-slate-200 bg-slate-50 p-2">
           <Field label="Prefill from case.json (optional)">
             <input type="file" accept=".json,application/json" className={INPUT}
               onChange={(event) => void fromFile(event.target.files?.[0])} />

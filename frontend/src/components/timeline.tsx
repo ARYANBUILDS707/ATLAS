@@ -48,7 +48,7 @@ export function Timeline({ slices, time, onChange }: {
 
   if (!slices.length || !current) {
     return (
-      <div className="border-t border-line bg-panel px-4 py-3 text-xs text-muted" data-testid="timeline">
+      <div className="border-t border-slate-200 bg-white px-4 py-3 text-xs text-slate-500" data-testid="timeline">
         Timeline unavailable: no completed run is selected.
       </div>
     );
@@ -56,7 +56,7 @@ export function Timeline({ slices, time, onChange }: {
   const step = (by: number) => onChange(times[Math.max(0, Math.min(times.length - 1, index + by))]);
 
   return (
-    <div className="border-t border-line bg-panel px-4 py-2" data-testid="timeline">
+    <div className="border-t border-slate-200 bg-white px-4 py-2" data-testid="timeline">
       <div className="flex flex-wrap items-center gap-2">
         <Button onClick={() => step(-1)} aria-label="Previous time">‹</Button>
         <Button
@@ -75,13 +75,13 @@ export function Timeline({ slices, time, onChange }: {
         <Badge tone={current.quality === "normal" ? "good" : current.quality === "degraded" ? "warn" : "bad"} testid="timeline-quality">
           {current.quality} slice
         </Badge>
-        <span className="text-xs text-muted">
+        <span className="text-xs text-slate-500">
           surviving particles {percent(current.surviving_fraction)}
         </span>
-        <label className="ml-auto flex items-center gap-1 text-[11px] text-muted">
+        <label className="ml-auto flex items-center gap-1 text-xs text-slate-500">
           Display step
           <select
-            className="rounded border border-line bg-ink px-1 py-0.5 text-xs"
+            className="rounded border border-slate-200 bg-white px-1 py-0.5 text-xs"
             value={minutes}
             onChange={(event) => setMinutes(Number(event.target.value))}
           >

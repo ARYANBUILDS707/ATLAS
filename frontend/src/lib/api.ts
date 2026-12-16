@@ -399,8 +399,91 @@ export interface Forecast {
   kind: string | null;
   semantics: string;
   attempts: { hours: number; passed: boolean; failures: { code: string; message: string }[] }[];
-  slices: { time: string; hours_after: number; quality: string; surviving_fraction: number }[];
+  slices: { time: string; hours_after: number; quality: string; surviving_fraction: number;
+    grid_fraction?: number; area_m2?: Record<string, number> }[];
   contours: FeatureCollection;
+  observation_time?: string;
+}
+
+export interface Rate { count: number; of: number; rate: number | null }
+
+export interface DetectionEvaluation {
+  dataset: string;
+  licence: string;
+  samples: number | null;
+  protocol: string;
+  scored_support: string | null;
+  lookalike_pixels: number | null;
+  labelled_oil_pixels: number | null; // 0: no oil to find, so overlap scores are undefined
+  rows: { detector: string; iou: number | null; precision: number | null; recall: number | null;
+    dice: number | null; lookalike_false_positive_fraction: number | null }[];
+  source: string;
+}
+
+export interface AttributionEvaluation {
+  name: string;
+  protocol: string;
+  cases: number | null;
+  decisions: Record<string, number> | null;
+  false_supported_lead: Rate | null;
+  correct_supported_lead: Rate | null;
+  abstention_rate: Rate | null;
+  expected_state_met: Rate | null;
+  source_present_eligible: number | null;
+  origin_error_km: { median: number; max: number; n: number } | null;
+  region_50_inclusion: Rate | null;
+  region_90_inclusion: Rate | null;
+  ranking: Record<string, { recall_at_1: Rate; recall_at_3: Rate; mrr: { value: number; of: number } } | null>;
+  failures: { case: string; family: string; state: string; expected: string[] | null;
+    source_present: boolean | null; false_leads: string[] }[];
+  source: string;
+}
+
+export interface VectorField {
+  field: "wind" | "current";
+  time: string;
+  times: string[];
+  vectors: [number, number, number, number][]; // lon, lat, u east m/s, v north m/s
+  max_speed: number | null;
+  grid_step_deg: number | null;
+  semantics: string;
+}
+
+export interface AisTracks extends FeatureCollection {
+  vessels: number;
+  reports: number;
+  time_start: string | null;
+  time_end: string | null;
+  semantics: string;
+}
+
+export interface Particles {
+  time: string;
+  total: number;
+  alive: number;
+  points: [number, number, number][]; // lon, lat, member
+  semantics: string;
+}
+
+export interface CapabilityRecord {
+  version: string;
+  recorded_at: string;
+  note: string;
+  capabilities: { id: string; name: string; summary: string; built: string[]; tests: string[]; suites: string[];
+    validation: { source: "detection" | "attribution" | null; label: string; reason: string } }[];
+}
+
+export interface EvaluationSummary {
+  detection_status: string;
+  detection: DetectionEvaluation[];
+  attribution: AttributionEvaluation[];
+  sensitivity: { split: string; note: string; source: string;
+    totals: Record<string, { cases: number; decision_changed: number; leader_changed: number;
+      order_changed: number; eligibility_changed: number; min_region_90_iou: number }> } | null;
+  engineering_tests: { recorded_at: string; note: string;
+    suites: { name: string; command: string; passed: number; failed: number; skipped: number }[] } | null;
+  capabilities: CapabilityRecord | null;
+  semantics: string;
 }
 
 export interface Integrity {
@@ -464,6 +547,14 @@ export type UploadKind = keyof typeof UPLOAD_TYPES;
 
 export const api = {
   methodology: () => send<Methodology>("/methodology"),
+  evaluation: () => send<EvaluationSummary>("/evaluation/summary"),
+  vectors: (caseId: string, assetId: string, field: "wind" | "current", time?: string | null, grid = 16) =>
+    send<VectorField>(`/cases/${caseId}/assets/${assetId}/vectors?${new URLSearchParams({ field, grid: String(grid), ...(time ? { time } : {}) })}`),
+  aisTracks: (caseId: string, assetId: string) =>
+    send<AisTracks>(`/cases/${caseId}/assets/${assetId}/tracks?max_points=4000`),
+  detections: (caseId: string) => send<(Detection & { stored_at: string })[]>(`/cases/${caseId}/detections`),
+  particles: (runId: string, time: string) =>
+    send<Particles>(`/runs/${runId}/particles/${encodeURIComponent(time)}`),
   cases: () => send<{ items: Case[]; total: number }>("/cases?limit=100"),
   createCase: (body: unknown) => send<Case>("/cases", json(body)),
   assets: (caseId: string) => send<{ items: Asset[] }>(`/cases/${caseId}/assets`),

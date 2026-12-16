@@ -125,10 +125,10 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
 
   return (
     <>
-      <Section defaultOpen={!collapsed} title="Check supporting data and investigate" step={5} testid="run-panel"
+      <Section defaultOpen={!collapsed} title="Check supporting data and investigate" testid="run-panel"
         hint="Check that the environmental data cover the whole drift domain, then start the backtracking investigation.">
         <div className="space-y-2">
-          <ul aria-label="Readiness" data-testid="readiness" className="grid grid-cols-2 gap-1 text-[11px]">
+          <ul aria-label="Readiness" data-testid="readiness" className="grid grid-cols-2 gap-1 text-xs">
             {([
               ["Observation accepted", slick?.review_status === "accepted"],
               ["Environmental data", forcings.length > 0],
@@ -136,8 +136,8 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
               ["Coverage checked", preflight?.passed === true],
             ] as const).map(([label, ok]) => (
               <li key={label} className="relative flex items-center gap-1.5">
-                <span aria-hidden className={`h-2 w-2 rounded-full ${ok ? "bg-emerald-400" : "bg-slate-600"}`} />
-                <span className={ok ? "text-slate-200" : "text-muted"}>{label}</span>
+                <span aria-hidden className={`h-2 w-2 rounded-full ${ok ? "bg-emerald-400" : "bg-slate-300"}`} />
+                <span className={ok ? "text-slate-800" : "text-slate-500"}>{label}</span>
                 <span className="sr-only">{ok ? "ready" : "not ready"}</span>
               </li>
             ))}
@@ -161,11 +161,11 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
             </Field>
           </div>
           {methodology && (
-            <details className="rounded border border-line px-2 py-1 text-[11px]">
-              <summary className="cursor-pointer text-muted">
+            <details className="rounded border border-slate-200 px-2 py-1 text-xs">
+              <summary className="cursor-pointer text-slate-500">
                 Scientific configuration (fixed: {methodology.methodology_id})
               </summary>
-              <pre className="mt-1 max-h-40 overflow-auto text-[11px] text-slate-400">
+              <pre className="mt-1 max-h-40 overflow-auto text-xs text-slate-500">
                 {JSON.stringify(methodology.config, null, 1)}
               </pre>
             </details>
@@ -178,21 +178,21 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
             </Button>
           </div>
           {missing.length > 0 && (
-            <p data-testid="start-blocked-reason" className="text-[11px] text-muted">
+            <p data-testid="start-blocked-reason" className="text-xs text-slate-500">
               Start is available once these are ready: {missing.join(", ")}. Coverage is checked
               again automatically when the investigation starts.
             </p>
           )}
           {preflight && (
-            <div role="status" data-testid="preflight" className="rounded border border-line px-2 py-1 text-xs">
-              <p className={preflight.passed ? "text-emerald-300" : "text-red-300"}>
+            <div role="status" data-testid="preflight" className="rounded border border-slate-200 px-2 py-1 text-xs">
+              <p className={preflight.passed ? "text-emerald-700" : "text-red-700"}>
                 Preflight {preflight.passed ? "passed" : "failed"}
               </p>
-              <p className="text-muted">
+              <p className="text-slate-500">
                 Buffer {(preflight.buffer_m / 1000).toFixed(1)} km · cadence {preflight.native_cadence_s / 3600} h
               </p>
               {preflight.failures.map((f) => (
-                <p key={f.code} className="text-red-300">{f.code}: {f.message}</p>
+                <p key={f.code} className="text-red-700">{f.code}: {f.message}</p>
               ))}
             </div>
           )}
@@ -224,20 +224,20 @@ export function RunPanel({ current, assets, slick, methodology, runs, runId, onS
       )}
 
       <Section title={`Previous runs (${runs.length})`} testid="runs-panel">
-        {!runs.length && <p className="text-xs text-muted">No runs for this case.</p>}
+        {!runs.length && <p className="text-xs text-slate-500">No runs for this case.</p>}
         <ul className="space-y-1">
           {runs.map((item) => (
             <li key={item.run_id}>
               <button type="button" onClick={() => onSelectRun(item.run_id)}
                 aria-current={item.run_id === runId}
                 className={`w-full rounded border px-2 py-1 text-left text-xs ${
-                  item.run_id === runId ? "border-sky-700 bg-panel-2" : "border-line hover:border-slate-500"
+                  item.run_id === runId ? "border-sky-400 bg-slate-50" : "border-slate-200 hover:border-slate-400"
                 }`}>
                 <span className="flex items-center justify-between gap-2">
                   <span className="tabular-nums">{utc(item.created_at)}</span>
                   <Badge tone={JOB_TONE[item.job.state]}>{item.job.state}</Badge>
                 </span>
-                <span className="text-muted">
+                <span className="text-slate-500">
                   {item.horizon_hours} h · seed {item.seed}
                   {item.decision && ` · ${DECISION_TITLES[item.decision.state]}`}
                 </span>

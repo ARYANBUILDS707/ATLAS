@@ -139,7 +139,13 @@ evidence package is unchanged.
    **Possible movement** (12 h, labelled a simulation).
 4. (1 min) **Reports**: Download PDF, Download evidence, the presentation report, **Check integrity**
    (18 files verified).
-5. (1 min) **Research mode**: every scientific control and score is still there.
+5. (3 min, technical audience) **Research mode**, six visual sections in order: Data Sources (the radar
+   image, vessel tracks, wind and current arrows), Detection & Verification (original beside overlay,
+   detector pipelines), Historical Reconstruction (particles, origin regions, wind and current layers,
+   playback; equations in the Technical details drawer), Vessel Analysis (ranking bars; the selected
+   vessel's three bars and simulated slicks against the observed one; F 0.03 is below the 0.1 gate),
+   Drift Simulation (map, timeline, area chart), Scientific Evaluation (charts per dataset; PARTIAL /
+   FAILED / NOT MET).
 6. (1 min) Limitations and next steps (section 11 and 13).
 
 ## 10. Interface (final)
@@ -212,6 +218,6 @@ overflow.
 | Possible movement | `docs/screenshots/release-05-movement.png` |
 | Summary | `docs/screenshots/release-06-summary.png` |
 | Reports | `docs/screenshots/release-07-reports.png` |
-| Research mode | `docs/screenshots/release-08-research-mode.png` |
+| Research mode | `docs/screenshots/release-08-research-mode.png`; sections `research-01` to `research-06` (plus `03b`, `04b`, `04c`) |
 | Research status details | `docs/screenshots/release-09-validation-details.png` |
 | Earlier captures | `product-*.png`, `final-*.png`, `hi-0*.png`, `dashboard-*.png` |

@@ -420,7 +420,10 @@ def sar_image(session: Session, store: LocalArtifactStore, case_id: uuid.UUID,
                          dtype="uint8") as written:
             written.write(np.stack([grey, np.where(valid, 255, 0).astype(np.uint8)]))
         png = output.read()
-    store.publish(key, png)
+    try:
+        store.publish(key, png)
+    except FileExistsError:  # a concurrent request rendered the same deterministic image first
+        pass
     return png
 
 

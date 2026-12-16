@@ -6,7 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
-from atlas_api.api.v1 import assets, cases, health, preflight, runs, slicks
+from atlas_api.api.v1 import assets, cases, evaluation, health, preflight, runs, slicks
 from atlas_api.config import Settings, get_settings
 from atlas_api.db import make_engine, make_probe_engine
 from atlas_api.errors import error_response, install_error_handlers
@@ -55,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(RunRefused, _refused)
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(cases.router, prefix="/api/v1")
+    app.include_router(evaluation.router, prefix="/api/v1")
     for module in (assets, slicks, preflight, runs):
         app.include_router(module.router, prefix="/api/v1")
     return app

@@ -6,7 +6,7 @@ browser.
 | Mode | Address | For |
 |---|---|---|
 | **Operator** (default) | `/`, `/detection`, `/investigation`, `/reports` | Detecting a possible spill, reviewing it, running an investigation, reading results, downloading reports |
-| **Research** (advanced) | `/research` (button "Research mode" in the header; the old `/investigations` address redirects here) | Every scientific control: detector configuration, VV/VH bands, units, seed, scientific configuration, scores L/S/R0/F/R, sensitivity, raw diagnostics, uploads, manual annotation |
+| **Research** (advanced) | `/research` (button "Research mode" in the header; the old `/investigations` address redirects here) | Every scientific control, in six sections (D131): Data Sources, Detection & Verification, Historical Reconstruction, Vessel Analysis, Drift Simulation, Scientific Evaluation |
 
 The header is one compact row: wordmark, navigation, a persistent status chip and two health dots.
 The chip reads "Research prototype — validation incomplete" in operator mode and "Attribution FAILED
@@ -110,3 +110,15 @@ regenerated presentation report exists beside the run (`scripts/regenerate_repor
 it is offered separately and labelled; the run's own report and evidence package are unchanged.
 
 Screenshots: `docs/screenshots/release-*.png`.
+
+## Research mode (D131, D132)
+
+- Same design system as operator mode. Visuals first: roughly three quarters of each result view is image, map or chart; metadata, equations and configuration are in drawers ("Data management", "Technical details") and collapsed sections.
+- Left sidebar: investigation picker and case creation, run picker, the six sections with done/next state, and a "Next step" hint. The case and section are kept in the address (`?case=…&section=…`). "About this section" holds the short what/input/output description.
+- Data Sources: four cards drawn from the stored files (radar image, AIS tracks, ERA5 wind and Copernicus Marine current arrows with a time slider).
+- Detection: two synchronised maps (original and overlay), opacity slider, region bars, detector pipelines labelled by type; the detector behind the accepted observation is shown. Rejected research models are not shown.
+- Reconstruction, vessels and drift share one map with a section legend; wind, current and particle layers are fetched on demand.
+- Evaluation: grouped bar charts per dataset, never combined across protocols; engineering tests are shown apart from scientific accuracy.
+- Conceptual diagrams are labelled "Illustration only, not data".
+- Display-only API (D132): `GET /cases/{id}/assets/{asset}/vectors`, `.../tracks`, `GET /cases/{id}/detections`, `GET /runs/{id}/particles/{time}`; bounded subsamples of stored, hash-verified files. `GET /evaluation/summary` serves recorded results from `docs/evaluation/`.
+- Screenshots: `docs/screenshots/research-0*.png`.

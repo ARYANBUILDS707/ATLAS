@@ -12,18 +12,18 @@ export function ValidationBlock({ validation, detailed }: {
   detailed?: boolean;
 }) {
   return (
-    <div data-testid="validation" className="rounded border border-red-900 bg-red-950/30 px-2 py-1.5 text-xs">
-      <p className="font-semibold text-red-200">
+    <div data-testid="validation" className="rounded border border-red-200 bg-red-50 px-2 py-1.5 text-xs">
+      <p className="font-semibold text-red-800">
         ⚠ Scientific validation: {words(validation.scientific_validation).toUpperCase()} · MVP
         acceptance: {words(validation.mvp_acceptance).toUpperCase()}
       </p>
-      <p className="mt-0.5 text-red-300">
+      <p className="mt-0.5 text-red-700">
         {validation.failed_criteria.length
           ? `Failed criteria: ${validation.failed_criteria.join(", ")}`
           : "This result's methodology has not been assessed."}
       </p>
       {detailed && (
-        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-300">
+        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-700">
           {validation.limitations.map((item) => <li key={item.code}>{item.statement}</li>)}
         </ul>
       )}
@@ -44,7 +44,7 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
         <p className="text-xs">
           Refused before execution: {REASONS.INVALID_FORCING} No run was created.
         </p>
-        <ul className="mt-1 space-y-0.5 text-xs text-red-300">
+        <ul className="mt-1 space-y-0.5 text-xs text-red-700">
           {refused.details.map((d) => <li key={d.field}>{d.field}: {d.message}</li>)}
         </ul>
       </Section>
@@ -53,7 +53,7 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
   if (!detail?.decision) {
     return (
       <Section title="Result" testid="decision-panel">
-        <p className="text-xs text-muted">No decision: select a completed run.</p>
+        <p className="text-xs text-slate-500">No decision: select a completed run.</p>
       </Section>
     );
   }
@@ -61,20 +61,20 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
   return (
     <>
       <Section title="Result" testid="decision-panel"
-        aside={<span className="text-[11px] text-muted">{utc(detail.decided_at)}</span>}>
+        aside={<span className="text-xs text-slate-500">{utc(detail.decided_at)}</span>}>
         <p data-testid="decision-state" data-state={decision.state} className="text-base font-semibold">
           <Badge tone={TONE[decision.state]}>{decision.state}</Badge>{" "}
           {DECISION_TITLES[decision.state]}
         </p>
-        <p data-testid="decision-plain" className="mt-1 text-sm text-slate-200">{decisionText(decision.state)}.</p>
+        <p data-testid="decision-plain" className="mt-1 text-sm text-slate-800">{decisionText(decision.state)}.</p>
         {counts && (
-          <div data-testid="decision-summary" className="mt-2 rounded-md border border-line bg-ink/40 p-2 text-xs text-slate-300">
-            <p className="mb-1 font-semibold text-slate-200">What ATLAS did</p>
+          <div data-testid="decision-summary" className="mt-2 rounded-md border border-slate-200 bg-slate-50 p-2 text-xs text-slate-700">
+            <p className="mb-1 font-semibold text-slate-800">What ATLAS did</p>
             <p>
               Traced the slick back in time to possible origin areas, checked {counts.assessed} vessels
               with recorded positions, and simulated {counts.tested} of them as possible sources.
             </p>
-            <p className="mt-1 text-muted">
+            <p className="mt-1 text-slate-500">
               {decision.state === "UNKNOWN_SOURCE" && "None of them matched well enough to be singled out. This is a valid result: the source may be a vessel without AIS, another vessel, or not a vessel at all."}
               {decision.state === "AMBIGUOUS" && "Several vessels match about equally well, so none can be singled out."}
               {decision.state === "SUPPORTED_LEADS" && "One vessel matched better than the others. It is an unverified lead for expert follow-up, not proof."}
@@ -83,7 +83,7 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
           </div>
         )}
         {decision.state === "SUPPORTED_LEADS" && (
-          <div data-testid="experimental" className="mt-2 rounded border border-amber-700 bg-amber-950/40 px-2 py-1.5 text-xs font-medium text-amber-200">
+          <div data-testid="experimental" className="mt-2 rounded border border-amber-300 bg-amber-50 px-2 py-1.5 text-xs font-medium text-amber-800">
             <p className="font-semibold">{detail.presentation.lead_label}</p>
             <p>{detail.presentation.notice}</p>
             <p className="mt-1 font-mono">Unverified candidate leads: {detail.presentation.unverified_candidate_leads.join(", ")}</p>
@@ -92,8 +92,8 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
         <ul className="mt-2 space-y-1 text-xs">
           {decision.reason_codes.map((code) => (
             <li key={code}>
-              <span className="font-mono text-[11px] text-sky-300">{code}</span>
-              <span className="block text-slate-300">{REASONS[code] ?? words(code)}</span>
+              <span className="font-mono text-xs text-sky-700">{code}</span>
+              <span className="block text-slate-700">{REASONS[code] ?? words(code)}</span>
             </li>
           ))}
         </ul>
@@ -114,13 +114,13 @@ export function DecisionPanel({ detail, sensitivity, refused, counts }: {
       </Section>
       {!!sensitivity?.final?.sensitivity.length && (
         <Section title="How stable is the result (sensitivity)" testid="sensitivity">
-          <table className="w-full text-[11px]">
-            <thead className="text-left text-muted">
+          <table className="w-full text-xs">
+            <thead className="text-left text-slate-500">
               <tr><th className="pr-2 font-normal">Tolerance</th><th className="pr-2 font-normal" title="Weights of track match (R0) and source test (F)">Weights track / source</th><th className="font-normal" title="Order by overall compatibility R">Order by overall score</th></tr>
             </thead>
             <tbody>
               {sensitivity.final.sensitivity.map((row, i) => (
-                <tr key={i} className="border-t border-line">
+                <tr key={i} className="border-t border-slate-200">
                   <td>{row.tolerance.replace("tolerance_", "")}</td>
                   <td className="pr-2 tabular-nums">{row.weight_r0} / {row.weight_f}</td>
                   <td className="font-mono">{row.order.join(" › ") || "none eligible"}</td>

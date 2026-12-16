@@ -196,12 +196,32 @@ every stored file.
 
 ![Reports page with download and integrity check](docs/screenshots/release-07-reports.png)
 
-### Research mode and validation status
+### Research mode: a visual scientific workspace
 
-Research mode keeps the full scientific workspace. The validation status is always one click away
-from the header.
+Research mode keeps every technical control, organised into six sections that follow the method.
+Each section leads with the actual data (images, maps, charts); explanations and metadata sit in
+drawers and expandable details. The selected investigation and run stay the same across sections.
 
-![Research mode](docs/screenshots/release-08-research-mode.png)
+| Section | What you see |
+|---|---|
+| 1. Data Sources | Four cards of the loaded data: the radar image, recorded vessel tracks, and wind and ocean-current arrows with a time slider. Uploads, hashes and licences are in a Data Management drawer |
+| 2. Detection & Verification | The original radar image beside the detection overlay, moving together; four detector cards with pipeline diagrams; region areas and the detector behind the accepted observation |
+| 3. Historical Reconstruction | A large map with simulated particles, possible-origin density, mass regions and optional wind and current arrows, with playback |
+| 4. Vessel Analysis | Vessel tracks on the map, a ranking bar chart, three compatibility bars for the selected vessel and the point and moving simulated slicks drawn against the observed one |
+| 5. Drift Simulation | Possible future movement on a map with a timeline and an area-over-time chart |
+| 6. Scientific Evaluation | Bar charts per dataset (IoU, precision, recall, Dice), look-alike false alarms, supported-lead counts, ranking against baselines and the actual failure cases |
+
+![Research mode: data sources](docs/screenshots/research-01-data-sources.png)
+
+![Research mode: detection model lab](docs/screenshots/research-02-detection.png)
+
+![Research mode: historical reconstruction with wind, currents and particles](docs/screenshots/research-03-reconstruction.png)
+
+![Research mode: vessel analysis](docs/screenshots/research-04b-final-ranking.png)
+
+![Research mode: scientific evaluation](docs/screenshots/research-06-scientific-evaluation.png)
+
+The validation status is always one click away from the header.
 
 ![Validation status details](docs/screenshots/release-09-validation-details.png)
 
@@ -415,7 +435,7 @@ validation of the drift model, look-alike classification and legal review.
 | [Implementation amendment](docs/IMPLEMENTATION_AMENDMENT.md) | Approved differences from the specification |
 | [Architecture](docs/ARCHITECTURE.md) | System design |
 | [Development plan](docs/DEVELOPMENT_PLAN.md) | Module scope and acceptance criteria |
-| [Decisions](docs/DECISIONS.md) | Recorded decisions D1 to D130 |
+| [Decisions](docs/DECISIONS.md) | Recorded decisions D1 to D133 |
 | [Progress](docs/PROGRESS.md) | Current state with evidence |
 | [Evaluation results](docs/evaluation/RESULTS.md) | Attribution evaluation on synthetic cases |
 | [Presentation handover](docs/FINAL_PRESENTATION_HANDOVER.md) | Walkthrough, demo cases and common questions |

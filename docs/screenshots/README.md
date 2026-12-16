@@ -8,6 +8,8 @@ Dashboard captures from the Playwright tests (`frontend/e2e/dashboard.spec.ts`).
 
 - `product-*`: operator mode and research mode with the REAL High Island 2023-07-12 case (Sentinel-1, NOAA AIS, ERA5, Copernicus Marine), loaded through the API; OpenStreetMap street basemap.
 - `hi-*`: the High Island case before the owner's review.
+- `release-*`: operator mode with the REAL High Island case; `release-08` shows the redesigned research mode.
+- `research-*`: the six research-mode sections (D132) with the REAL High Island case and run `c72cbe24`, loaded through the API at 1440x900 (`01b` data-management drawer, `03b` technical-details drawer, `04b` selected vessel, `06b` attribution charts); dark nautical basemap.
 
 Earlier captures show no real investigation: attribution results on screen come from synthetic cases.
 

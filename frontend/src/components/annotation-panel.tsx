@@ -22,13 +22,14 @@ export function polygonOf(annotation: Annotation) {
 
 // Analyst-controlled manual annotation of the stored SAR raster. Nothing here is drawn, checked
 // or accepted automatically: the analyst draws, submits for review, and accepts separately.
-export function AnnotationPanel({ current, assets, annotation, onAnnotation, onImage, onSent }: {
+export function AnnotationPanel({ current, assets, annotation, onAnnotation, onImage, onSent, onOpenChange }: {
   current: Case;
   assets: Asset[];
   annotation: Annotation;
   onAnnotation: (next: Annotation) => void;
   onImage: (image: SarImage | undefined) => void;
   onSent: () => void;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const rasters = assets.filter((a) => a.kind === "sar_geotiff");
   const [chosen, setChosen] = useState("");
@@ -140,10 +141,10 @@ export function AnnotationPanel({ current, assets, annotation, onAnnotation, onI
   const ready = annotation.closed && count >= 3;
 
   return (
-    <Section title="Draw the slick manually (fallback)" step={6} defaultOpen={false} testid="annotation-panel"
+    <Section title="Draw the slick manually (fallback)" defaultOpen={false} testid="annotation-panel" onOpenChange={onOpenChange}
       hint="Use only when automatic detection cannot delineate a visible slick. A drawn outline is recorded as manual, never as a detection, and still needs your acceptance.">
       <div className="space-y-2 text-xs">
-        <p className="text-amber-300">
+        <p className="text-amber-700">
           Draw the observed slick yourself. This is a manual annotation, not an AI detection, and
           submitting it does not accept it.
         </p>
@@ -178,20 +179,20 @@ export function AnnotationPanel({ current, assets, annotation, onAnnotation, onI
           ["Contrast", contrast, setContrast, -0.5, 0.9],
           ["Opacity", opacity, setOpacity, 0.2, 1]].map(([label, value, set, min, max]) => (
           <label key={label as string} className="flex items-center gap-2">
-            <span className="w-16 text-muted">{label as string}</span>
+            <span className="w-16 text-slate-500">{label as string}</span>
             <input type="range" aria-label={label as string} min={min as number} max={max as number}
               step={0.05} value={value as number} className="flex-1 accent-sky-500"
               onChange={(e) => (set as (v: number) => void)(Number(e.target.value))} />
             <span className="w-8 text-right tabular-nums">{(value as number).toFixed(2)}</span>
           </label>
         ))}
-        <p className="text-[11px] text-muted">
+        <p className="text-xs text-slate-500">
           {display ? `${display.width} × ${display.height} px, ${display.crs}. ` : "Loading the raster… "}
           The image is an 8-bit display stretch; the drawing tools never change the stored data.
           Detection pixels and candidates can be shown or hidden under Layers on the map.
         </p>
 
-        <div className="border-t border-line pt-2">
+        <div className="border-t border-slate-200 pt-2">
           <p className="mb-1" data-testid="annotation-status">
             {annotation.drawing ? `Drawing, ${count} points: click the map to add points; drag a point to move it.`
               : annotation.closed ? `Polygon with ${count} points.` : count ? `${count} points (open).` : "No polygon."}
@@ -223,7 +224,7 @@ export function AnnotationPanel({ current, assets, annotation, onAnnotation, onI
           <Button onClick={download} disabled={!ready}>Download GeoJSON</Button>
         </div>
         {coverage && (
-          <p data-testid="coverage-result" className={coverage.passed ? "text-emerald-300" : "text-red-300"}>
+          <p data-testid="coverage-result" className={coverage.passed ? "text-emerald-700" : "text-red-700"}>
             {coverage.passed ? "Coverage passed" : "Coverage failed"}: {coverage.valid_pixels} of {coverage.pixels} pixels
             valid ({(coverage.valid_fraction * 100).toFixed(1)}%){coverage.inside_raster ? "" : "; outside the raster"}.
           </p>

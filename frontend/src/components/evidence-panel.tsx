@@ -8,25 +8,25 @@ function Export({ run }: { run: Run }) {
   const [checked, setChecked] = useState<{ run: string; result: Integrity } | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const result = checked?.run === run.id ? checked.result : null;
-  const link = "flex flex-col rounded-md border border-line bg-panel-2/70 px-2.5 py-2 text-xs hover:border-cyan-700 hover:bg-cyan-950/30";
+  const link = "flex flex-col rounded-md border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs hover:border-cyan-300 hover:bg-cyan-50";
 
   if (!run.artifacts.some((a) => a.name === "evidence_package.zip")) {
-    return <p className="text-xs text-muted">This run has no evidence package.</p>;
+    return <p className="text-xs text-slate-500">This run has no evidence package.</p>;
   }
   return (
     <div className="space-y-2">
       <div className="grid grid-cols-3 gap-2">
         <a className={link} href={api.evidenceUrl(run.id, "report")} aria-label="Report (PDF)">
-          <span className="font-medium text-slate-100">Report (PDF)</span>
-          <span className="text-[11px] text-muted">Findings, limitations, provenance</span>
+          <span className="font-medium text-slate-900">Report (PDF)</span>
+          <span className="text-xs text-slate-500">Findings, limitations, provenance</span>
         </a>
         <a className={link} href={api.evidenceUrl(run.id, "package")} aria-label="Evidence package">
-          <span className="font-medium text-slate-100">Evidence package</span>
-          <span className="text-[11px] text-muted">ZIP of every input and artifact</span>
+          <span className="font-medium text-slate-900">Evidence package</span>
+          <span className="text-xs text-slate-500">ZIP of every input and artifact</span>
         </a>
         <a className={link} href={api.evidenceUrl(run.id, "manifest")} aria-label="Manifest">
-          <span className="font-medium text-slate-100">Manifest</span>
-          <span className="text-[11px] text-muted">SHA-256 of each file</span>
+          <span className="font-medium text-slate-900">Manifest</span>
+          <span className="text-xs text-slate-500">SHA-256 of each file</span>
         </a>
       </div>
       <div>
@@ -43,8 +43,8 @@ function Export({ run }: { run: Run }) {
             {result.status}
           </Badge>{" "}
           {result.files_checked} stored files re-hashed
-          {result.problems.map((p) => <p key={p} className="text-red-300">{p}</p>)}
-          <p className="mt-0.5 text-[11px] text-muted">
+          {result.problems.map((p) => <p key={p} className="text-red-700">{p}</p>)}
+          <p className="mt-0.5 text-xs text-slate-500">
             Integrity shows files are unchanged since publication, not that the result is right.
           </p>
         </div>
@@ -58,18 +58,18 @@ export function EvidencePanel({ assets, run }: { assets: Asset[]; run: Run | nul
   return (
     <>
       {run ? (
-        <Section title="Investigation report and evidence" step={9} testid="export">
+        <Section title="Investigation report and evidence" testid="export">
           <Export run={run} />
         </Section>
       ) : (
-        <Section title="Investigation report and evidence" step={9}>
+        <Section title="Investigation report and evidence">
           <EmptyState title="No completed investigation selected">
             Reports and evidence packages are produced for each completed run.
           </EmptyState>
         </Section>
       )}
       <Section title="Input provenance" testid="provenance">
-        {!assets.length && <p className="text-xs text-muted">No inputs attached.</p>}
+        {!assets.length && <p className="text-xs text-slate-500">No inputs attached.</p>}
         <ul className="space-y-2">
           {assets.map((a) => (
             <li key={a.id}><Card>
@@ -104,10 +104,10 @@ export function EvidencePanel({ assets, run }: { assets: Asset[]; run: Run | nul
           <ul className="space-y-0.5 text-xs">
             {run.artifacts.map((a) => (
               <li key={a.name} className="flex justify-between gap-2">
-                <a className="font-mono text-sky-300 hover:underline" href={api.artifactUrl(run.id, a.name)}>
+                <a className="font-mono text-sky-700 hover:underline" href={api.artifactUrl(run.id, a.name)}>
                   {a.name}
                 </a>
-                <span className="text-muted tabular-nums">{(a.bytes / 1024).toFixed(0)} KiB</span>
+                <span className="text-slate-500 tabular-nums">{(a.bytes / 1024).toFixed(0)} KiB</span>
               </li>
             ))}
           </ul>

@@ -12,9 +12,30 @@ const SHOTS = path.resolve(__dirname, "../../docs/screenshots");
 
 const file = (fixture: string, name: string) => path.join(FIXTURES, fixture, name);
 
+// Research mode is organized in six sections; each control lives in one of them.
+type SectionKey = "data" | "detection" | "reconstruction" | "vessels" | "drift" | "evaluation";
+async function openData(page: Page) {
+  await go(page, "data");
+  await page.getByTestId("open-data-management").click();
+  await expect(page.getByTestId("data-drawer")).toBeVisible();
+}
+async function closeData(page: Page) {
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("data-drawer")).toBeHidden();
+}
+const openSection = (page: Page, title: RegExp) => page.getByRole("button", { name: title }).first().click();
+async function useLayers(page: Page) {
+  await page.getByRole("button", { name: "Layers" }).click();
+}
+
+async function go(page: Page, key: SectionKey) {
+  await page.getByTestId(`section-${key}`).click();
+  await expect(page.getByTestId(`section-${key}`)).toHaveAttribute("aria-current", "step");
+}
+
 async function createCase(page: Page, fixture: string, title: string) {
   await page.goto("/investigations");
-  await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
+  await expect(page.getByTestId("case-panel")).toBeVisible();
   await page.getByRole("button", { name: "New case" }).click();
   await page.getByLabel("Prefill from case.json (optional)").setInputFiles(file(fixture, "case.json"));
   await expect(page.getByLabel("Title")).not.toHaveValue("");
@@ -24,6 +45,7 @@ async function createCase(page: Page, fixture: string, title: string) {
 }
 
 async function uploadInputs(page: Page, fixture: string) {
+  await openData(page);
   const manifest = JSON.parse(readFileSync(file(fixture, "manifest.json"), "utf8"));
   for (const [label, name, kind] of [
     ["Slick GeoJSON", "slick.geojson", "slick_geojson"],
@@ -42,6 +64,8 @@ async function uploadInputs(page: Page, fixture: string) {
   // Provenance applies to one file only.
   await expect(page.getByLabel("product id")).toHaveValue("");
   await expect(page.getByTestId("asset-ais_csv")).toContainText("provider not stated");
+  await closeData(page);
+  await go(page, "detection");
   await page.getByTestId("slick-panel").getByRole("button", { name: "Accept" }).click();
   await expect(page.getByTestId("review-status")).toHaveText("accepted");
 }
@@ -57,11 +81,36 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await uploadInputs(page, SHORTLISTING);
   await expect(page.getByTestId("slick-panel")).toContainText("km²");
 
+  // Data Sources shows the actual loaded data: vessel tracks and wind and current arrows.
+  await go(page, "data");
+  await expect(page.getByTestId("ais-minimap")).toBeVisible();
+  await expect(page.getByTestId("source-ais")).toContainText("Position reports");
+  await expect(page.getByTestId("wind-field")).toBeVisible();
+  await expect(page.getByTestId("current-field")).toBeVisible();
+  const before = await page.getByTestId("source-wind").locator("output").first().textContent();
+  await page.getByRole("slider", { name: "Environmental data time" }).first().press("Home");
+  await expect(page.getByTestId("source-wind").locator("output").first()).not.toHaveText(before!);
+
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Check coverage" }).click();
   await expect(page.getByTestId("preflight")).toContainText("Preflight passed");
   await page.getByRole("button", { name: "Start investigation" }).click();
   await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
   await expect(page.getByTestId("job-panel")).toContainText("1000");
+  // The run configuration and transport equation come from the stored run.
+  await expect(page.getByTestId("run-metrics")).toContainText("Ensemble members");
+  await expect(page.getByTestId("particle-illustration")).toContainText("Illustration only");
+  // Wind and current vectors and particles come from the stored files and runs, behind layer chips.
+  await page.getByTestId("layer-chips").getByRole("button", { name: "Wind" }).click();
+  await expect(page.getByTestId("map-legend")).toContainText("Wind");
+  await expect(page.getByTestId("map-legend")).toContainText("Simulated particles");
+  await page.getByTestId("open-technical").click();
+  await expect(page.getByTestId("run-configuration")).toContainText("Recorded with this run");
+  await expect(page.getByTestId("run-configuration")).toContainText("Total particles");
+  await expect(page.getByTestId("transport-equation")).toContainText("u_current");
+  await page.keyboard.press("Escape");
+
+  await go(page, "vessels");
 
   // Decision, with the validation warning beside it.
   await expect(page.getByTestId("decision-state")).toHaveAttribute("data-state", "AMBIGUOUS");
@@ -70,8 +119,22 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await page.getByTestId("validation-section").getByRole("button", { name: /Method validation/ }).click();
   await expect(page.getByTestId("validation").first()).toContainText("F03");
   await expect(page.getByTestId("decision-summary")).toContainText("What ATLAS did");
+  // The equations shown are the run's own weights; each vessel's score is reproduced from them.
+  await openSection(page, /Score equations/);
+  await expect(page.getByTestId("score-equations")).toContainText("R0 = 0.75 L + 0.25 S");
+  await expect(page.getByTestId("score-equations")).toContainText("R  = 0.6 R0 + 0.4 F");
+  await expect(page.getByTestId("vessel-counts")).toContainText("Forward-tested");
+  // The ranking is a bar chart; selecting a bar shows the three compatibility bars and both simulated footprints.
+  await expect(page.getByTestId("rank-bars").getByRole("button").first()).toBeVisible();
+  await expect(page.getByTestId("vessel-three-bars")).toContainText("Combined");
+  await expect(page.getByTestId("footprint-point")).toBeVisible();
+  await expect(page.getByTestId("vessel-interpretation")).toContainText("not responsibility");
+  await openSection(page, /C\. Final ranking/);
+  await expect(page.getByTestId("leader-gates")).toBeVisible();
   // The development forcing ends under 2 h after the observation: drift says so, the run stands.
+  await go(page, "drift");
   await expect(page.getByTestId("forecast")).toContainText("Unavailable: forcing covers");
+  await go(page, "vessels");
 
   // Map layers carry real results.
   const map = page.getByTestId("map");
@@ -95,14 +158,15 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await page.getByRole("button", { name: "Pause" }).click();
 
   // Candidate selection and forward hypotheses.
-  await page.getByRole("tab", { name: "Vessels" }).click();
+  await openSection(page, /D\. Vessel/);
   const rows = page.getByTestId("candidate-row");
   await expect(rows).toHaveCount(10);
   await rows.nth(1).click();
   const vessel = (await rows.nth(1).locator("button").innerText()).trim();
   await expect(page.getByTestId("candidate-detail")).toContainText("Local AIS coverage");
-  await expect(page.getByRole("region", { name: `Vessel ${vessel}` })).toBeVisible();
+  await expect(page.getByRole("region", { name: `Vessel ${vessel}`, exact: true })).toBeVisible();
   await rows.first().click();
+  await openSection(page, /Release hypotheses/);
   await expect(page.getByTestId("hypothesis-row").first()).toBeVisible();
   await page.getByTestId("hypothesis-row").first().click();
   await expect(map).toHaveAttribute("data-footprint", "1");
@@ -112,10 +176,20 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
   await expect(excluded.locator("td").nth(3)).toHaveText("—");
 
   // A layer can be hidden.
+  await useLayers(page);
   await page.getByRole("checkbox", { name: "Possible origin (density)" }).uncheck();
   await page.getByRole("checkbox", { name: "Possible origin (density)" }).check();
 
-  await page.getByRole("tab", { name: "Report" }).click();
+  await go(page, "evaluation");
+  await expect(page.getByTestId("status-attribution")).toContainText("FAILED");
+  await expect(page.getByTestId("status-detection")).toContainText("PARTIAL");
+  await expect(page.getByTestId("status-mvp")).toContainText("NOT MET");
+  await expect(page.getByTestId("attribution-evaluation")).toContainText("False leads");
+  await expect(page.getByTestId("ranking-comparison").first()).toBeVisible();
+  await expect(page.getByTestId("detection-bars").first()).toBeVisible();
+  await expect(page.getByTestId("failure-examples").first()).toContainText("as a lead");
+  await expect(page.getByTestId("engineering-tests")).toContainText("not accuracy");
+  await expect(page.getByTestId("detection-evaluation")).toContainText("Garcia-INPE test");
   await expect(page.getByTestId("provenance")).toContainText("atlas-synthetic");
   await expect(page.getByTestId("artifacts")).toContainText("summary.json");
   await expect(page.getByTestId("run-record")).toContainText("atlas-v3/config-1.2/rules-c18");
@@ -133,17 +207,15 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
 
   // Screenshots of the real results at the target desktop size.
   await page.setViewportSize({ width: 2560, height: 1440 });
-  await page.getByRole("button", { name: "Fit to case" }).click();
-  await page.getByRole("tab", { name: "Result" }).click();
+  await go(page, "reconstruction");
   await page.waitForTimeout(800); // map repaint
   await page.screenshot({ path: path.join(SHOTS, "dashboard-decision.png") });
-  await page.getByRole("tab", { name: "Vessels" }).click();
+  await go(page, "vessels");
   await rows.first().click();
-  await expect(page.getByTestId("hypothesis-row").first()).toBeVisible();
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-candidates.png") });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.getByRole("tab", { name: "Report" }).click();
+  await go(page, "evaluation");
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-evidence-1440x900.png") });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -160,6 +232,7 @@ test("investigates a synthetic case from upload to evidence", async ({ page }) =
 
 test("shows structured errors and refuses a run without coverage", async ({ page }) => {
   await createCase(page, SHORT_WINDOW, "E2E uncovered window");
+  await openData(page);
   await page.getByLabel("Upload Slick GeoJSON").setInputFiles({
     name: "bad.geojson",
     mimeType: "application/geo+json",
@@ -167,28 +240,35 @@ test("shows structured errors and refuses a run without coverage", async ({ page
   });
   await expect(page.getByTestId("intake-panel").getByRole("alert")).toBeVisible();
   await expect(page.getByTestId("asset-slick_geojson")).toContainText("missing");
+  await closeData(page);
 
   await uploadInputs(page, SHORT_WINDOW);
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Start investigation" }).click();
+  await expect(page.getByTestId("runs-panel")).toContainText("No runs for this case");
+  await expect(page.getByTestId("run-outcome")).toContainText("refused before execution");
+  await go(page, "vessels");
   await expect(page.getByTestId("decision-state")).toHaveText("Blocked");
   await expect(page.getByTestId("decision-panel")).toContainText("No run was created");
   await expect(page.getByTestId("decision-panel")).toContainText("TIME_COVERAGE");
-  await expect(page.getByTestId("runs-panel")).toContainText("No runs for this case");
   await page.screenshot({ path: path.join(SHOTS, "dashboard-blocked-1440x900.png") });
 });
 
 test("cancels a running job and publishes no results", async ({ page }) => {
   await createCase(page, SHORTLISTING, "E2E cancellation");
   await uploadInputs(page, SHORTLISTING);
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Start investigation" }).click();
   await page.getByRole("button", { name: "Cancel job" }).click();
   await expect(page.getByTestId("job-state")).toHaveText("CANCELLED", { timeout: 60_000 });
-  await expect(page.getByTestId("decision-panel")).toContainText("No decision");
   await expect(page.getByTestId("timeline")).toContainText("Timeline unavailable");
+  await go(page, "vessels");
+  await expect(page.getByTestId("decision-panel")).toContainText("No decision");
 });
 
 test("takes a SAR raster through candidate, review and investigation", async ({ page }) => {
   await createCase(page, SHORTLISTING, "E2E SAR candidate path");
+  await openData(page);
   await page.getByText("Provenance of the next upload").click();
   const provenance = async (product: string) => {
     await page.getByLabel("provider", { exact: true }).fill("atlas-synthetic");
@@ -199,13 +279,23 @@ test("takes a SAR raster through candidate, review and investigation", async ({ 
   await page.getByLabel("Upload SAR GeoTIFF").setInputFiles(
     path.resolve(__dirname, `fixtures/${SHORTLISTING}_synthetic_sigma0_db.tif`));
   await expect(page.getByTestId("asset-sar_geotiff")).toContainText("1 stored");
+  await closeData(page);
 
+  await go(page, "detection");
   const panel = page.getByTestId("detection-panel");
+  await panel.getByText("Advanced configuration").click();
   await panel.getByLabel("Water mask").selectOption("all_water");
   await expect(panel.getByRole("button", { name: "Find dark regions" })).toBeDisabled();
   await panel.getByRole("checkbox").check();
   await panel.getByRole("button", { name: "Find dark regions" }).click();
   await expect(page.getByTestId("detection-result")).toContainText("not confirmed oil");
+  // The model lab shows the original image beside the detections, with opacity and region bars.
+  await expect(page.getByTestId("lab-map-original")).toHaveAttribute("data-state", "ready");
+  await expect(page.getByTestId("lab-map-detected")).toHaveAttribute("data-sar-overlay", "shown");
+  await expect(page.getByTestId("responsible-detector")).toContainText("Classical");
+  await expect(page.getByTestId("region-areas")).toContainText("Region 1");
+  await page.getByRole("slider", { name: "Overlay opacity" }).fill("0.3");
+  await expect(page.getByTestId("detection-lab")).toContainText("30%");
   await panel.getByRole("button", { name: "Send to review" }).first().click();
   await expect(page.getByTestId("review-status")).toHaveText("pending");
   await expect(page.getByTestId("slick-panel")).toContainText("not confirmed oil");
@@ -213,11 +303,14 @@ test("takes a SAR raster through candidate, review and investigation", async ({ 
   await page.getByTestId("slick-panel").getByRole("button", { name: "Accept" }).click();
   await expect(page.getByTestId("review-status")).toHaveText("accepted");
 
+  await openData(page);
   await provenance("atlas-synthetic/forcing.nc/1");
   await page.getByLabel("Upload Environmental NetCDF").setInputFiles(file(SHORTLISTING, "forcing.nc"));
   await expect(page.getByTestId("asset-forcing_nc")).toContainText("1 stored");
   await page.getByLabel("Upload AIS CSV").setInputFiles(file(SHORTLISTING, "ais.csv"));
   await expect(page.getByTestId("asset-ais_csv")).toContainText("1 stored");
+  await closeData(page);
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Start investigation" }).click();
   await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
   await expect(page.getByTestId("decision-state")).toHaveAttribute("data-state", /.+/);
@@ -228,26 +321,39 @@ test("shows forward drift only when the forcing covers it, apart from the origin
   await uploadInputs(page, SHORTLISTING);
   // Replace the forcing with the SYNTHETIC extension that reaches 12 h past the observation.
   // The provenance form is still open from the earlier upload.
+  await openData(page);
   await page.getByLabel("provider", { exact: true }).fill("atlas-synthetic");
   await page.getByLabel("product id").fill("atlas-synthetic/forcing-extended/1");
   await page.getByLabel("license").fill("synthetic");
   await page.getByLabel("Upload Environmental NetCDF").setInputFiles(
     path.join(__dirname, "fixtures", `${SHORTLISTING}_synthetic_forcing_extended.nc`));
   await expect(page.getByTestId("asset-forcing_nc")).toContainText("2 stored");
+  await closeData(page);
 
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Start investigation" }).click();
   await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
-
-  const bar = page.getByTestId("forecast");
-  await expect(bar).toContainText("off (up to +12 h)");
-  await expect(bar).toContainText("not a validated forecast");
   const origin = await page.getByTestId("timeline-time").textContent();
+
+  await go(page, "drift");
+  const bar = page.getByTestId("forecast");
+  // Opens at the end of the simulation; the slider walks back to the observation.
+  await expect(bar).toContainText("+12 h · 01:40 UTC");
+  await expect(bar).toContainText("not a validated forecast");
   await page.getByRole("slider", { name: "Forward drift hours" }).focus();
+  await page.keyboard.press("Home");
+  await expect(bar).toContainText("observation (up to +12 h)");
   await page.keyboard.press("End");
   await expect(bar).toContainText("+12 h · 01:40 UTC");
-  await expect(page.getByTestId("timeline-time")).toHaveText(origin!);
+  await expect(page.getByTestId("drift-metrics")).toContainText("Outer region now");
+  await expect(page.getByTestId("area-chart")).toBeVisible();
+  await expect(page.getByTestId("simulation-comparison")).toContainText("Historical backtracking");
+  await useLayers(page);
   await expect(page.getByRole("checkbox", { name: "Possible future movement (simulation)" })).toBeChecked();
   await page.screenshot({ path: path.join(SHOTS, "dashboard-forward-drift-1440x900.png") });
+  // The future-movement slider never moved the historical timeline.
+  await go(page, "reconstruction");
+  await expect(page.getByTestId("timeline-time")).toHaveText(origin!);
 });
 
 // REAL Sentinel-1 data (Copernicus, 2023-09-24, Gulf of Mexico MC20 site) through the pretrained
@@ -260,7 +366,7 @@ async function realSarCase(page: Page, title: string, raster: string,
   recordPath = REAL.replace(/\.tif$/, ".json")) {
   const record = JSON.parse(readFileSync(recordPath, "utf8"));
   await page.goto("/investigations");
-  await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
+  await expect(page.getByTestId("case-panel")).toBeVisible();
   await page.getByRole("button", { name: "New case" }).click();
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Data mode").selectOption("real");
@@ -268,18 +374,24 @@ async function realSarCase(page: Page, title: string, raster: string,
   await page.getByLabel(/Observation time/).fill(record.acquired_at.replace(/\.\d+Z$/, "Z"));
   await page.getByRole("button", { name: "Create case" }).click();
   await expect(page.getByTestId("data-mode")).toHaveText("REAL DATA");
+  await openData(page);
   await page.getByText("Provenance of the next upload").click();
   await page.getByLabel("provider", { exact: true }).fill(record.provider);
   await page.getByLabel("product id").fill(record.product_id);
   await page.getByLabel("license").fill(record.license);
   await page.getByLabel("Upload SAR GeoTIFF").setInputFiles(raster);
   await expect(page.getByTestId("asset-sar_geotiff")).toContainText("1 stored");
+  await closeData(page);
+  await go(page, "detection");
+  await expect(page.getByTestId("lab-map-original")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
 }
 
 async function runDetector(page: Page, detector: "classical" | "pretrained" | "physics", seconds: number) {
   const panel = page.getByTestId("detection-panel");
   const radio = { pretrained: /Pretrained AI model/, physics: /Physics-aware/, classical: /Classical/ }[detector];
   await panel.getByRole("radio", { name: radio }).check();
+  const advanced = panel.getByTestId("advanced-configuration");
+  if (await advanced.getAttribute("open") === null) await advanced.locator("summary").click();
   await panel.getByLabel("VV band").selectOption("1");
   await panel.getByLabel("VH band").selectOption("2");
   await panel.getByRole("checkbox").check();
@@ -330,9 +442,8 @@ test("captures the pretrained model on the full real MC20 scene", async ({ page 
   test.setTimeout(240_000);
   await realSarCase(page, "Real Sentinel-1, Gulf of Mexico MC20, 2023-09-24", REAL_SCENE);
   await runDetector(page, "pretrained", 200);
-  await expect(page.getByTestId("map")).toHaveAttribute("data-sar-overlay", "shown");
-  await page.getByRole("button", { name: "Fit to case" }).click();
-  await page.waitForTimeout(1500);
+  await expect(page.getByTestId("lab-map-detected")).toHaveAttribute("data-sar-overlay", "shown");
+  await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(SHOTS, "dashboard-sar-pretrained-real-1440x900.png") });
   await runDetector(page, "classical", 120);
   await page.waitForTimeout(1500);
@@ -345,8 +456,10 @@ test("presents a supported lead only as an UNVERIFIED CANDIDATE LEAD", async ({ 
   const FALSE_LEAD = "d6d66a840348";
   await createCase(page, FALSE_LEAD, "E2E unverified candidate lead");
   await uploadInputs(page, FALSE_LEAD);
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Check coverage" }).click();
   await page.getByRole("button", { name: "Start investigation" }).click();
+  await go(page, "vessels");
   const state = page.getByTestId("decision-state");
   await expect(state).toHaveAttribute("data-state", /.+/, { timeout: 90_000 });
   test.skip(await state.getAttribute("data-state") !== "SUPPORTED_LEADS",
@@ -440,12 +553,15 @@ test("shows the full real scene in the annotation viewer", async ({ page }) => {
 // Showcase screenshots with a geographical basemap (network tiles, so outside the offline tests).
 const FL_SCENE = path.resolve(__dirname, "../../data/raw/s1_fl_20240816/with-noise/sigma0_vv_vh_db.tif");
 const useBasemap = async (page: Page, name = "dark") => {
+  const layers = page.getByRole("button", { name: "Layers" });
+  if (await layers.count() && !(await page.getByLabel("Basemap").count())) await layers.click();
   await page.getByLabel("Basemap").selectOption(name);
   await expect(page.getByTestId("map")).toHaveAttribute("data-basemap", name);
 };
 
 test("showcase: workflow screenshots on a geographical basemap", async ({ page }) => {
   await page.goto("/investigations");
+  await go(page, "reconstruction");
   await expect(page.getByTestId("map")).toHaveAttribute("data-state", "ready", { timeout: 30_000 });
   await useBasemap(page);
   await expect(page.getByTestId("workflow")).toBeVisible();
@@ -454,6 +570,7 @@ test("showcase: workflow screenshots on a geographical basemap", async ({ page }
 
   await createCase(page, SHORTLISTING, "Showcase synthetic investigation");
   await uploadInputs(page, SHORTLISTING);
+  await go(page, "reconstruction");
   await useBasemap(page);
   await page.getByRole("button", { name: "Check coverage" }).click();
   await expect(page.getByTestId("preflight")).toContainText("Preflight passed");
@@ -461,16 +578,17 @@ test("showcase: workflow screenshots on a geographical basemap", async ({ page }
   await expect(page.getByTestId("job-panel")).toBeVisible();
   await page.screenshot({ path: path.join(SHOTS, "final-04-active-investigation.png") });
   await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
-  await page.getByRole("button", { name: "Fit to case" }).click();
   await page.waitForTimeout(2500);
   await page.screenshot({ path: path.join(SHOTS, "final-05-historical-origin-map.png") });
-  await page.getByRole("tab", { name: "Vessels" }).click();
+  await go(page, "vessels");
+  await openSection(page, /C\. Final ranking/);
+  await openSection(page, /D\. Vessel/);
   await page.getByTestId("candidate-row").first().click();
   await expect(page.getByTestId("vessel-context")).toContainText("Why this vessel was considered");
   await expect(page.getByTestId("vessel-context")).toContainText("Not evidence of a discharge");
   await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(SHOTS, "final-06-candidate-results.png") });
-  await page.getByRole("tab", { name: "Report" }).click();
+  await go(page, "evaluation");
   await page.getByRole("button", { name: "Check integrity" }).click();
   await expect(page.getByTestId("integrity")).toContainText("VERIFIED");
   await page.screenshot({ path: path.join(SHOTS, "final-07-evidence-export.png") });
@@ -491,6 +609,7 @@ test("showcase: workflow screenshots on a geographical basemap", async ({ page }
 test("operator mode explains a completed investigation without technical scores", async ({ page }) => {
   await createCase(page, SHORTLISTING, "Operator acceptance investigation");
   await uploadInputs(page, SHORTLISTING);
+  await go(page, "reconstruction");
   await page.getByRole("button", { name: "Start investigation" }).click();
   await expect(page.getByTestId("job-state")).toHaveText("SUCCEEDED", { timeout: 60_000 });
 
@@ -564,10 +683,9 @@ test("showcase: automatic detection on the real Florida scene", async ({ page })
   test.setTimeout(600_000);
   await realSarCase(page, "Showcase REAL Sentinel-1 off Florida 2024-08-16", FL_SCENE,
     FL_SCENE.replace("sigma0_vv_vh_db.tif", "provenance.json"));
-  await useBasemap(page);
   await runDetector(page, "physics", 300);
   await expect(page.getByTestId("observation-quality")).toBeVisible();
-  await page.getByRole("button", { name: "Fit to case" }).click();
+  await expect(page.getByTestId("candidate-bars")).toContainText("Physics-aware detector");
   await page.waitForTimeout(3000);
   await page.screenshot({ path: path.join(SHOTS, "final-02-satellite-detection-real.png") });
   const rows = page.getByTestId("sar-candidates").locator("tbody tr");

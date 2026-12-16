@@ -33,7 +33,7 @@ from atlas_api.schemas.runs import (
     RunList,
     RunResponse,
 )
-from atlas_api.services import detection, results
+from atlas_api.services import detection, results, visuals
 from atlas_api.services.admission import admit_run
 
 router = APIRouter(
@@ -323,3 +323,32 @@ def get_detection(case_id: uuid.UUID, detection_id: str, request: Request,
                   session: DbSession) -> DetectionResponse:
     _case(session, case_id)
     return _detection(request, case_id, detection_id)
+
+
+# Read-only display views for research mode (D132): bounded subsamples of stored, verified files.
+
+@router.get("/cases/{case_id}/assets/{asset_id}/vectors", tags=["visuals"])
+def get_vectors(case_id: uuid.UUID, asset_id: uuid.UUID, request: Request, session: DbSession,
+                field: str = "wind", time: str | None = None,
+                grid: Annotated[int, Query(ge=4, le=24)] = 16) -> dict:
+    _case(session, case_id)
+    return visuals.forcing_vectors(session, request.app.state.artifacts, case_id, asset_id,
+                                   field, time, grid)
+
+
+@router.get("/cases/{case_id}/assets/{asset_id}/tracks", tags=["visuals"])
+def get_ais_tracks(case_id: uuid.UUID, asset_id: uuid.UUID, request: Request, session: DbSession,
+                   max_points: Annotated[int, Query(ge=100, le=8000)] = 6000) -> dict:
+    _case(session, case_id)
+    return visuals.ais_tracks(session, request.app.state.artifacts, case_id, asset_id, max_points)
+
+
+@router.get("/cases/{case_id}/detections", tags=["visuals"])
+def list_detections(case_id: uuid.UUID, request: Request, session: DbSession) -> list[dict]:
+    _case(session, case_id)
+    return visuals.detections(request.app.state.artifacts, case_id)
+
+
+@router.get("/runs/{run_id}/particles/{time}", tags=["visuals"])
+def get_particles(time: datetime, result: Result) -> dict:
+    return visuals.particles(result, time)

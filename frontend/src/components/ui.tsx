@@ -2,40 +2,44 @@
 
 import { type ReactNode, useId, useState } from "react";
 
-/** A titled panel section. Collapsible; open unless `defaultOpen` is false. */
-export function Section({ title, children, aside, testid, defaultOpen = true, step, hint }: {
+// Research-mode building blocks. Same design system as operator mode: light panels, Manrope
+// headings, Inter body text, deep navy primary actions and restrained cyan accents.
+
+/** A titled, collapsible panel. Open unless `defaultOpen` is false. */
+export function Section({ title, children, aside, testid, defaultOpen = true, step, hint, onOpenChange }: {
   title: string;
   children: ReactNode;
   aside?: ReactNode;
   testid?: string;
   defaultOpen?: boolean;
-  step?: number;
+  step?: number | string;
   hint?: string;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   return (
     <section aria-label={title} data-testid={testid} data-open={open ? "true" : "false"}
-      className="border-b border-line/80">
-      <div className="flex items-center justify-between gap-2 px-4 py-2.5">
+      className="rounded-xl border border-slate-200 bg-white">
+      <div className="flex items-center justify-between gap-2 px-4 py-3">
         <button type="button" aria-expanded={open} aria-controls={id}
-          onClick={() => setOpen(!open)}
+          onClick={() => { setOpen(!open); onOpenChange?.(!open); }}
           className="group flex min-w-0 items-center gap-2 text-left">
-          <span aria-hidden className={`text-[11px] text-muted transition-transform ${open ? "rotate-90" : ""}`}>▶</span>
+          <span aria-hidden className={`text-[11px] text-slate-400 transition-transform ${open ? "rotate-90" : ""}`}>▶</span>
           {step !== undefined && (
-            <span aria-hidden className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-cyan-700/60 bg-cyan-950/40 text-[11px] font-semibold text-cyan-300">
+            <span aria-hidden className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-cyan-50 px-1 text-[11px] font-semibold text-cyan-800 ring-1 ring-cyan-200">
               {step}
             </span>
           )}
-          <h2 className="truncate text-[13px] font-semibold tracking-normal text-slate-200 group-hover:text-white">
+          <h2 className="truncate font-display text-[15px] font-semibold text-slate-900 group-hover:text-[#0b2a4a]">
             {title}
           </h2>
         </button>
         {aside}
       </div>
       {open && (
-        <div id={id} className="px-4 pb-3">
-          {hint && <p className="mb-2 text-[11px] leading-snug text-muted">{hint}</p>}
+        <div id={id} className="px-4 pb-4">
+          {hint && <p className="mb-3 text-[13px] leading-snug text-slate-600">{hint}</p>}
           {children}
         </div>
       )}
@@ -43,17 +47,17 @@ export function Section({ title, children, aside, testid, defaultOpen = true, st
   );
 }
 
-/** A bordered card inside a section. */
+/** A bordered card inside a panel. */
 export function Card({ children, tone = "neutral", className = "", testid }: {
   children: ReactNode;
   tone?: Tone;
   className?: string;
   testid?: string;
 }) {
-  const border = { neutral: "border-line", good: "border-emerald-800/70", warn: "border-amber-800/70",
-    bad: "border-red-900", accent: "border-cyan-800/70" }[tone];
+  const border = { neutral: "border-slate-200", good: "border-emerald-200", warn: "border-amber-200",
+    bad: "border-red-200", accent: "border-cyan-200" }[tone];
   return (
-    <div data-testid={testid} className={`rounded-md border ${border} bg-panel-2/60 p-2.5 ${className}`}>
+    <div data-testid={testid} className={`rounded-lg border ${border} bg-slate-50/60 p-3 ${className}`}>
       {children}
     </div>
   );
@@ -62,19 +66,19 @@ export function Card({ children, tone = "neutral", className = "", testid }: {
 /** Empty, loading or error placeholder. */
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
-    <div className="rounded-md border border-dashed border-line px-3 py-4 text-center">
-      <p className="text-xs font-medium text-slate-300">{title}</p>
-      {children && <div className="mt-1 text-[11px] text-muted">{children}</div>}
+    <div className="rounded-lg border border-dashed border-slate-300 px-4 py-5 text-center">
+      <p className="text-sm font-medium text-slate-700">{title}</p>
+      {children && <div className="mt-1 text-[13px] text-slate-500">{children}</div>}
     </div>
   );
 }
 
 const TONES = {
-  neutral: "border-line text-slate-300",
-  good: "border-emerald-700 text-emerald-300",
-  warn: "border-amber-700 text-amber-300",
-  bad: "border-red-800 text-red-300",
-  accent: "border-cyan-700 text-cyan-300",
+  neutral: "bg-slate-100 text-slate-700 ring-slate-200",
+  good: "bg-emerald-50 text-emerald-800 ring-emerald-200",
+  warn: "bg-amber-50 text-amber-800 ring-amber-200",
+  bad: "bg-red-50 text-red-800 ring-red-200",
+  accent: "bg-cyan-50 text-cyan-800 ring-cyan-200",
 };
 
 export type Tone = keyof typeof TONES;
@@ -85,10 +89,8 @@ export function Badge({ children, tone = "neutral", testid }: {
   testid?: string;
 }) {
   return (
-    <span
-      data-testid={testid}
-      className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium ${TONES[tone]}`}
-    >
+    <span data-testid={testid}
+      className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ${TONES[tone]}`}>
       {children}
     </span>
   );
@@ -101,10 +103,10 @@ export function Button({ primary, ...props }: React.ComponentProps<"button"> & {
     <button
       type="button"
       {...props}
-      className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
+      className={`rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors disabled:cursor-not-allowed ${
         primary
-          ? "border-cyan-600 bg-cyan-700 text-white shadow-sm shadow-cyan-950 hover:bg-cyan-600"
-          : "border-line bg-panel-2 text-slate-200 hover:border-slate-500 hover:bg-slate-800"
+          ? "bg-[#0b2a4a] text-white shadow-sm hover:bg-[#123a63] disabled:bg-slate-300 disabled:text-slate-500"
+          : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:text-slate-400"
       } ${props.className ?? ""}`}
     />
   );
@@ -112,23 +114,23 @@ export function Button({ primary, ...props }: React.ComponentProps<"button"> & {
 
 export function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="block text-[11px] text-muted">
+    <label className="block text-xs font-medium text-slate-600">
       {label}
-      <div className="mt-0.5">{children}</div>
+      <div className="mt-1">{children}</div>
     </label>
   );
 }
 
 export const INPUT =
-  "w-full rounded-md border border-line bg-ink px-2 py-1 text-xs text-slate-100 placeholder:text-slate-600 focus:border-cyan-700";
+  "w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[13px] text-slate-900 placeholder:text-slate-400 focus:border-cyan-600";
 
-export function Facts({ rows }: { rows: [string, ReactNode][] }) {
+export function Facts({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return (
-    <dl className="grid grid-cols-[minmax(0,42%)_minmax(0,1fr)] gap-x-3 gap-y-0.5 text-xs">
-      {rows.map(([name, value]) => (
-        <div key={name} className="contents">
-          <dt className="text-muted">{name}</dt>
-          <dd className="break-words text-slate-200 tabular-nums">{value}</dd>
+    <dl className="grid grid-cols-[minmax(0,44%)_minmax(0,1fr)] gap-x-3 gap-y-1 text-[13px]">
+      {rows.map(([name, value], index) => (
+        <div key={index} className="contents">
+          <dt className="text-slate-500">{name}</dt>
+          <dd className="break-words text-slate-900 tabular-nums">{value}</dd>
         </div>
       ))}
     </dl>
@@ -137,10 +139,10 @@ export function Facts({ rows }: { rows: [string, ReactNode][] }) {
 
 export function Problem({ error }: { error: { message: string; details?: { field: string; message: string }[] } }) {
   return (
-    <div role="alert" className="rounded border border-red-900 bg-red-950/40 px-2 py-1.5 text-xs text-red-200">
+    <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[13px] text-red-800">
       <p className="font-medium">{error.message}</p>
       {!!error.details?.length && (
-        <ul className="mt-1 space-y-0.5 text-red-300">
+        <ul className="mt-1 space-y-0.5 text-red-700">
           {error.details.map((detail, index) => (
             <li key={index}>
               <span className="font-mono">{detail.field}</span>: {detail.message}
@@ -149,5 +151,70 @@ export function Problem({ error }: { error: { message: string; details?: { field
         </ul>
       )}
     </div>
+  );
+}
+
+/** What a scientific module does, what it needs and what it produces: one short line each. */
+export function Explainer({ does, input, output }: { does: ReactNode; input: ReactNode; output: ReactNode }) {
+  return (
+    <div className="@container">
+      <dl data-testid="module-explainer" className="grid gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-[13px] leading-snug @3xl:grid-cols-3 @3xl:gap-4">
+        {([["What it does", does], ["Input", input], ["Output", output]] as const).map(([name, text]) => (
+          <div key={name} className="grid grid-cols-[88px_minmax(0,1fr)] gap-2 @3xl:block">
+            <dt className="pt-px text-xs font-semibold uppercase tracking-wide text-cyan-800">{name}</dt>
+            <dd className="text-slate-700 @3xl:mt-1">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** A plain heading with an explanation on hover and for screen readers. */
+export function Term({ label, explain }: { label: string; explain: string }) {
+  return (
+    <span title={explain} className="cursor-help underline decoration-slate-300 decoration-dotted underline-offset-2">
+      {label}
+      <span className="sr-only"> ({explain})</span>
+    </span>
+  );
+}
+
+/** A plain-language panel inside a section (no collapse). */
+export function Block({ title, children, aside, testid, className = "" }: {
+  title: string;
+  children: ReactNode;
+  aside?: ReactNode;
+  testid?: string;
+  className?: string;
+}) {
+  return (
+    <section aria-label={title} data-testid={testid} className={`rounded-xl border border-slate-200 bg-white p-4 ${className}`}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-display text-[15px] font-semibold text-slate-900">{title}</h3>
+        {aside}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** A large number with a label, for counts taken from a run. */
+export function Stat({ label, value, note, testid }: { label: string; value: ReactNode; note?: string; testid?: string }) {
+  return (
+    <div data-testid={testid} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+      <p className="text-xs text-slate-500">{label}</p>
+      <p className="font-display text-xl font-semibold tabular-nums text-slate-900">{value}</p>
+      {note && <p className="text-[11px] text-slate-500">{note}</p>}
+    </div>
+  );
+}
+
+/** A formula in a readable monospace box. */
+export function Equation({ children, testid }: { children: ReactNode; testid?: string }) {
+  return (
+    <pre data-testid={testid} className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-50 px-3 py-2 font-mono text-[13px] leading-relaxed text-slate-900 ring-1 ring-slate-200">
+      {children}
+    </pre>
   );
 }
